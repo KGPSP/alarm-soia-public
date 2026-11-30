@@ -125,7 +125,10 @@ IOD, Biuro Ochrony Ludności) przed wpisaniem do konsol sklepów:
     `DRAFT_NOT_SUBMITTED` do chwili wysyłki do recenzji (wymóg walidatora).
 11. **Ikona 512** — `icon-512.png` jest 32-bitowym PNG z kanałem alfa (typ koloru 6), tak jak opisuje
     ją Play Console; skrypt kontrolny dopuszcza też wariant 24-bitowy, gdyby konsola zażądała pliku
-    bez przezroczystości.
+    bez przezroczystości. Skrypt dekoduje też piksele ikony i odrzuca planszę prawie jednolitą
+    (poza dominującym kolorem mniej niż 5% pikseli) — 2026-11-30 do Play trafił zrzut
+    niezaładowanego obrazka (biały kwadrat, 0,87% pikseli poza tłem). Źródłem ikony jest
+    `assets/icon.png` aplikacji (biały trójkąt na czerwonym tle).
 12. **Adres sklepów** — App Store: wydanie 1.0.5 opublikowane 2026-09-23, **wycofane ze sprzedaży
     2026-09-25 decyzją wydawcy** (Pricing and Availability → 0 krajów; odwracalne przez „Manage
     Availability”). Google Play: wersja produkcyjna w przeglądzie od 2026-09-22, **2026-09-25 dostępność

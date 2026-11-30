@@ -2,9 +2,10 @@ import assert from "node:assert/strict";
 import { readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { deflateSync } from "node:zlib";
 import test from "node:test";
 
-import { checkSite, contrast } from "./check-site.mjs";
+import { checkSite, contrast, pngContentStats } from "./check-site.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const site = JSON.parse(await readFile(join(root, "data", "site.json"), "utf8"));
@@ -161,5 +162,52 @@ test("NO-TWIN-LEFTOVERS żaden plik nie zawiera pozostałości bliźniaczej witr
     await assert.rejects(() => checkSite(root), /temporary-twin-leftover\.txt/u);
   } finally {
     await rm(leakPath, { force: true });
+  }
+});
+
+// Minimalny koder PNG (RGBA, filtr 0) — tylko do budowy próbek testowych.
+function encodeRgbaPng(width, height, pixelAt) {
+  const raw = Buffer.alloc((width * 4 + 1) * height);
+  for (let y = 0; y < height; y += 1) {
+    for (let x = 0; x < width; x += 1) raw.set(pixelAt(x, y), y * (width * 4 + 1) + 1 + x * 4);
+  }
+  const chunk = (type, data) => {
+    const length = Buffer.alloc(4);
+    length.writeUInt32BE(data.length);
+    return Buffer.concat([length, Buffer.from(type, "latin1"), data, Buffer.alloc(4)]);
+  };
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(width, 0);
+  ihdr.writeUInt32BE(height, 4);
+  ihdr.set([8, 6, 0, 0, 0], 8);
+  return Buffer.concat([Buffer.from("89504e470d0a1a0a", "hex"), chunk("IHDR", ihdr), chunk("IDAT", deflateSync(raw)), chunk("IEND", Buffer.alloc(0))]);
+}
+
+// Zrzut niezaładowanego obrazka: biała plansza, szara ramka i mała ikonka w rogu.
+const brokenImagePlaceholder = () =>
+  encodeRgbaPng(512, 512, (x, y) => (x === 0 || y === 0 || x === 511 || y === 511 ? [200, 200, 200, 255] : x < 18 && y < 18 ? [120, 160, 90, 255] : [255, 255, 255, 255]));
+
+test("ASSETS-CONTENT ikona 512 ma treść: dekoder PNG odróżnia znak aplikacji od prawie jednolitej planszy", async () => {
+  const report = await checkSite(root);
+  const icon = report.pngs["assets/google-play/icon-512.png"];
+  assert.ok(icon.content.foregroundShare >= 0.05, `ikona: poza tłem ${icon.content.foregroundShare}`);
+  assert.ok(icon.content.colors >= 2, `ikona: kolorów ${icon.content.colors}`);
+
+  const blank = pngContentStats(brokenImagePlaceholder());
+  assert.ok(blank.foregroundShare < 0.05, `plansza: poza tłem ${blank.foregroundShare}`);
+  const transparent = pngContentStats(encodeRgbaPng(64, 64, () => [0, 0, 0, 0]));
+  assert.deepEqual(transparent, { colors: 1, foregroundShare: 0 });
+  const half = pngContentStats(encodeRgbaPng(64, 64, (x) => (x < 32 ? [180, 35, 24, 255] : [255, 255, 255, 255])));
+  assert.equal(half.foregroundShare, 0.5);
+});
+
+test("ASSETS-CONTENT SITE-CHECK odrzuca ikonę 512 będącą zrzutem niezaładowanego obrazka", async () => {
+  const iconPath = join(root, "site", "assets", "google-play", "icon-512.png");
+  const original = await readFile(iconPath);
+  await writeFile(iconPath, brokenImagePlaceholder());
+  try {
+    await assert.rejects(() => checkSite(root), /Grafika prawie jednolita: assets\/google-play\/icon-512\.png/u);
+  } finally {
+    await writeFile(iconPath, original);
   }
 });
