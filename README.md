@@ -113,7 +113,9 @@ IOD, Biuro Ochrony Ludności) przed wpisaniem do konsol sklepów:
    z kandydata wydania publicznego (bez paska APLIKACJA TESTOWA). Widoczne ostrzeżenia pozostają
    ćwiczeniami oznaczonymi „ĆWICZENIE” — materiały sklepowe nie pokazują komunikatu, który mógłby
    zostać wzięty za prawdziwy alarm. Po zmianie interfejsu widocznego na zrzutach wykonać je ponownie
-   (App Store 6,9" i 6,5", Google Play); wgranie do konsol — `KONSOLE.md`.
+   (App Store 6,9" i 6,5", Google Play); wgranie do konsol — `KONSOLE.md`. Ostatnie odświeżenie
+   2026-12-01: wersja 1.1.3 z zakładką „Moje” (iPhone 17 Pro z iOS 26.5, Pixel 8 z Androidem 16),
+   ostrzeżenia ćwiczebne opublikowane na `alarm.soia.info`.
 9. **Etykieta treści AI dla grafiki promocyjnej (Google Play)** — tło `feature-graphic.png`
    i `og-image.png` powstało z użyciem generatora obrazów; przy wgrywaniu w Play Console zaznaczyć
    etykietę treści AI. Zrzuty ekranu pokazują prawdziwy interfejs aplikacji.
