@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { lstat, readFile, readdir } from "node:fs/promises";
 import { dirname, extname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { inflateSync } from "node:zlib";
 
 // Kontrola publicznej witryny ALARM.SOIA. Parametry tras, origin i wydawcy pochodzą
 // z data/site.json; fakty o danych opuszczających telefon — z data/dane-przekazywane.json.
@@ -71,7 +72,7 @@ const contrastPairs = [
 ];
 
 const fixedPngRules = [
-  { path: "assets/google-play/icon-512.png", width: 512, height: 512, colorTypes: [2, 6] },
+  { path: "assets/google-play/icon-512.png", width: 512, height: 512, colorTypes: [2, 6], minForegroundShare: 0.05 },
   { path: "assets/google-play/feature-graphic.png", width: 1024, height: 500, colorTypes: [2] },
   { path: "assets/og/og-image.png", width: 1200, height: 630, colorTypes: [2, 6] },
 ];
@@ -136,6 +137,66 @@ function readPngHeader(buffer, path) {
     throw new Error(`Nieprawidłowy nagłówek PNG: ${path}`);
   }
   return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20), colorType: buffer[25] };
+}
+
+// Dekoder PNG bez zależności (node:zlib): 8 bitów na kanał, typ koloru 2 (RGB) albo 6 (RGBA), bez przeplotu.
+export function decodePng(buffer, path = "PNG") {
+  const header = readPngHeader(buffer, path);
+  const bitDepth = buffer[24];
+  const interlace = buffer[28];
+  const channels = { 2: 3, 6: 4 }[header.colorType];
+  if (bitDepth !== 8 || !channels || interlace !== 0) {
+    throw new Error(`Nieobsługiwany format PNG do kontroli treści: ${path} (głębia ${bitDepth}, typ ${header.colorType}, przeplot ${interlace})`);
+  }
+  const chunks = [];
+  for (let offset = 8; offset < buffer.length; ) {
+    const length = buffer.readUInt32BE(offset);
+    const type = buffer.subarray(offset + 4, offset + 8).toString("latin1");
+    if (type === "IDAT") chunks.push(buffer.subarray(offset + 8, offset + 8 + length));
+    if (type === "IEND") break;
+    offset += 12 + length;
+  }
+  const raw = inflateSync(Buffer.concat(chunks));
+  const stride = header.width * channels;
+  const pixels = Buffer.alloc(stride * header.height);
+  for (let y = 0; y < header.height; y += 1) {
+    const filter = raw[y * (stride + 1)];
+    const line = raw.subarray(y * (stride + 1) + 1, (y + 1) * (stride + 1));
+    const out = y * stride;
+    for (let x = 0; x < stride; x += 1) {
+      const left = x >= channels ? pixels[out + x - channels] : 0;
+      const up = y > 0 ? pixels[out - stride + x] : 0;
+      const upLeft = y > 0 && x >= channels ? pixels[out - stride + x - channels] : 0;
+      let predictor = 0;
+      if (filter === 1) predictor = left;
+      else if (filter === 2) predictor = up;
+      else if (filter === 3) predictor = (left + up) >> 1;
+      else if (filter === 4) {
+        const p = left + up - upLeft;
+        const [pa, pb, pc] = [Math.abs(p - left), Math.abs(p - up), Math.abs(p - upLeft)];
+        predictor = pa <= pb && pa <= pc ? left : pb <= pc ? up : upLeft;
+      } else if (filter !== 0) throw new Error(`Nieznany filtr PNG ${filter}: ${path}`);
+      pixels[out + x] = (line[x] + predictor) & 0xff;
+    }
+  }
+  return { ...header, channels, pixels };
+}
+
+// Treść grafiki: udział pikseli wyraźnie różnych od dominującego koloru (kolory kwantowane do 4 bitów
+// na kanał, piksele przezroczyste liczone jako jeden kolor). Zrzut niezaładowanego obrazka to biała
+// plansza z ikonką w rogu — udział tła bliski 100%.
+export function pngContentStats(buffer, path = "PNG") {
+  const image = decodePng(buffer, path);
+  const counts = new Map();
+  const total = image.width * image.height;
+  for (let index = 0; index < total; index += 1) {
+    const base = index * image.channels;
+    const alpha = image.channels === 4 ? image.pixels[base + 3] : 255;
+    const key = alpha < 16 ? -1 : ((image.pixels[base] >> 4) << 12) | ((image.pixels[base + 1] >> 4) << 8) | ((image.pixels[base + 2] >> 4) << 4) | (alpha >> 4);
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+  }
+  const dominant = Math.max(...counts.values());
+  return { colors: counts.size, foregroundShare: Number(((total - dominant) / total).toFixed(4)) };
 }
 
 function luminance(hex) {
@@ -354,9 +415,17 @@ export async function checkSite(repositoryRoot) {
   const knownPngs = new Set();
   for (const rule of fixedPngRules) {
     if (!siteFiles.includes(rule.path)) throw new Error(`Brak grafiki: ${rule.path}`);
-    const header = readPngHeader(await readFile(join(siteRoot, rule.path)), rule.path);
+    const buffer = await readFile(join(siteRoot, rule.path));
+    const header = readPngHeader(buffer, rule.path);
     if (header.width !== rule.width || header.height !== rule.height || !rule.colorTypes.includes(header.colorType)) {
       throw new Error(`Nieprawidłowy format grafiki: ${rule.path} (${header.width}×${header.height}, typ ${header.colorType}; oczekiwano ${rule.width}×${rule.height}, typ ${rule.colorTypes.join("/")})`);
+    }
+    if (rule.minForegroundShare !== undefined) {
+      const content = pngContentStats(buffer, rule.path);
+      if (content.foregroundShare < rule.minForegroundShare) {
+        throw new Error(`Grafika prawie jednolita: ${rule.path} (poza tłem ${(content.foregroundShare * 100).toFixed(2)}% pikseli; wymagane ≥ ${rule.minForegroundShare * 100}%)`);
+      }
+      header.content = content;
     }
     pngs[rule.path] = header;
     knownPngs.add(rule.path);
