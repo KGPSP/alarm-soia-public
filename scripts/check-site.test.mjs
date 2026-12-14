@@ -135,19 +135,19 @@ test("PRIVACY-FACTS polityka prywatności pokrywa każde pole z data/dane-przeka
   assert.deepEqual(report.privacyFacts.missing, []);
   assert.equal(facts.zadania[0].id, "rejestracja-push");
   assert.equal(facts.zadania[0].pola.length, 6);
-  for (const label of ["token", "platform", "environment", "wersj", "TERYT", "priorytet", "alarm.soia.info", "Apple", "analityk", "iod@kg.straz.gov.pl", "usun"]) {
+  for (const label of ["token", "platform", "environment", "wersj", "TERYT", "priorytet", "alarm.gov.pl", "Apple", "analityk", "iod@kg.straz.gov.pl", "usun"]) {
     assert.ok(report.privacyFacts.required.includes(label), `wymagane słowo-klucz: ${label}`);
   }
   const privacy = await page("polityka-prywatnosci.html");
   for (const pattern of [
     /token/iu, /platform/iu, /environment/iu, /wersj/iu, /TERYT/u, /priorytet/iu,
-    /alarm\.soia\.info/u, /Apple Maps/u, /APNs/u, /FCM/u, /analityk/iu, /awari/iu, /lokalizacj/iu,
+    /alarm\.gov\.pl/u, /alarm\.soia\.info/u, /Apple Maps/u, /APNs/u, /FCM/u, /analityk/iu, /awari/iu, /lokalizacj/iu,
     /iod@kg\.straz\.gov\.pl/u, /usun/iu, /Komendant Główny Państwowej Straży Pożarnej/u, /21 września 2026/u, /art\. 6 ust\. 1 lit\. e RODO/u, /standardowe klauzule umowne/u, /48 godzin/u,
   ]) {
     assert.match(privacy, pattern);
   }
   const summary = await page("dane-i-prywatnosc.html");
-  for (const pattern of [/<table class="data-table">/u, /token/iu, /TERYT/u, /priorytet/iu, /Device ID/u, /Device or other IDs/u, /href="polityka-prywatnosci"/u]) {
+  for (const pattern of [/<table class="data-table">/u, /token/iu, /TERYT/u, /priorytet/iu, /Device ID/u, /Device or other IDs/u, /href="polityka-prywatnosci"/u, /Lokalizacja przybliżona \(kod powiatu\)/u, /Coarse Location/u, /Approximate location/u]) {
     assert.match(summary, pattern);
   }
 });
@@ -167,6 +167,36 @@ test("SITE-SERWER wydanie sklepowe wskazuje alarm.gov.pl, a alarm.soia.info wyst
     const html = await page(file);
     assert.match(html, /alarm\.gov\.pl/u, file);
     assert.doesNotMatch(html, /alarm\.soia\.info/u, file);
+  }
+});
+
+test("SITE-LOKALIZACJA strony opisują opcjonalną funkcję „Tu, gdzie jesteś”, a nie twierdzą, że aplikacja nie czyta położenia", async () => {
+  const privacy = await page("polityka-prywatnosci.html");
+  const summary = await page("dane-i-prywatnosc.html");
+  for (const html of [privacy, summary]) {
+    assert.match(html, /Tu, gdzie jesteś/u);
+    assert.match(html, /opcjonaln/iu);
+    assert.match(html, /TERYT/u);
+    assert.match(html, /Współrzędne nie są zapisywane ani wysyłane/u);
+  }
+  assert.match(summary, /Lokalizacja przybliżona \(kod powiatu\)/u);
+  assert.match(summary, /Coarse Location/u);
+  assert.match(summary, /Approximate location/u);
+  for (const file of ["polityka-prywatnosci.html", "dane-i-prywatnosc.html", "bezpieczenstwo.html", "index.html", "pomoc.html"]) {
+    const html = await page(file);
+    assert.doesNotMatch(html, /nie czyta położenia telefonu/iu, file);
+    assert.doesNotMatch(html, /Brak lokalizacji/iu, file);
+  }
+});
+
+test("SITE-USUWANIE polityka i Dane i prywatność opisują usunięcie rejestracji w aplikacji, a wniosek do IOD zostaje drugą drogą", async () => {
+  for (const file of ["polityka-prywatnosci.html", "dane-i-prywatnosc.html"]) {
+    const html = await page(file);
+    assert.match(html, /Wyłącz powiadomienia/u, file);
+    assert.match(html, /DELETE/u, file);
+    assert.match(html, /iod@kg\.straz\.gov\.pl/u, file);
+    assert.doesNotMatch(html, /nie ma jeszcze w Ustawieniach przycisku cofnięcia zgody/iu, file);
+    assert.doesNotMatch(html, /nie wysyła żądania usunięcia/iu, file);
   }
 });
 

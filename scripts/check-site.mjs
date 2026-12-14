@@ -472,6 +472,13 @@ export async function checkSite(repositoryRoot) {
   }
   const host = facts.host.replace(/^https?:\/\//u, "");
   const administrator = facts.administrator.split(",")[0].trim();
+  if (facts.lokalizacja) {
+    requiredKeywords.push(
+      { source: "lokalizacja", keyword: /Tu, gdzie jesteś/u, label: "Tu, gdzie jesteś" },
+      { source: "lokalizacja", keyword: /opcjonaln/iu, label: "opcjonaln" },
+      { source: "lokalizacja", keyword: /TERYT/u, label: "TERYT (lokalizacja)" },
+    );
+  }
   requiredKeywords.push(
     { source: "host", keyword: new RegExp(escapeRegExp(host), "u"), label: host },
     { source: "usługi Apple", keyword: /Apple/u, label: "Apple" },
@@ -480,12 +487,12 @@ export async function checkSite(repositoryRoot) {
     { source: "kontakt", keyword: new RegExp(escapeRegExp(facts.kontakt), "u"), label: facts.kontakt },
     { source: "usunięcie danych", keyword: /usun/iu, label: "usun" },
     { source: "administrator", keyword: new RegExp(escapeRegExp(administrator), "u"), label: administrator },
-    { source: "retencja", keyword: /cofni/iu, label: "cofni" },
+    { source: "usunięcie w aplikacji", keyword: /Wyłącz powiadomienia/u, label: "Wyłącz powiadomienia" },
     { source: "okno historii", keyword: /48 godzin/u, label: "48 godzin" },
   );
   const missing = requiredKeywords.filter((entry) => !entry.keyword.test(policy)).map((entry) => `${entry.label} (${entry.source})`);
   if (missing.length > 0) throw new Error(`Polityka prywatności nie pokrywa: ${missing.join(", ")}`);
-  for (const keyword of [/token/iu, /TERYT/u, /priorytet/iu, /Apple/u, /href="polityka-prywatnosci"/u, /lokalizacj/iu]) {
+  for (const keyword of [/token/iu, /TERYT/u, /priorytet/iu, /Apple/u, /href="polityka-prywatnosci"/u, /lokalizacj/iu, /Lokalizacja przybliżona/u, /Coarse Location/u, /Approximate location/u, /Wyłącz powiadomienia/u]) {
     if (!keyword.test(summary)) throw new Error(`Strona Dane i prywatność nie zawiera ${keyword}`);
   }
 

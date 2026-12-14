@@ -221,7 +221,10 @@ export async function checkStoreData(repositoryRoot) {
   if (!dataSafety || !Array.isArray(dataSafety.collected)) throw new Error("google-play-declarations.json: brak dataSafety.collected");
   const dataSafetyTypes = dataSafety.collected.map((entry) => entry.type);
   for (const entry of dataSafety.collected) {
-    if (entry.required !== true || entry.shared !== false || entry.ephemeral !== false) throw new Error(`google-play-declarations.json: ${entry.type} musi być required, niewspółdzielony, nieulotny`);
+    if (entry.shared !== false || entry.ephemeral !== false) throw new Error(`google-play-declarations.json: ${entry.type} musi być niewspółdzielony i nieulotny`);
+    const optional = /^Location\//u.test(entry.type);
+    if (optional && entry.required !== false) throw new Error(`google-play-declarations.json: ${entry.type} musi być opcjonalny (required=false)`);
+    if (!optional && entry.required !== true) throw new Error(`google-play-declarations.json: ${entry.type} musi być wymagany (required=true)`);
     requireEqual(entry.purposes, ["App functionality"], `google-play-declarations.json: ${entry.type}.purposes`);
   }
   requireEqual(dataSafety.encryptedInTransit, true, "google-play-declarations.json: dataSafety.encryptedInTransit");
@@ -253,6 +256,17 @@ export async function checkStoreData(repositoryRoot) {
     expect(!appPrivacyTypes.some((type) => /location/iu.test(type)), "brak lokalizacji → bez typów Location w App Privacy");
     expect(!dataSafetyTypes.some((type) => /location/iu.test(type)), "brak lokalizacji → bez typów Location w Data safety");
   }
+  if (facts.lokalizacja) {
+    expect(appPrivacyTypes.includes("Location/Coarse Location"), "opcjonalnej lokalizacji → App Privacy: Location/Coarse Location");
+    expect(dataSafetyTypes.includes("Location/Approximate location"), "opcjonalnej lokalizacji → Data safety: Location/Approximate location");
+    const appleLocation = declarations.appPrivacy.find((entry) => entry.type === "Location/Coarse Location");
+    const playLocation = dataSafety.collected.find((entry) => entry.type === "Location/Approximate location");
+    expect(appleLocation?.usedForTracking === false && appleLocation?.linkedToUser === true, "opcjonalnej lokalizacji → App Privacy: powiązana z użytkownikiem, bez śledzenia");
+    expect(playLocation?.required === false && playLocation?.shared === false, "opcjonalnej lokalizacji → Data safety: opcjonalna, niewspółdzielona");
+    expect(!declarations.dataNotCollected.includes("Location"), "opcjonalnej lokalizacji → bez Location w dataNotCollected");
+    expect(!dataSafety.notCollected.includes("Location"), "opcjonalnej lokalizacji → bez Location w notCollected");
+    expect(playDeclarations.contentRating?.questionnaire?.sharesUserLocation === false, "opcjonalnej lokalizacji → bez udostępniania lokalizacji w content rating");
+  }
   if (/analityk/iu.test(absent)) {
     expect(!appPrivacyTypes.some((type) => /usage data|diagnostics|advertising/iu.test(type)), "brak analityki → bez Usage Data/Diagnostics w App Privacy");
     expect(!dataSafetyTypes.some((type) => /app info and performance|crash|diagnostic/iu.test(type)), "brak analityki → bez App info and performance w Data safety");
@@ -262,13 +276,12 @@ export async function checkStoreData(repositoryRoot) {
   if (/konto/iu.test(absent)) {
     expect(declarations.requiresAccount === false && playDeclarations.requiresAccount === false, "brak konta → requiresAccount=false w obu sklepach");
   }
-  // Retencja opisuje usunięcie na wniosek do IOD; zdanie o braku kontrolki w aplikacji jest zaprzeczone,
-  // więc nie wolno wyprowadzać mechanizmu z samego słowa „DELETE”.
+  // Retencja opisuje usunięcie w aplikacji (DELETE) oraz na wniosek do IOD; oba mechanizmy muszą być spójne z deklaracją.
   const deletionNote = dataSafety.deletionNote ?? "";
   expect(/wniosek do IOD/iu.test(registration.retencja), "retencja rejestracji musi wskazywać usunięcie na wniosek do IOD");
   expect(dataSafety.deletionMechanism === true && /\bIOD\b/u.test(deletionNote), "usunięcie na wniosek do IOD → deletionMechanism=true z deletionNote wskazującą IOD");
-  if (/nie ma kontrolki cofnięcia zgody/iu.test(registration.retencja)) {
-    expect(/brak kontrolki/iu.test(deletionNote), "brak kontrolki cofnięcia zgody w aplikacji → deletionNote musi to ujawniać");
+  if (/Wyłącz powiadomienia|DELETE/iu.test(registration.retencja)) {
+    expect(/Wyłącz powiadomienia|DELETE/iu.test(deletionNote), "usunięcie w aplikacji → deletionNote musi je ujawniać");
   }
   expect(declarations.privacyEmail === facts.iod && playDeclarations.publisher.privacyEmail === facts.iod, "IOD z faktów = privacyEmail w deklaracjach");
   expect(declarations.supportEmail === facts.kontakt && googlePlay.contactEmail === facts.kontakt, "kontakt z faktów = supportEmail/contactEmail");

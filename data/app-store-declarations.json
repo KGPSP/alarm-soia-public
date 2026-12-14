@@ -25,6 +25,13 @@
       "note": "token push (APNs) — rejestracja powiadomień na serwerze KG PSP; wariant linkedToUser=false wymaga opinii IOD"
     },
     {
+      "type": "Location/Coarse Location",
+      "purposes": ["App Functionality"],
+      "linkedToUser": true,
+      "usedForTracking": false,
+      "note": "opcjonalna funkcja „Tu, gdzie jesteś” — przybliżone położenie przeliczane na urządzeniu na kod powiatu; współrzędne nie są wysyłane, do serwera trafia wyłącznie kod powiatu w rejestracji powiadomień"
+    },
+    {
       "type": "Other Data/Other Data Types",
       "purposes": ["App Functionality"],
       "linkedToUser": true,
@@ -32,7 +39,7 @@
       "note": "kody TERYT, priorytety, platforma, environment, wersja aplikacji (ten sam rekord rejestracji)"
     }
   ],
-  "dataNotCollected": ["Location", "Usage Data", "Diagnostics", "Contact Info", "User Content"],
+  "dataNotCollected": ["Usage Data", "Diagnostics", "Contact Info", "User Content"],
   "ageRating": {
     "proposed": "4+",
     "alternative": "13+ jeśli rozdział „Pierwsza pomoc” poradnika PDF = Medical or Treatment Information: Infrequent",
@@ -72,11 +79,12 @@
   "entitlements": ["critical-alerts", "time-sensitive"],
   "permissions": {
     "notifications": "alerty, dźwięk, plakietka, Critical Alerts (P1), Time Sensitive (P2)",
-    "camera": "wyłącznie latarka podczas alarmu P1"
+    "camera": "wyłącznie latarka podczas alarmu P1",
+    "location": "opcjonalna funkcja „Tu, gdzie jesteś” — lokalizacja podczas używania, wyłącznie do ustalenia powiatu na urządzeniu; współrzędne nie są wysyłane"
   },
   "automaticRelease": false,
   "phasedRelease": false,
-  "version": "1.0.5",
+  "version": "1.1.8",
   "build": null,
   "supportEmail": "pomoc@kg.straz.gov.pl",
   "privacyEmail": "iod@kg.straz.gov.pl"

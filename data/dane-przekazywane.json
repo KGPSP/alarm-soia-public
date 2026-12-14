@@ -1,23 +1,30 @@
 {
   "schemaVersion": 1,
-  "zrodlo": "fakty z kodu aplikacji ALARM.SOIA 1.0.3 (odczyt 2026-09-16); podstawa polityki prywatności i deklaracji sklepowych",
-  "host": "https://alarm.soia.info",
+  "zrodlo": "fakty z kodu aplikacji ALARM.SOIA (odczyt 2026-12-14; przygotowanie wydania 1.1.8); podstawa polityki prywatności i deklaracji sklepowych",
+  "host": "https://alarm.gov.pl",
   "administrator": "Komendant Główny Państwowej Straży Pożarnej, ul. Podchorążych 38, 00-463 Warszawa",
   "kontakt": "pomoc@kg.straz.gov.pl",
   "iod": "iod@kg.straz.gov.pl",
   "zadania": [
-    { "id": "rejestracja-push", "metoda": "POST/PATCH/DELETE", "sciezka": "/api/public/devices/{token}", "pola": ["token push (APNs lub FCM)", "platforma (ios/android)", "environment (development/production)", "wersja aplikacji (appVersion)", "lista kodów TERYT obserwowanych obszarów (terytList)", "priorytety, o których powiadamiać (priorities)"], "cel": "doręczanie powiadomień push o ostrzeżeniach dla wybranych obszarów", "retencja": "do usunięcia na wniosek do IOD albo w ramach porządkowania nieaktywnych rejestracji (okres do ustalenia przez administratora); w wersji 1.0.3 aplikacja nie ma kontrolki cofnięcia zgody wysyłającej DELETE; serwer nie tworzy konta użytkownika" },
+    { "id": "rejestracja-push", "metoda": "POST/PATCH/DELETE", "sciezka": "/api/public/devices/{token}", "pola": ["token push (APNs lub FCM)", "platforma (ios/android)", "environment (development/production)", "wersja aplikacji (appVersion)", "lista kodów TERYT obserwowanych obszarów (terytList; opcjonalnie także kod powiatu ustalony na urządzeniu z przybliżonej lokalizacji)", "priorytety, o których powiadamiać (priorities)"], "cel": "doręczanie powiadomień push o ostrzeżeniach dla wybranych obszarów", "retencja": "do usunięcia w aplikacji («Wyłącz powiadomienia» — DELETE), na wniosek do IOD albo w ramach porządkowania nieaktywnych rejestracji (okres do ustalenia przez administratora); serwer nie tworzy konta użytkownika" },
     { "id": "status-rejestracji", "metoda": "GET", "sciezka": "/api/public/devices/{token}/status", "pola": ["token push (w adresie)"], "cel": "sprawdzenie w ekranie Gotowości, czy serwer potwierdził telefon", "retencja": "jak rejestracja" },
     { "id": "lista-ostrzezen", "metoda": "GET", "sciezka": "/api/public/alerts, /api/public/alerts/{identifier}", "pola": ["brak danych użytkownika (parametry: kody TERYT, filtr aktywnych)"], "cel": "pobranie oficjalnych ostrzeżeń PL-CAP (polling co 30 s w aktywnej aplikacji)", "retencja": "logi serwera KG PSP wg zasad hostingu" },
     { "id": "granice", "metoda": "GET", "sciezka": "/api/geo/boundaries?teryt=…", "pola": ["kody TERYT obszarów"], "cel": "rysowanie granic powiatów na mapie", "retencja": "jak wyżej" },
     { "id": "aktualizacje-ota", "metoda": "GET", "sciezka": "https://u.expo.dev/f1250e0f-6b74-4539-92de-6707cfb26a3f", "pola": ["identyfikator instalacji EAS (losowy, niepowiązany ze sprzętem ani kontem)", "wersja runtime"], "cel": "sprawdzanie aktualizacji kodu aplikacji (expo-updates, dostawca Expo/EAS)", "retencja": "wg zasad Expo" }
   ],
+  "lokalizacja": {
+    "funkcja": "„Tu, gdzie jesteś” — opcjonalna, domyślnie wyłączona; włącza ją przełącznik w zakładce Moje",
+    "zgoda": "systemowa zgoda „podczas używania”, wyłącznie z przycisku funkcji; cofnięcie w ustawieniach telefonu albo wyłączenie przełącznika",
+    "pomiar": "jednorazowy odczyt przybliżonego położenia (iOS: dokładność zależna od zgody użytkownika; Android: ACCESS_COARSE_LOCATION)",
+    "przetwarzanie": "punkt przeliczany na urządzeniu na kod powiatu (TERYT) z wbudowanych granic; współrzędne niezapisywane i niewysyłane",
+    "wysylka": "wyłącznie kod powiatu jako jeden z obszarów rejestracji powiadomień (terytList)",
+    "retencja": "współrzędne tylko w pamięci jednego przebiegu; w bazie zostaje kod powiatu i stan funkcji"
+  },
   "uslugi_platformowe": [
-    { "id": "apple-maps", "platforma": "iOS", "dostawca": "Apple", "cel": "podkład mapy (kafelki) na ekranie Mapa", "uwaga": "Apple przetwarza zapytania o kafelki wg własnych zasad; aplikacja nie czyta lokalizacji urządzenia" },
+    { "id": "apple-maps", "platforma": "iOS", "dostawca": "Apple", "cel": "podkład mapy (kafelki) na ekranie Mapa", "uwaga": "Apple przetwarza zapytania o kafelki wg własnych zasad; aplikacja nie przekazuje Apple współrzędnych z opcjonalnej funkcji „Tu, gdzie jesteś”" },
     { "id": "apns-fcm", "platforma": "iOS/Android", "dostawca": "Apple / Google (Firebase Cloud Messaging)", "cel": "doręczanie powiadomień push; token wydaje platforma", "uwaga": "Firebase zbiera token FCM i wersję aplikacji na potrzeby doręczeń (ujawnienie SDK)" }
   ],
   "brak": [
-    "lokalizacja urządzenia (GPS) — aplikacja jej nie czyta; obszary wybiera użytkownik ręcznie",
     "analityka, reklamy, identyfikator reklamowy (AD_ID)",
     "raportowanie awarii — SDK Sentry jest w pakiecie, ale Sentry.init nie jest wywoływane",
     "konto użytkownika, logowanie, hasła",
@@ -25,12 +32,12 @@
     "kamera poza latarką — obraz z aparatu nie jest zapisywany ani wysyłany (latarka miga podczas alarmu P1, zgoda pytana raz przy pierwszym alarmie)"
   ],
   "lokalnie_na_telefonie": [
-    "baza SQLite: obserwowane obszary (miejsca), ostrzeżenia i komunikaty z 48 godzin, przeczytania, stan rejestracji push, ustawienia progów",
+    "baza SQLite: obserwowane obszary (miejsca), ostrzeżenia i komunikaty z 48 godzin, przeczytania, stan rejestracji push, ustawienia progów, stan funkcji „Tu, gdzie jesteś” i ustalone kody powiatów (bez współrzędnych)",
     "bezpieczny magazyn systemu (secure store): stan sesji technicznej — bez tokenów użytkownika",
-    "usunięcie: odinstalowanie aplikacji lub usunięcie danych aplikacji w systemie; rejestracja na serwerze — na wniosek do IOD (brak kontrolki cofnięcia zgody w 1.0.3)"
+    "usunięcie: odinstalowanie aplikacji lub usunięcie danych aplikacji w systemie; rejestracja na serwerze — w aplikacji («Wyłącz powiadomienia», DELETE) albo na wniosek do IOD"
   ],
   "uprawnienia": {
-    "ios": ["powiadomienia (w tym Critical Alerts i Time Sensitive — entitlement Apple MPJHKAS7D9, tylko wariant production)", "kamera (latarka podczas alarmu P1)"],
-    "android": ["POST_NOTIFICATIONS", "CAMERA (latarka)", "VIBRATE", "RECEIVE_BOOT_COMPLETED", "WAKE_LOCK", "INTERNET, ACCESS_NETWORK_STATE", "c2dm.permission.RECEIVE (FCM)"]
+    "ios": ["powiadomienia (w tym Critical Alerts i Time Sensitive — entitlement Apple MPJHKAS7D9, tylko wariant production)", "kamera (latarka podczas alarmu P1)", "lokalizacja podczas używania (opcjonalna funkcja „Tu, gdzie jesteś”)"],
+    "android": ["POST_NOTIFICATIONS", "CAMERA (latarka)", "ACCESS_COARSE_LOCATION (opcjonalna funkcja „Tu, gdzie jesteś”)", "VIBRATE", "RECEIVE_BOOT_COMPLETED", "WAKE_LOCK", "INTERNET, ACCESS_NETWORK_STATE", "c2dm.permission.RECEIVE (FCM)"]
   }
 }
