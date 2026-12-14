@@ -152,6 +152,24 @@ test("PRIVACY-FACTS polityka prywatności pokrywa każde pole z data/dane-przeka
   }
 });
 
+test("SITE-SERWER wydanie sklepowe wskazuje alarm.gov.pl, a alarm.soia.info występuje tylko jako serwer wersji testowych", async () => {
+  const privacy = await page("polityka-prywatnosci.html");
+  const summary = await page("dane-i-prywatnosc.html");
+  const sentence = /Wersje testowe \(TestFlight, testy wewnętrzne Google Play\) łączą się z serwerem testowym KG PSP <span class="mono">alarm\.soia\.info<\/span> na tych samych zasadach\./u;
+
+  for (const html of [privacy, summary]) {
+    assert.match(html, sentence);
+    assert.match(html, /alarm\.gov\.pl/u);
+  }
+  assert.match(privacy, /udostępniane przez serwer Komendy Głównej Państwowej Straży Pożarnej pod adresem <span class="mono">alarm\.gov\.pl<\/span>/u);
+  assert.match(summary, /Serwer KG PSP <span class="mono">alarm\.gov\.pl<\/span>/u);
+  for (const file of ["index.html", "bezpieczenstwo.html", "informacje-prawne.html"]) {
+    const html = await page(file);
+    assert.match(html, /alarm\.gov\.pl/u, file);
+    assert.doesNotMatch(html, /alarm\.soia\.info/u, file);
+  }
+});
+
 test("NO-TWIN-LEFTOVERS żaden plik nie zawiera pozostałości bliźniaczej witryny ani nieprawdziwej deklaracji o braku transmisji", async () => {
   const report = await checkSite(root);
   assert.deepEqual(report.twinLeftovers, []);

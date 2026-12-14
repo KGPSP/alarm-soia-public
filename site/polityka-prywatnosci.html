@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Polityka prywatności aplikacji mobilnej ALARM.SOIA wydawanej przez Komendę Główną Państwowej Straży Pożarnej: jakie dane trafiają na serwer alarm.soia.info, po co i jak je usunąć.">
+  <meta name="description" content="Polityka prywatności aplikacji mobilnej ALARM.SOIA wydawanej przez Komendę Główną Państwowej Straży Pożarnej: jakie dane trafiają na serwer alarm.gov.pl, po co i jak je usunąć.">
   <meta name="theme-color" content="#B42318">
   <title>Polityka prywatności — ALARM.SOIA</title>
   <link rel="canonical" href="https://kgpsp.github.io/alarm-soia-public/polityka-prywatnosci">
@@ -36,12 +36,12 @@
     </section>
 
     <section class="document-section" aria-labelledby="zakres"><h2 id="zakres">2. Czym jest aplikacja i skąd biorą się ostrzeżenia</h2>
-      <p>ALARM.SOIA odbiera oficjalne ostrzeżenia publikowane przez uprawnione służby w standardzie PL-CAP i udostępniane przez serwer Komendy Głównej Państwowej Straży Pożarnej pod adresem <span class="mono">alarm.soia.info</span>. Aplikacja nie ma konta użytkownika, logowania ani haseł. Obszary, dla których chcesz otrzymywać ostrzeżenia (powiaty, miasta, województwa), wskazujesz sam — aplikacja nie czyta położenia telefonu.</p>
+      <p>ALARM.SOIA odbiera oficjalne ostrzeżenia publikowane przez uprawnione służby w standardzie PL-CAP i udostępniane przez serwer Komendy Głównej Państwowej Straży Pożarnej pod adresem <span class="mono">alarm.gov.pl</span>. Aplikacja nie ma konta użytkownika, logowania ani haseł. Obszary, dla których chcesz otrzymywać ostrzeżenia (powiaty, miasta, województwa), wskazujesz sam — aplikacja nie czyta położenia telefonu. Wersje testowe (TestFlight, testy wewnętrzne Google Play) łączą się z serwerem testowym KG PSP <span class="mono">alarm.soia.info</span> na tych samych zasadach.</p>
       <div class="notice"><strong>Co opuszcza telefon.</strong> Jedyne dane o Tobie, które aplikacja wysyła na serwer KG PSP, to rejestracja powiadomień push opisana w punkcie 3. Pozostała komunikacja to pobieranie publicznych ostrzeżeń i granic administracyjnych.</div>
     </section>
 
     <section class="document-section" aria-labelledby="serwer"><h2 id="serwer">3. Dane wysyłane na serwer KG PSP</h2>
-      <p>Po wyrażeniu zgody na powiadomienia aplikacja rejestruje telefon na serwerze <span class="mono">alarm.soia.info</span>, aby serwer mógł doręczać powiadomienia o ostrzeżeniach dla wybranych obszarów. Rejestracja jest wysyłana przy włączeniu powiadomień i aktualizowana przy zmianie obszarów lub poziomów. Po wyłączeniu powiadomień w ustawieniach telefonu albo odinstalowaniu aplikacji token push traci ważność po stronie Apple lub Google i serwer nie może już doręczać powiadomień; usunięcie samej rejestracji następuje na wniosek do IOD albo w ramach porządkowania nieaktywnych rejestracji (punkt 8). Serwer nie tworzy konta użytkownika i nie łączy rejestracji z imieniem, nazwiskiem, numerem telefonu ani adresem e-mail.</p>
+      <p>Po wyrażeniu zgody na powiadomienia aplikacja rejestruje telefon na serwerze <span class="mono">alarm.gov.pl</span>, aby serwer mógł doręczać powiadomienia o ostrzeżeniach dla wybranych obszarów. Rejestracja jest wysyłana przy włączeniu powiadomień i aktualizowana przy zmianie obszarów lub poziomów. Po wyłączeniu powiadomień w ustawieniach telefonu albo odinstalowaniu aplikacji token push traci ważność po stronie Apple lub Google i serwer nie może już doręczać powiadomień; usunięcie samej rejestracji następuje na wniosek do IOD albo w ramach porządkowania nieaktywnych rejestracji (punkt 8). Serwer nie tworzy konta użytkownika i nie łączy rejestracji z imieniem, nazwiskiem, numerem telefonu ani adresem e-mail.</p>
       <div class="table-wrap">
         <table class="data-table">
           <caption class="muted">Rejestracja powiadomień push — pola przesyłane na serwer</caption>
@@ -89,7 +89,7 @@
         <li><strong>Apple Maps (tylko iPhone):</strong> podkład mapy na ekranie Mapa pochodzi z map Apple; zapytania o kafelki mapy przetwarza Apple według własnych zasad. Aplikacja nie przekazuje Apple położenia użytkownika, bo go nie zna.</li>
         <li><strong>Aktualizacje kodu aplikacji (Expo / EAS):</strong> przy uruchomieniu aplikacja sprawdza na serwerze dostawcy Expo, czy jest dostępna aktualizacja swojego kodu. Żądanie zawiera losowy identyfikator instalacji (niepowiązany ze sprzętem ani kontem) i wersję środowiska uruchomieniowego; dane te przetwarza Expo według własnych zasad.</li>
         <li><strong>Sklepy i system:</strong> pobranie aplikacji z App Store lub Google Play oraz działanie systemu iOS lub Android podlega zasadom Apple, Google i producenta telefonu, niezależnym od niniejszej polityki.</li>
-        <li><strong>Przekazywanie poza EOG:</strong> Apple, Google i Expo mają siedziby w Stanach Zjednoczonych, więc token push, identyfikator instalacji i zapytania o mapę mogą być przetwarzane poza Europejskim Obszarem Gospodarczym. Podstawą takiego przekazania są standardowe klauzule umowne zatwierdzone przez Komisję Europejską. Serwer <span class="mono">alarm.soia.info</span> działa u zewnętrznego dostawcy hostingu; jeżeli rejestracje są przetwarzane poza Europejskim Obszarem Gospodarczym, stosuje się tę samą podstawę.</li>
+        <li><strong>Przekazywanie poza EOG:</strong> Apple, Google i Expo mają siedziby w Stanach Zjednoczonych, więc token push, identyfikator instalacji i zapytania o mapę mogą być przetwarzane poza Europejskim Obszarem Gospodarczym. Podstawą takiego przekazania są standardowe klauzule umowne zatwierdzone przez Komisję Europejską. Serwer <span class="mono">alarm.gov.pl</span> działa u zewnętrznego dostawcy hostingu; jeżeli rejestracje są przetwarzane poza Europejskim Obszarem Gospodarczym, stosuje się tę samą podstawę.</li>
       </ul>
     </section>
 

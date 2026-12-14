@@ -33,7 +33,7 @@
           <caption class="muted">Dane wysyłane przez aplikację i ich odpowiedniki w formularzach sklepów</caption>
           <thead><tr><th scope="col">Dane</th><th scope="col">Dokąd i po co</th><th scope="col">App Privacy (Apple)</th><th scope="col">Bezpieczeństwo danych (Google Play)</th></tr></thead>
           <tbody>
-            <tr><td>Token push (APNs lub FCM)</td><td>Serwer KG PSP <span class="mono">alarm.soia.info</span> — doręczanie powiadomień o ostrzeżeniach dla wybranych obszarów.</td><td>Identifiers → Device ID; cel: App Functionality; powiązane z użytkownikiem przez urządzenie; nieużywane do śledzenia.</td><td>Device or other IDs; wymagane; niewspółdzielone; cel: App functionality.</td></tr>
+            <tr><td>Token push (APNs lub FCM)</td><td>Serwer KG PSP <span class="mono">alarm.gov.pl</span> — doręczanie powiadomień o ostrzeżeniach dla wybranych obszarów.</td><td>Identifiers → Device ID; cel: App Functionality; powiązane z użytkownikiem przez urządzenie; nieużywane do śledzenia.</td><td>Device or other IDs; wymagane; niewspółdzielone; cel: App functionality.</td></tr>
             <tr><td>Kody TERYT obszarów i priorytety</td><td>Serwer KG PSP — filtr powiadomień: tylko wybrane obszary i poziomy.</td><td>Other Data → Other Data Types; cel: App Functionality; nieużywane do śledzenia.</td><td>App activity → Other actions; wymagane; niewspółdzielone; cel: App functionality.</td></tr>
             <tr><td>Platforma, environment, wersja aplikacji</td><td>Serwer KG PSP — dobór kanału doręczeń i formatu powiadomienia.</td><td>Ten sam rekord Other Data Types.</td><td>Bez osobnej kategorii w formularzu (dane techniczne rejestracji).</td></tr>
             <tr><td>Losowy identyfikator instalacji (Expo)</td><td>Dostawca Expo — sprawdzanie aktualizacji kodu aplikacji; identyfikator niepowiązany ze sprzętem ani kontem.</td><td>Objęty kategorią identyfikatorów urządzenia.</td><td>Objęty kategorią Device or other IDs.</td></tr>
@@ -41,6 +41,7 @@
         </table>
       </div>
       <p>Apple i Google (usługi APNs i FCM) oraz Expo działają jako dostawcy usług na potrzeby doręczeń i aktualizacji; nie otrzymują danych do własnych celów marketingowych. Na iPhonie podkład mapy pochodzi z map Apple.</p>
+      <p>Wersje testowe (TestFlight, testy wewnętrzne Google Play) łączą się z serwerem testowym KG PSP <span class="mono">alarm.soia.info</span> na tych samych zasadach.</p>
     </section>
 
     <section class="document-section" aria-labelledby="brak"><h2 id="brak">Czego nie zbieramy</h2>
