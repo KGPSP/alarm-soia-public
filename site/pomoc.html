@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Pomoc do aplikacji ALARM.SOIA: dodawanie powiatu, powiadomienia i głośny alarm P1, Gotowość, mapa, co znaczy ĆWICZENIE, brak konta, testy otwarte, kontakt.">
+  <meta name="description" content="Pomoc do aplikacji ALARM.SOIA: dodawanie powiatu, powiadomienia i głośny alarm P1, Gotowość, mapa, co znaczy ĆWICZENIE, obszar „Tu, gdzie jesteś”, brak konta, pobieranie z App Store i Google Play, testy, kontakt.">
   <meta name="theme-color" content="#B42318">
   <title>Pomoc — ALARM.SOIA</title>
   <link rel="canonical" href="https://kgpsp.github.io/alarm-soia-public/pomoc">
@@ -26,20 +26,39 @@
   <main id="tresc" class="content content--narrow">
     <header class="page-head"><h1>Pomoc</h1><p class="lead">Najczęstsze pytania o aplikację ALARM.SOIA — od pierwszego uruchomienia po głośny alarm.</p></header>
 
+    <section class="document-section" aria-labelledby="pobierz"><h2 id="pobierz">Skąd pobrać aplikację?</h2>
+      <p>ALARM.SOIA jest bezpłatna i dostępna w Polsce:</p>
+      <ul>
+        <li>na iPhone'a — w App Store: <a href="https://apps.apple.com/pl/app/alarm-soia/id6805916290">apps.apple.com/pl/app/alarm-soia/id6805916290</a>;</li>
+        <li>na telefon z Androidem — w Google Play: <a href="https://play.google.com/store/apps/details?id=info.soia.alarm">play.google.com/store/apps/details?id=info.soia.alarm</a>.</li>
+      </ul>
+      <p>Aktualna wersja to 1.1.8 (od 15 grudnia 2026 r.). Instaluj aplikację tylko z tych stron — wydawcą jest Komenda Główna Państwowej Straży Pożarnej.</p>
+    </section>
+
     <section class="document-section" aria-labelledby="obszar"><h2 id="obszar">Jak dodać powiat, miasto albo województwo?</h2>
       <ol>
         <li>Przy pierwszym uruchomieniu aplikacja prowadzi przez trzy kroki: wskazanie obszaru, wybór poziomów i włączenie powiadomień.</li>
         <li>Później otwórz zakładkę <strong>Moje</strong> (w wersji 1.1.2 — <strong>Obserwowane</strong>, w wersjach do 1.1.1 — <strong>Powiaty</strong>) i dotknij <strong>Dodaj powiat lub województwo</strong>.</li>
         <li>Wpisz co najmniej trzy litery nazwy powiatu albo większego miasta (na przykład „Pabianice”) i wybierz wynik. Powiat obejmuje wszystkie swoje gminy; całe województwo oznacza ostrzeżenia z każdego jego powiatu.</li>
       </ol>
-      <p>Możesz obserwować do 10 obszarów — na przykład miejsce zamieszkania, pracy i dom bliskich. Aplikacja nie czyta położenia telefonu, więc obszary zawsze wskazujesz sam.</p>
+      <p>Możesz obserwować do 10 obszarów — na przykład miejsce zamieszkania, pracy i dom bliskich. Jeśli chcesz, możesz też włączyć obszar „Tu, gdzie jesteś”, opisany niżej.</p>
+    </section>
+
+    <section class="document-section" aria-labelledby="tu-gdzie-jestes"><h2 id="tu-gdzie-jestes">Co robi obszar „Tu, gdzie jesteś”?</h2>
+      <p>To opcjonalna funkcja w „Moje miejsca” (od wersji 1.1.7). Po dotknięciu <strong>Pozwól użyć lokalizacji</strong> i zgodzie systemowej aplikacja ustala na telefonie powiat, w którym jesteś — przy starcie i przy każdym powrocie do aplikacji. Powiat pojawia się na liście obserwowanych z dopiskiem „· tu, gdzie jesteś”, a blisko granicy aplikacja obserwuje też sąsiednie powiaty.</p>
+      <ul>
+        <li>Współrzędne nie opuszczają telefonu. Do serwera ostrzeżeń trafia wyłącznie kod powiatu — tak jak przy obszarach wybranych ręcznie.</li>
+        <li>Android prosi tylko o lokalizację przybliżoną, iPhone — o lokalizację „podczas używania aplikacji”, bez opcji „Zawsze”. Aplikacja nie ustala położenia w tle.</li>
+        <li>Funkcja wymaga co najmniej jednego obszaru wybranego ręcznie. Wyłączysz ją przyciskiem <strong>Wyłącz</strong> albo cofając zgodę na lokalizację w ustawieniach telefonu.</li>
+      </ul>
     </section>
 
     <section class="document-section" aria-labelledby="powiadomienia"><h2 id="powiadomienia">Powiadomienia i głośność alarmu P1</h2>
       <ul>
         <li><strong>Zgoda systemowa.</strong> Bez niej alarm nie dotrze, gdy aplikacja jest zamknięta. Włączysz ją w trzecim kroku pierwszego uruchomienia albo w Ustawieniach aplikacji (<strong>Włącz powiadomienia</strong>).</li>
         <li><strong>Głośny alarm P1.</strong> Alarm zagrożenia życia jest odtwarzany na pełną głośność, z wibracją i miganiem latarki, aż dotkniesz <strong>Zatrzymaj sygnał</strong>. Co się dzieje przy wyciszonym telefonie, opisujemy niżej, w części <a href="#wyciszenie">Wyciszony telefon i tryb „Nie przeszkadzać”</a>.</li>
-        <li><strong>Poziomy P2–P4</strong> włączasz i wyłączasz w sekcji <strong>O czym powiadamiać na telefonie</strong>. Domyślnie powiadamiamy o P1 i P2.</li>
+        <li><strong>Poziomy P2–P4</strong> ustawiasz w Ustawieniach, w grupie <strong>Ostrzeżenia</strong>: dla każdego poziomu wybierasz „Powiadomienie i lista”, „Tylko w aplikacji” albo „Ukryj”. Alarm P1 jest zawsze włączony.</li>
+        <li><strong>Wyłączenie powiadomień.</strong> Powiadomienia możesz wyłączyć w Ustawieniach aplikacji — aplikacja usuwa wtedy rejestrację telefonu z serwera, a ostrzeżenia zobaczysz tylko po jej otwarciu. Przycisk <strong>Włącz powiadomienia</strong> przywraca je.</li>
         <li><strong>Czy alarm mnie obudzi? Sprawdź</strong> — ekran Gotowości pokazuje, czy powiadomienia są włączone, czy alarm przebije wyciszenie, czy oszczędzanie baterii (a na Androidzie także wstrzymywanie nieużywanej aplikacji) nie ogranicza powiadomień i czy serwer potwierdził ten telefon. Przyciski prowadzą do właściwego ustawienia systemu; gdy telefon go nie otworzy, aplikacja podpowiada drogę ręczną. Przycisk <strong>Wyślij test powiadomienia</strong> wysyła próbne powiadomienie na ten telefon i opisuje wynik.</li>
       </ul>
       <ul class="level-list" aria-label="Poziomy ostrzeżeń">
@@ -64,19 +83,20 @@
     </section>
 
     <section class="document-section" aria-labelledby="konto"><h2 id="konto">Czy muszę zakładać konto?</h2>
-      <p>Nie. Aplikacja nie ma konta, logowania ani haseł. Jedyne dane, które trafiają na serwer KG PSP, to rejestracja powiadomień: token push wydany przez Apple lub Google oraz lista wybranych obszarów i poziomów. Szczegóły i sposób usunięcia opisuje <a href="polityka-prywatnosci">polityka prywatności</a>.</p>
+      <p>Nie. Aplikacja nie ma konta, logowania ani haseł. Jedyne dane, które trafiają na serwer KG PSP, to rejestracja powiadomień: token push wydany przez Apple lub Google oraz lista wybranych obszarów (przy obszarze „Tu, gdzie jesteś” — także kod powiatu ustalony na telefonie) i poziomów. Rejestrację usuniesz, wyłączając powiadomienia w Ustawieniach aplikacji. Szczegóły opisuje <a href="polityka-prywatnosci">polityka prywatności</a>.</p>
     </section>
 
-    <section class="document-section" aria-labelledby="pasek"><h2 id="pasek">Dlaczego u góry ekranu jest pasek „APLIKACJA TESTOWA”?</h2>
+    <section class="document-section" aria-labelledby="pasek"><h2 id="pasek">Dlaczego u góry ekranu jest pasek „APLIKACJA TESTOWA” albo „SERWER TESTOWY”?</h2>
       <p>Pomarańczowy pasek miały buildy testowe do wersji 1.0.4 (TestFlight, test wewnętrzny Google Play). Od wersji 1.0.5 aplikacja nie ma paska — także u testerów — bo ta wersja jest kandydatem do wydania publicznego. Jeśli nadal widzisz pasek, zaktualizuj aplikację. Ostrzeżenia ćwiczebne pozostają oznaczone słowem „ĆWICZENIE”.</p>
+      <p>Pasek „SERWER TESTOWY” pokazują wersje testowe połączone z serwerem testowym <span class="mono">alarm.soia.info</span>. Wydanie z App Store i Google Play (od wersji 1.1.8) łączy się z serwerem KG PSP <span class="mono">alarm.gov.pl</span> i nie ma tego paska.</p>
     </section>
 
     <section class="document-section" aria-labelledby="mapa"><h2 id="mapa">Mapa i historia</h2>
       <p>Zakładka <strong>Mapa</strong> pokazuje obszary z aktywnymi ostrzeżeniami, ich poziom i liczbę komunikatów. Od wersji 1.1.1 mapa jest zapisana w telefonie i działa także bez internetu — na iPhonie i na Androidzie. Twoje obserwowane obszary mają na mapie własny obrys, a sekcja <strong>Twoje miejsca</strong> w arkuszu pod mapą pokazuje stan każdego z nich; przycisk <strong>Legenda</strong> wyjaśnia oznaczenia. <strong>Historia</strong> (Ustawienia → Co się działo wcześniej) przechowuje ostrzeżenia z ostatnich 48 godzin i przerwy w połączeniu.</p>
     </section>
 
-    <section class="document-section" aria-labelledby="testy"><h2 id="testy">Jak dołączyć do testów otwartych?</h2>
-      <p>Aplikację można testować na iPhonie przez TestFlight — publiczny link: <a href="https://testflight.apple.com/join/nnwRz4sT">testflight.apple.com/join/nnwRz4sT</a> (działa po akceptacji wersji testowej przez Apple). Na Androidzie wersję 1.1.3 można testować przez test otwarty w Google Play: <a href="https://play.google.com/apps/testing/info.soia.alarm">play.google.com/apps/testing/info.soia.alarm</a> (dostępny w Polsce). Szczegóły i lista rzeczy do sprawdzenia: <a href="./#testy">Jak dołączyć do testów</a>. Uwagi z TestFlight najwygodniej wysłać przyciskiem „Prześlij opinię”.</p>
+    <section class="document-section" aria-labelledby="testy"><h2 id="testy">Jak dołączyć do testów kolejnych wersji?</h2>
+      <p>Do codziennego ostrzegania używaj wydania ze sklepu (<a href="#pobierz">Skąd pobrać aplikację?</a>). Kolejne wersje przed wydaniem można testować na iPhonie przez TestFlight — publiczny link: <a href="https://testflight.apple.com/join/nnwRz4sT">testflight.apple.com/join/nnwRz4sT</a> (działa po akceptacji wersji testowej przez Apple). Na Androidzie — przez test otwarty w Google Play: <a href="https://play.google.com/apps/testing/info.soia.alarm">play.google.com/apps/testing/info.soia.alarm</a> (dostępny w Polsce). Szczegóły i lista rzeczy do sprawdzenia: <a href="./#testy">Jak dołączyć do testów</a>. Uwagi z TestFlight najwygodniej wysłać przyciskiem „Prześlij opinię”.</p>
     </section>
 
     <section class="document-section" aria-labelledby="kontakt"><h2 id="kontakt">Kontakt</h2>

@@ -2,8 +2,14 @@
 
 Instrukcja dla osoby wypełniającej Google Play Console i App Store Connect. Każda wartość poniżej
 pochodzi z plików `data/` tego repozytorium (jedyne źródło prawdy; walidowane przez `npm test`),
-a ich stan to nadal `DRAFT_NOT_SUBMITTED`. Pozycje oznaczone **DECYZJA** wymagają rozstrzygnięcia
-KG PSP przed wysłaniem do recenzji (szczegóły: README, „Decyzje przed wysyłką”).
+a ich stan od 2026-12-15 to `RELEASED` (wersja 1.1.8 w obu sklepach, tylko Polska). Pozycje
+oznaczone **DECYZJA** wymagają rozstrzygnięcia KG PSP (szczegóły: README, „Decyzje przed wysyłką”).
+
+**Stan 2026-12-15:** Google Play — wersja 1.1.8 (versionCode 15) w produkcji od ok. 09:08, dostępna
+tylko w Polsce (<https://play.google.com/store/apps/details?id=info.soia.alarm>). App Store — wersja
+1.1.8 wydana o 13:14 czasu polskiego, tylko polski App Store
+(<https://apps.apple.com/pl/app/alarm-soia/id6805916290>). Opisy wycofania z 2026-09-25 niżej są
+historyczne. „Co nowego” 1.1.8: `releaseNotes` w `data/app-store.json` i `data/google-play.json`.
 
 Adresy publiczne (strona na GitHub Pages, zweryfikowane 2026-09-16):
 
@@ -67,12 +73,20 @@ Wpis aplikacji ALARM.SOIA już istnieje (ścieżka wewnętrzna od 1.0.3). Kolejn
      w tranzycie: tak; mechanizm żądania usunięcia: tak — opisać „wniosek do IOD
      (iod@kg.straz.gov.pl)”; typy: **Identyfikatory urządzenia lub inne** (token push FCM;
      wymagane, nieudostępniane, cel: funkcje aplikacji) oraz **Aktywność w aplikacji → Inne
-     działania** (kody TERYT obszarów i priorytety; jak wyżej). Wszystkie pozostałe typy: nie
-     zbierane (`notCollected`). Niezależny audyt bezpieczeństwa: nie.
+     działania** (kody TERYT obszarów i priorytety; jak wyżej) oraz **Lokalizacja → Przybliżona
+     lokalizacja** — **opcjonalnie**, nieudostępniana, cel: funkcje aplikacji (od 1.1.7 kod powiatu
+     z funkcji „Tu, gdzie jesteś”, powiązany z tokenem urządzenia; ADR-0037, decyzja M5; stan
+     publicznej sekcji potwierdzony 2026-12-15). Wszystkie pozostałe typy: nie zbierane
+     (`notCollected`). Niezależny audyt bezpieczeństwa: nie.
 4. **Kraje**: 27 państw UE z `countries`. **Cena**: bezpłatna.
 5. **Informacje o wydaniu** (przy każdej wersji): `releaseNotes` pl-PL i en-GB.
-6. **Uprawnienia wrażliwe**: brak deklaracji (`sensitivePermissionDeclarations`) — potwierdzić na
-   artefakcie produkcyjnym przed wysyłką (lista manifestu w `permissionsInManifest`).
+6. **Uprawnienia wrażliwe**: brak formularzy (`sensitivePermissionDeclarations`) — manifest 1.1.8
+   ma `ACCESS_COARSE_LOCATION` tylko na pierwszym planie, bez `ACCESS_FINE_LOCATION`,
+   `ACCESS_BACKGROUND_LOCATION`, `AD_ID`, `USE_FULL_SCREEN_INTENT`, `SCHEDULE_EXACT_ALARM`,
+   `FOREGROUND_SERVICE` i `MANAGE_EXTERNAL_STORAGE`. `permissionsInManifest` to rzeczywista lista
+   z artefaktu produkcyjnego 1.1.8 (`dumpsys package`, 2026-12-15); część uprawnień (np. pamięć,
+   biometria, `SYSTEM_ALERT_WINDOW`) wnoszą biblioteki. Przed każdą wysyłką porównać listę
+   z nowym artefaktem.
 
 ## B. App Store Connect (`data/app-store.json`, `data/app-store-declarations.json`)
 
@@ -86,8 +100,11 @@ Wpis aplikacji ALARM.SOIA już istnieje (ścieżka wewnętrzna od 1.0.3). Kolejn
 3. **Prywatność aplikacji** (`appPrivacy`): zbiera dane: tak. *Identyfikatory → Identyfikator
    urządzenia* — cel „Funkcje aplikacji”, powiązane z użytkownikiem: tak (wariant „nie” wymaga
    opinii IOD), śledzenie: nie. *Inne dane → Inne typy danych* — jak wyżej (kody TERYT,
-   priorytety, platforma, wersja). Nie zbierane: lokalizacja, dane o użyciu, diagnostyka, dane
-   kontaktowe, treści użytkownika. Śledzenie: nie.
+   priorytety, platforma, wersja). *Lokalizacja → Lokalizacja przybliżona* — cel „Funkcje
+   aplikacji”, powiązane z użytkownikiem: tak, śledzenie: nie (kod powiatu z „Tu, gdzie jesteś”,
+   uprawnienie `NSLocationWhenInUseUsageDescription`; ADR-0037, decyzja M5; stan publicznej etykiety
+   potwierdzony 2026-12-15). Nie zbierane: dane o użyciu, diagnostyka, dane kontaktowe, treści
+   użytkownika. Śledzenie: nie.
 4. **Ceny i dostępność**: bezpłatna, 27 państw UE z `countries`, wydanie ręczne
    (`releaseType: MANUAL`), bez wydania etapowego.
 5. **Zgodność z DSA (Digital Services Act)**: zadeklarować **non-trader** (`dsa.traderStatus:
@@ -133,6 +150,8 @@ Wpis aplikacji ALARM.SOIA już istnieje (ścieżka wewnętrzna od 1.0.3). Kolejn
 | 4 | ~~Akceptacja polityki prywatności przez IOD~~ — **rozstrzygnięte 2026-09-21** (obowiązuje od 21.09.2026, art. 6 ust. 1 lit. e RODO, standardowe klauzule umowne) | strona + obie konsole | polityka na stronie; `status` w `data/` zmienia się przy wysyłce |
 | 5 | Pismo „Government apps” (równolegle) | Play Console | `governmentAppProof` |
 | 6 | ~~Prawa do poradnika PDF~~ — **rozstrzygnięte 2026-09-22: treści osób trzecich z prawami** | App Store Connect | `contentRights.status` |
+| 7 | ~~Lokalizacja w App Privacy / Data safety~~ — **rozstrzygnięte (ADR-0037, M5): przybliżona lokalizacja zbierana opcjonalnie; etykiety sklepów potwierdzone 2026-12-15** | obie konsole | `appPrivacy` / `dataSafety.collected` |
+| 8 | Polityka prywatności dla 1.1.8 (serwer `alarm.gov.pl`, lokalizacja, usuwanie z aplikacji, data obowiązywania) | strona | `site/polityka-prywatnosci.html` |
 
 Po rozstrzygnięciu: wpisać wartości do `data/`, zmienić `status` na zatwierdzony, `npm test`,
 commit — dopiero potem przepisać do konsol.

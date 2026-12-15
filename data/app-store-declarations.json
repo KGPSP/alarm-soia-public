@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "status": "WITHDRAWN",
+  "status": "RELEASED",
   "primaryLanguage": "pl",
   "localizations": ["pl-PL", "en-GB"],
   "category": "UTILITIES",
@@ -12,11 +12,20 @@
     "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE",
     "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"
   ],
+  "availableIn": ["PL"],
+  "countriesNote": "countries = docelowa lista 27 państw UE; od 2026-12-15 wersja 1.1.8 jest dostępna wyłącznie w polskim App Store (availableIn)",
   "deviceFamilies": ["IPHONE"],
   "requiresAccount": false,
   "signInRequiredForReview": false,
   "dataCollected": true,
   "appPrivacy": [
+    {
+      "type": "Location/Coarse Location",
+      "purposes": ["App Functionality"],
+      "linkedToUser": true,
+      "usedForTracking": false,
+      "note": "opcjonalna funkcja „Tu, gdzie jesteś” (od 1.1.7) — położenie przeliczane na telefonie na kod powiatu; współrzędne nie opuszczają urządzenia, na serwer trafia kod powiatu w rejestracji powiadomień, powiązany z tokenem urządzenia (ADR-0037, decyzja M5); stan publicznej etykiety App Store potwierdzony 2026-12-15"
+    },
     {
       "type": "Identifiers/Device ID",
       "purposes": ["App Functionality"],
@@ -29,10 +38,10 @@
       "purposes": ["App Functionality"],
       "linkedToUser": true,
       "usedForTracking": false,
-      "note": "kody TERYT, priorytety, platforma, environment, wersja aplikacji (ten sam rekord rejestracji)"
+      "note": "kody TERYT (w tym kod powiatu ustalony na telefonie przez opcjonalną funkcję „Tu, gdzie jesteś”), priorytety, platforma, environment, wersja aplikacji (ten sam rekord rejestracji)"
     }
   ],
-  "dataNotCollected": ["Location", "Usage Data", "Diagnostics", "Contact Info", "User Content"],
+  "dataNotCollected": ["Usage Data", "Diagnostics", "Contact Info", "User Content"],
   "ageRating": {
     "proposed": "4+",
     "alternative": "13+ jeśli rozdział „Pierwsza pomoc” poradnika PDF = Medical or Treatment Information: Infrequent",
@@ -72,11 +81,13 @@
   "entitlements": ["critical-alerts", "time-sensitive"],
   "permissions": {
     "notifications": "alerty, dźwięk, plakietka, Critical Alerts (P1), Time Sensitive (P2)",
-    "camera": "wyłącznie latarka podczas alarmu P1"
+    "camera": "wyłącznie latarka podczas alarmu P1",
+    "location": "lokalizacja podczas używania aplikacji (NSLocationWhenInUseUsageDescription), bez „Zawsze” i bez tła — wyłącznie opcjonalna funkcja „Tu, gdzie jesteś”",
+    "notDeclared": "mikrofon (NSMicrophoneUsageDescription) i Face ID (NSFaceIDUsageDescription) — usunięte w wersji 1.1.8"
   },
   "automaticRelease": false,
   "phasedRelease": false,
-  "version": "1.0.5",
+  "version": "1.1.8",
   "build": null,
   "supportEmail": "pomoc@kg.straz.gov.pl",
   "privacyEmail": "iod@kg.straz.gov.pl"

@@ -108,7 +108,7 @@ test("STORE-LIMITS słowa kluczowe: przecinki bez spacji, bez powtórzeń, bez n
   await rejectsAfter((edit) => edit("app-store.json", (document) => { document.keywords["en-GB"] = "alerts, warnings"; }), /przecinki/u);
 });
 
-test("STORE-DECL Apple: 27 kodów UE, tylko IPHONE, dataCollected, Device ID + Other Data z celem App Functionality, usedForTracking=false, ageRating, DSA, encryption, Critical Alerts", async () => {
+test("STORE-DECL Apple: 27 kodów UE, tylko IPHONE, dataCollected, Coarse Location + Device ID + Other Data z celem App Functionality, usedForTracking=false, ageRating, DSA, encryption, Critical Alerts", async () => {
   const report = await checkStoreData(root);
   const declarations = await data("app-store-declarations.json");
 
@@ -116,7 +116,9 @@ test("STORE-DECL Apple: 27 kodów UE, tylko IPHONE, dataCollected, Device ID + O
   assert.deepEqual([...declarations.countries].sort(), [...EU_27].sort());
   assert.deepEqual(declarations.deviceFamilies, ["IPHONE"]);
   assert.equal(declarations.dataCollected, true);
-  assert.deepEqual(report.appPrivacyTypes, ["Identifiers/Device ID", "Other Data/Other Data Types"]);
+  assert.deepEqual(report.appPrivacyTypes, ["Location/Coarse Location", "Identifiers/Device ID", "Other Data/Other Data Types"]);
+  assert.ok(!declarations.dataNotCollected.includes("Location"));
+  assert.equal(declarations.locationNote, undefined);
   for (const entry of declarations.appPrivacy) {
     assert.deepEqual(entry.purposes, ["App Functionality"]);
     assert.equal(entry.usedForTracking, false);
@@ -132,12 +134,17 @@ test("STORE-DECL Apple: 27 kodów UE, tylko IPHONE, dataCollected, Device ID + O
   assert.equal(declarations.criticalAlertsRequest, "MPJHKAS7D9");
   assert.equal(declarations.releaseType, "MANUAL");
   assert.equal(declarations.price, "FREE");
-  assert.equal(declarations.status, "WITHDRAWN");
-  await rejectsAfter((edit) => edit("app-store-declarations.json", (document) => { document.countries = document.countries.filter((code) => code !== "PL"); }), /27 państw/u);
+  assert.equal(declarations.status, "RELEASED");
+  assert.deepEqual(declarations.availableIn, ["PL"]);
+  assert.match(declarations.permissions.location, /NSLocationWhenInUseUsageDescription/u);
+  await rejectsAfter((edit) => edit("app-store-declarations.json", (document) => { document.countries = document.countries.filter((code) => code !== "PL"); }), /27 państw|availableIn/u);
   await rejectsAfter((edit) => edit("app-store-declarations.json", (document) => { document.appPrivacy[0].usedForTracking = true; }), /śledzenia/u);
+  await rejectsAfter((edit) => edit("app-store-declarations.json", (document) => { document.appPrivacy = document.appPrivacy.filter((entry) => !/^Location\//u.test(entry.type)); document.dataNotCollected.unshift("Location"); }), /Coarse Location/u);
+  await rejectsAfter((edit) => edit("app-store-declarations.json", (document) => { document.dataNotCollected.unshift("Location"); }), /nie zbierane/u);
+  await rejectsAfter((edit) => edit("app-store-declarations.json", (document) => { document.appPrivacy[0].type = "Location/Precise Location"; }), /Coarse Location/u);
 });
 
-test("STORE-DECL Play: 27 kodów UE, governmentApp, ads=false, newsApp=false, advertisingId=false, 18_PLUS bez ograniczania nieletnich, TOOLS, Data safety z Device IDs i App activity, encryptedInTransit, deletionMechanism", async () => {
+test("STORE-DECL Play: 27 kodów UE, governmentApp, ads=false, newsApp=false, advertisingId=false, 18_PLUS bez ograniczania nieletnich, TOOLS, Data safety z opcjonalną przybliżoną lokalizacją, Device IDs i App activity, encryptedInTransit, deletionMechanism", async () => {
   const report = await checkStoreData(root);
   const declarations = await data("google-play-declarations.json");
 
@@ -153,9 +160,11 @@ test("STORE-DECL Play: 27 kodów UE, governmentApp, ads=false, newsApp=false, ad
   assert.equal(declarations.restrictMinorAccess, false);
   assert.equal(declarations.category, "TOOLS");
   assert.match(declarations.contentRating.expected, /PEGI 3/u);
-  assert.deepEqual(report.dataSafetyTypes, ["Device or other IDs", "App activity/Other actions"]);
+  assert.deepEqual(report.dataSafetyTypes, ["Device or other IDs", "Location/Approximate location", "App activity/Other actions"]);
+  assert.ok(!declarations.dataSafety.notCollected.includes("Location"));
+  assert.equal(declarations.dataSafety.locationNote, undefined);
   for (const entry of declarations.dataSafety.collected) {
-    assert.equal(entry.required, true);
+    assert.equal(entry.required, entry.type !== "Location/Approximate location");
     assert.equal(entry.shared, false);
     assert.equal(entry.ephemeral, false);
     assert.deepEqual(entry.purposes, ["App functionality"]);
@@ -163,47 +172,57 @@ test("STORE-DECL Play: 27 kodów UE, governmentApp, ads=false, newsApp=false, ad
   assert.equal(declarations.dataSafety.encryptedInTransit, true);
   assert.equal(declarations.dataSafety.deletionMechanism, true);
   assert.match(declarations.dataSafety.deletionNote, /\bIOD\b/u);
-  assert.match(declarations.dataSafety.deletionNote, /brak kontrolki/u);
+  assert.match(declarations.dataSafety.deletionNote, /Ustawieniach aplikacji/u);
+  assert.deepEqual(declarations.availableIn, ["PL"]);
+  assert.ok(declarations.permissionsInManifest.some((permission) => /^ACCESS_COARSE_LOCATION/u.test(permission)));
+  assert.ok(!declarations.permissionsInManifest.some((permission) => /ACCESS_FINE_LOCATION|ACCESS_BACKGROUND_LOCATION/u.test(permission)));
   assert.deepEqual(declarations.formFactors, ["PHONE"]);
   assert.deepEqual(declarations.publisher, site.publisher);
   await rejectsAfter((edit) => edit("google-play-declarations.json", (document) => { document.governmentApp = false; }), /governmentApp/u);
+  await rejectsAfter((edit) => edit("google-play-declarations.json", (document) => { document.dataSafety.collected.find((entry) => entry.type === "Location/Approximate location").required = true; }), /opcjonalny/u);
+  await rejectsAfter((edit) => edit("google-play-declarations.json", (document) => { document.dataSafety.collected[0].required = false; }), /wymagany/u);
+  await rejectsAfter((edit) => edit("google-play-declarations.json", (document) => { document.dataSafety.collected = document.dataSafety.collected.filter((entry) => !/^Location\//u.test(entry.type)); }), /Approximate location/u);
+  await rejectsAfter((edit) => edit("google-play-declarations.json", (document) => { document.dataSafety.notCollected.unshift("Location"); }), /nie zbierane/u);
+  await rejectsAfter((edit) => edit("google-play-declarations.json", (document) => { document.permissionsInManifest = document.permissionsInManifest.filter((permission) => !/^USE_BIOMETRIC/u.test(permission)); }), /permissionsInManifest/u);
   await rejectsAfter((edit) => edit("google-play-declarations.json", (document) => { document.dataSafety.deletionNote = "cofnięcie zgody w aplikacji"; }), /deletionNote wskazującą IOD/u);
-  await rejectsAfter((edit) => edit("google-play-declarations.json", (document) => { document.dataSafety.deletionNote = "wniosek do IOD"; }), /brak kontrolki/u);
   await rejectsAfter((edit) => edit("google-play-declarations.json", (document) => { document.targetAudience = ["13_15", "18_PLUS"]; }), /targetAudience/u);
 });
 
-test("STORE-DECL deklaracje są spójne z data/dane-przekazywane.json: token push → Device ID / Device or other IDs, TERYT → Other Data / App activity, brak lokalizacji i analityki", async () => {
+test("STORE-DECL deklaracje są spójne z data/dane-przekazywane.json: token push → Device ID / Device or other IDs, TERYT → Other Data / App activity, opcjonalna lokalizacja tylko na telefonie, brak analityki", async () => {
   const report = await checkStoreData(root);
   const facts = await data("dane-przekazywane.json");
 
   assert.match(facts.zadania[0].pola.join(" "), /token/iu);
   assert.match(facts.zadania[0].pola.join(" "), /TERYT/u);
-  assert.match(facts.brak.join(" "), /lokalizacj/iu);
+  assert.doesNotMatch(facts.brak.join(" "), /lokalizacj/iu);
+  assert.match(facts.lokalizacja.wysylka, /wyłącznie kod powiatu/u);
+  assert.match(facts.lokalizacja.przetwarzanie, /nie opuszczają urządzenia/u);
   assert.match(facts.brak.join(" "), /analityk/iu);
   assert.ok(report.consistency.some((message) => /Device ID/u.test(message)));
   assert.ok(report.consistency.some((message) => /Device or other IDs/u.test(message)));
   assert.ok(report.consistency.some((message) => /App activity/u.test(message)));
-  assert.ok(report.consistency.some((message) => /lokalizacji/u.test(message)));
+  assert.ok(report.consistency.some((message) => /ACCESS_COARSE_LOCATION/u.test(message)));
   assert.ok(report.consistency.length >= 10);
   await rejectsAfter((edit) => edit("app-store-declarations.json", (document) => { document.appPrivacy = document.appPrivacy.filter((entry) => entry.type !== "Identifiers/Device ID"); }), /Device ID/u);
-  await rejectsAfter((edit) => edit("google-play-declarations.json", (document) => { document.dataSafety.collected.push({ type: "Location/Approximate location", required: false, shared: false, ephemeral: false, purposes: ["App functionality"] }); }), /Location/u);
+  await rejectsAfter((edit) => edit("google-play-declarations.json", (document) => { document.permissionsInManifest.push("ACCESS_FINE_LOCATION"); }), /ACCESS_COARSE_LOCATION/u);
+  await rejectsAfter((edit) => edit("google-play.json", (document) => { document.fullDescription["pl-PL"] += " Bez czytania położenia telefonu."; }), /opisy sklepowe/u);
 });
 
-test("STORE-STATUS cykl życia: oba sklepy WITHDRAWN bez adresów; RELEASED wymaga adresu produktu; status obcy, rozjazd wpis↔deklaracje i adres poza RELEASED odrzucane", async () => {
-  assert.equal((await data("app-store.json")).status, "WITHDRAWN");
-  assert.equal((await data("google-play.json")).status, "WITHDRAWN");
-  assert.equal(site.storeUrls.appStore, null);
-  assert.equal(site.storeUrls.googlePlay, null);
+test("STORE-STATUS cykl życia: oba sklepy RELEASED z adresami stron produktu i dostępnością w Polsce; status obcy, rozjazd wpis↔deklaracje, brak adresu przy RELEASED, adres poza RELEASED i dostępność spoza countries odrzucane", async () => {
+  assert.equal((await data("app-store.json")).status, "RELEASED");
+  assert.equal((await data("google-play.json")).status, "RELEASED");
+  assert.equal(site.storeUrls.appStore, "https://apps.apple.com/pl/app/alarm-soia/id6805916290");
+  assert.equal(site.storeUrls.googlePlay, "https://play.google.com/store/apps/details?id=info.soia.alarm");
+  assert.equal((await data("app-store.json")).version, "1.1.8");
+  assert.equal((await data("google-play.json")).version, "1.1.8");
   await rejectsAfter((edit) => edit("google-play.json", (document) => { document.status = "PUBLISHED"; }), /status musi być jednym z/u);
   await rejectsAfter((edit) => edit("app-store-declarations.json", (document) => { document.status = "SUBMITTED_FOR_REVIEW"; }), /ten sam status/u);
-  await rejectsAfter((edit) => edit("site.json", (document) => { document.storeUrls.appStore = "https://apps.apple.com/pl/app/alarm-soia/id6805916290"; }), /musi być null/u);
+  await rejectsAfter((edit) => edit("site.json", (document) => { document.storeUrls.appStore = null; }), /stroną produktu/u);
+  await rejectsAfter((edit) => edit("site.json", (document) => { document.storeUrls.appStore = "https://apps.apple.com/app/id123"; }), /stroną produktu/u);
   await rejectsAfter(async (edit) => {
-    await edit("app-store.json", (document) => { document.status = "RELEASED"; });
-    await edit("app-store-declarations.json", (document) => { document.status = "RELEASED"; });
-  }, /stroną produktu/u);
-  await rejectsAfter(async (edit) => {
-    await edit("app-store.json", (document) => { document.status = "RELEASED"; });
-    await edit("app-store-declarations.json", (document) => { document.status = "RELEASED"; });
-    await edit("site.json", (document) => { document.storeUrls.appStore = "https://apps.apple.com/app/id123"; });
-  }, /stroną produktu/u);
+    await edit("app-store.json", (document) => { document.status = "WITHDRAWN"; });
+    await edit("app-store-declarations.json", (document) => { document.status = "WITHDRAWN"; });
+  }, /musi być null/u);
+  await rejectsAfter((edit) => edit("google-play-declarations.json", (document) => { delete document.availableIn; }), /availableIn wymagane/u);
+  await rejectsAfter((edit) => edit("app-store-declarations.json", (document) => { document.availableIn = ["US"]; }), /podzbiorem countries/u);
 });

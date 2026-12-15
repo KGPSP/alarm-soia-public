@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Wydania aplikacji ALARM.SOIA: testy otwarte na Androidzie (wersja 1.1.3) i na iPhonie przez TestFlight, statusy kanałów sklepowych oraz najważniejsze zmiany w wersjach od 1.0.2 do 1.1.3.">
+  <meta name="description" content="Wydania aplikacji ALARM.SOIA: wersja 1.1.8 w App Store i Google Play w Polsce, testy kolejnych wersji przez TestFlight i test otwarty Google Play oraz najważniejsze zmiany w wersjach od 1.0.2 do 1.1.8.">
   <meta name="theme-color" content="#B42318">
   <title>Wydania — ALARM.SOIA</title>
   <link rel="canonical" href="https://kgpsp.github.io/alarm-soia-public/wydania">
@@ -26,11 +26,66 @@
   <main id="tresc" class="content">
     <header class="page-head"><h1>Wydania</h1><p class="lead">Kanały testowe i publikacja sklepowa mają oddzielne statusy. Poniższy zapis nie zastępuje bieżącego stanu w konsoli danego sklepu.</p></header>
 
-    <section class="status-grid" aria-label="Status kanałów na 1 grudnia 2026">
-      <article class="status-card status-card--observed"><span class="status-label">Test otwarty</span><h2>TestFlight (iPhone)</h2><p>Aplikację na iPhonie może przetestować każdy przez publiczny link TestFlight: <a href="https://testflight.apple.com/join/nnwRz4sT">testflight.apple.com/join/nnwRz4sT</a>. Link zaczyna działać po akceptacji wersji testowej przez Apple — jeśli TestFlight pokazuje, że test nie przyjmuje jeszcze osób, spróbuj później. Jak dołączyć i co sprawdzić: <a href="./#testy">Jak dołączyć do testów</a>.</p></article>
-      <article class="status-card status-card--observed"><span class="status-label">Test otwarty</span><h2>Google Play (Android)</h2><p>Wersja 1.1.3 jest dostępna w teście otwartym Google Play od 30 listopada 2026 r. (Polska): <a href="https://play.google.com/apps/testing/info.soia.alarm">play.google.com/apps/testing/info.soia.alarm</a>. Jak dołączyć i co sprawdzić: <a href="./#testy">Jak dołączyć do testów</a>.</p></article>
-      <article class="status-card status-card--pending"><span class="status-label">Wstrzymane</span><h2>App Store — wydanie publiczne</h2><p>Wydanie w App Store pozostaje wstrzymane decyzją wydawcy od 25 września 2026 r. Wersja 1.0.5 została zatwierdzona przez Apple i wydana w App Store 23 września 2026 r. w 27 państwach Unii Europejskiej, a 25 września 2026 r. wycofana ze sprzedaży; osoby, które zdążyły ją pobrać, zachowują aplikację. Testy otwarte nie są wydaniem publicznym.</p></article>
-      <article class="status-card status-card--observed"><span class="status-label">Dostępne w Polsce</span><h2>Google Play — wydanie publiczne</h2><p>Od 30 listopada 2026 r. aplikacja jest dostępna w Google Play w Polsce (wersja produkcyjna 1.0.5). Wcześniej, 25 września 2026 r., dostępność wersji 1.0.5 w Google Play ustawiono na „wycofana”, zanim pojawiła się w sklepie.</p></article>
+    <section class="status-grid" aria-label="Status kanałów na 15 grudnia 2026">
+      <article class="status-card status-card--observed"><span class="status-label">Dostępna</span><h2>App Store — wydanie publiczne</h2><p>Wersja 1.1.8 jest dostępna w App Store od 15 grudnia 2026 r., wyłącznie w polskim App Store: <a href="https://apps.apple.com/pl/app/alarm-soia/id6805916290">apps.apple.com/pl/app/alarm-soia/id6805916290</a>. Wcześniej wersja 1.0.5 była w App Store od 23 do 25 września 2026 r., kiedy wydawca wstrzymał jej dystrybucję.</p></article>
+      <article class="status-card status-card--observed"><span class="status-label">Dostępna</span><h2>Google Play — wydanie publiczne</h2><p>Wersja 1.1.8 jest w Google Play od 15 grudnia 2026 r., wyłącznie w Polsce: <a href="https://play.google.com/store/apps/details?id=info.soia.alarm">play.google.com/store/apps/details?id=info.soia.alarm</a>. Wcześniej, od 30 listopada 2026 r., w Polsce była dostępna wersja 1.0.5.</p></article>
+      <article class="status-card status-card--observed"><span class="status-label">Testy kolejnych wersji</span><h2>TestFlight (iPhone)</h2><p>Kolejne wersje przed wydaniem może przetestować każdy przez publiczny link TestFlight: <a href="https://testflight.apple.com/join/nnwRz4sT">testflight.apple.com/join/nnwRz4sT</a>. Link działa, gdy Apple zaakceptuje wersję testową — jeśli TestFlight pokazuje, że test nie przyjmuje jeszcze osób, spróbuj później. Jak dołączyć: <a href="./#testy">Testowanie kolejnych wersji</a>.</p></article>
+      <article class="status-card status-card--observed"><span class="status-label">Testy kolejnych wersji</span><h2>Google Play — test otwarty (Android)</h2><p>Test otwarty Google Play (Polska) służy do sprawdzania kolejnych wersji przed wydaniem: <a href="https://play.google.com/apps/testing/info.soia.alarm">play.google.com/apps/testing/info.soia.alarm</a>. Jak dołączyć: <a href="./#testy">Testowanie kolejnych wersji</a>.</p></article>
+    </section>
+
+    <section class="section" aria-labelledby="v118"><div class="section-heading"><h2 id="v118">Wersja 1.1.8 — 15 grudnia 2026</h2><p>Wydanie z nowym serwerem: aplikacja łączy się z serwerem KG PSP <span class="mono">alarm.gov.pl</span>. Ta wersja jest dostępna w App Store i Google Play w Polsce.</p></div>
+      <ul>
+        <li>aplikacja pobiera ostrzeżenia i rejestruje powiadomienia na serwerze KG PSP <span class="mono">alarm.gov.pl</span> (do wersji 1.1.7 — <span class="mono">alarm.soia.info</span>); po aktualizacji telefon sam rejestruje się na nowym serwerze, a ekran „Źródła danych” pokazuje adres, z którego aplikacja faktycznie pobiera komunikaty;</li>
+        <li>wersje testowe połączone z serwerem testowym <span class="mono">alarm.soia.info</span> mają u góry pasek „SERWER TESTOWY”;</li>
+        <li>„Brak ostrzeżeń.” pojawia się tylko wtedy, gdy serwer potwierdzi pełną listę; w innym razie aplikacja mówi „Nie widzę ostrzeżeń, ale serwer nie potwierdził pełnej listy.”;</li>
+        <li>po ponownym uruchomieniu bez sieci aplikacja pokazuje ostatnią zapisaną listę aktywnych ostrzeżeń, a Historia po odzyskaniu łączności poprawnie rozpoznaje odwołania i wygaśnięcia;</li>
+        <li>gdy powiadomienia są wyłączone, Ustawienia mówią „Powiadomienia są wyłączone na tym telefonie.”; jeśli usunięcie rejestracji z serwera się nie uda, aplikacja ponawia je sama i podaje godzinę kolejnej próby;</li>
+        <li>gdy próba alarmu P1 jest niedostępna, Gotowość wyjaśnia, że zwykłe powiadomienie testowe przy wyciszonym telefonie przyjdzie bez dźwięku;</li>
+        <li>syrena P1 działa poprawnie także wtedy, gdy lista ostrzeżeń i obserwowane miejsca zmieniają się jednocześnie;</li>
+        <li>na Androidzie TalkBack odczytuje bieżący stan karty Obszarów;</li>
+        <li>na iPhonie aplikacja nie deklaruje już dostępu do mikrofonu ani Face ID, z których nie korzysta.</li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="v117"><div class="section-heading"><h2 id="v117">Wersja 1.1.7 — 13 grudnia 2026</h2><p>Nowy, opcjonalny obszar „Tu, gdzie jesteś”, wyłączanie powiadomień w aplikacji oraz wiele poprawek alarmu P1, powiadomień, Mapy i Historii.</p></div>
+      <ul>
+        <li>obszar „Tu, gdzie jesteś” w „Moje miejsca”: po zgodzie („Pozwól użyć lokalizacji”) aplikacja ustala na telefonie powiat, w którym jesteś — przy starcie i przy każdym powrocie do aplikacji; blisko granicy obserwuje też sąsiednie powiaty. Do serwera trafia wyłącznie kod powiatu. Android prosi tylko o lokalizację przybliżoną, iPhone — o lokalizację „podczas używania aplikacji”, bez opcji „Zawsze”. Funkcję wyłącza przycisk „Wyłącz”; wymaga co najmniej jednego obszaru wybranego ręcznie;</li>
+        <li>powiadomienia można wyłączyć w Ustawieniach aplikacji — aplikacja usuwa wtedy rejestrację telefonu z serwera, a Obszary pokazują baner z przyciskiem „Włącz powiadomienia”; usunięcie ostatniego obserwowanego miejsca również usuwa rejestrację;</li>
+        <li>po teście powiadomienia Gotowość podaje, do kiedy można na niego odpowiedzieć;</li>
+        <li>wygasłe i zastąpione ostrzeżenia mają nagłówek „Ostrzeżenie wygasło …” albo „Ostrzeżenie zastąpiono nowszym komunikatem.”, a dawne zalecenia — oznaczenie „Treść archiwalna.”;</li>
+        <li>gdy odświeżenie się nie uda, ekran Alarmu zachowuje ostatnią treść i uprzedza: „Nie mogę potwierdzić aktualności ostrzeżenia.”;</li>
+        <li>syrena P1 rusza tylko dla ważnego ostrzeżenia, którego obszar jest jednoznacznie potwierdzony; podniesienie ostrzeżenia z P2 do P1 uruchamia syrenę, a po ponownym uruchomieniu aplikacja sprawdza aktywny alarm P1 jeszcze raz;</li>
+        <li>na Androidzie wyciszenie lub blokada kanału alarmu ustawione w telefonie zostają zachowane po aktualizacji aplikacji;</li>
+        <li>na Mapie dotknięcie obszaru z kilkoma ostrzeżeniami otwiera ich listę, a niepełny zasięg ostrzeżenia jest oznaczony;</li>
+        <li>na iPhonie Ustawienia i Gotowość pokazują, czy alerty krytyczne są włączone w telefonie;</li>
+        <li>rejestracja telefonu i jej usuwanie działają wyłącznie przez szyfrowane połączenie HTTPS;</li>
+        <li>czytniki ekranu: jeden nagłówek przy odwołanym ostrzeżeniu i poprawne odczyty na Mapie po korekcie ostrzeżenia.</li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="v116"><div class="section-heading"><h2 id="v116">Wersja 1.1.6 — 7 grudnia 2026</h2><p>Wydanie poprawkowe: wybór obszaru pokazuje obszary, które już obserwujesz.</p></div>
+      <ul>
+        <li>przy pustym polu wyszukiwania arkusz „Dodaj powiat lub województwo” pokazuje sekcję „Już obserwujesz”, więc pierwszy wybór w kreatorze pierwszego uruchomienia nie wygląda na utracony.</li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="v115"><div class="section-heading"><h2 id="v115">Wersja 1.1.5 — 7 grudnia 2026</h2><p>Prostsze Ustawienia z jednym wyborem dla każdego poziomu ostrzeżeń i spójny stan powiadomień.</p></div>
+      <ul>
+        <li>Ustawienia w pięciu grupach: „Czy alarm do Ciebie dotrze”, „Ostrzeżenia”, „Mapa”, „Więcej” oraz „Dla testerów: adres serwera”;</li>
+        <li>dla poziomów P2–P4 jeden wybór: „Powiadomienie i lista”, „Tylko w aplikacji” albo „Ukryj”; alarm P1 jest zawsze włączony („Zawsze: dźwięk i lista”);</li>
+        <li>na Androidzie po odebraniu zgody w ustawieniach telefonu wiersz „Powiadomienia” pokazuje „Wyłączone”, a wiersz P1 podpowiada „Najpierw włącz powiadomienia.”.</li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="v114"><div class="section-heading"><h2 id="v114">Wersja 1.1.4 — 5 grudnia 2026</h2><p>Wydanie poprawkowe: dźwięk i odbiór alarmu P1 na Androidzie, tryb „Nie przeszkadzać” w Gotowości i przesuwanie Mapy przyciskami.</p></div>
+      <ul>
+        <li>na Androidzie syrena P1 gra jako dźwięk alarmu, a alarm P1 jest odbierany także zaraz po uruchomieniu telefonu;</li>
+        <li>Gotowość na Androidzie pokazuje, czy tryb „Nie przeszkadzać” dopuszcza alarmy, i prowadzi do jego ustawień; komunikat o oszczędzaniu baterii jest spokojniejszy i dokładniejszy;</li>
+        <li>Mapę można przesuwać przyciskami kierunków, bez przeciągania palcem;</li>
+        <li>ostrzeżenie dla powiatu albo gminy nie zamalowuje już na Mapie całego województwa;</li>
+        <li>napis o źródle mapy (GUGiK) rośnie razem z dużym tekstem do 200%;</li>
+        <li>pewniejsze dopasowanie ostrzeżeń do obszarów i odporność na uszkodzone odpowiedzi serwera oraz nieprawidłowe linki.</li>
+      </ul>
     </section>
 
     <section class="section" aria-labelledby="v113"><div class="section-heading"><h2 id="v113">Wersja 1.1.3 — 29 listopada 2026</h2><p>Wydanie poprawkowe po 1.1.2: nowa nazwa zakładki, czytelniejszy pełny ekran Alarmu i prostsze uruchamianie aplikacji „Gdzie się ukryć PL”. Ta wersja trafia do testów otwartych.</p></div>
@@ -130,7 +185,7 @@
     <section class="section" aria-labelledby="znaczenie"><div class="section-heading"><h2 id="znaczenie">Jak czytać statusy</h2><p>„Build”, „test”, „wysłano do przeglądu”, „zatwierdzono” i „opublikowano” to różne kamienie milowe.</p></div>
       <div class="card-grid">
         <article class="card"><span class="number">TEST</span><h3>TestFlight i testy Google Play</h3><p>Kanały testowe umożliwiają ocenę aplikacji przed wydaniem — test wewnętrzny przez wskazanych testerów, test otwarty przez każdego, kto dołączy z publicznego linku. Żaden z nich nie jest równoznaczny z publicznym wydaniem produkcyjnym.</p></article>
-        <article class="card"><span class="number">PRODUKCJA</span><h3>App Store i Google Play</h3><p>Wysłanie do przeglądu, akceptacja i faktyczna dostępność dla użytkowników w 27 państwach Unii Europejskiej są raportowane oddzielnie.</p></article>
+        <article class="card"><span class="number">PRODUKCJA</span><h3>App Store i Google Play</h3><p>Wysłanie do przeglądu, akceptacja i faktyczna dostępność dla użytkowników (obecnie w Polsce) są raportowane oddzielnie.</p></article>
       </div>
     </section>
   </main>

@@ -121,6 +121,15 @@ export async function checkStoreData(repositoryRoot) {
     }
   }
 
+  // Przy statusie RELEASED deklaracje wskazują kraje, w których aplikacja jest faktycznie dostępna
+  // (availableIn) — podzbiór docelowej listy countries.
+  for (const [name, document] of [["app-store-declarations.json", appStoreDeclarations], ["google-play-declarations.json", googlePlayDeclarations]]) {
+    if (document.status !== "RELEASED") continue;
+    const available = document.availableIn;
+    if (!Array.isArray(available) || available.length === 0) throw new Error(`${name}: availableIn wymagane przy statusie RELEASED`);
+    if (!available.every((code) => document.countries.includes(code))) throw new Error(`${name}: availableIn musi być podzbiorem countries`);
+  }
+
   // App Store — limity per lokalizacja
   const apple = { characters: {}, bytes: {} };
   for (const [field, limit] of Object.entries(APPLE_CHARACTER_LIMITS)) {
@@ -221,7 +230,11 @@ export async function checkStoreData(repositoryRoot) {
   if (!dataSafety || !Array.isArray(dataSafety.collected)) throw new Error("google-play-declarations.json: brak dataSafety.collected");
   const dataSafetyTypes = dataSafety.collected.map((entry) => entry.type);
   for (const entry of dataSafety.collected) {
-    if (entry.required !== true || entry.shared !== false || entry.ephemeral !== false) throw new Error(`google-play-declarations.json: ${entry.type} musi być required, niewspółdzielony, nieulotny`);
+    if (entry.shared !== false || entry.ephemeral !== false) throw new Error(`google-play-declarations.json: ${entry.type} musi być niewspółdzielony i nieulotny`);
+    // Jedynie lokalizacja (opcjonalna funkcja „Tu, gdzie jesteś”) jest zbierana opcjonalnie; reszta jest wymagana.
+    const optional = /^Location\//u.test(entry.type);
+    if (optional && entry.required !== false) throw new Error(`google-play-declarations.json: ${entry.type} musi być opcjonalny (required=false)`);
+    if (!optional && entry.required !== true) throw new Error(`google-play-declarations.json: ${entry.type} musi być wymagany (required=true)`);
     requireEqual(entry.purposes, ["App functionality"], `google-play-declarations.json: ${entry.type}.purposes`);
   }
   requireEqual(dataSafety.encryptedInTransit, true, "google-play-declarations.json: dataSafety.encryptedInTransit");
@@ -259,6 +272,24 @@ export async function checkStoreData(repositoryRoot) {
     expect(playDeclarations.advertisingId === false && playDeclarations.ads === false, "brak reklam → advertisingId=false, ads=false");
     expect(declarations.appPrivacy.every((entry) => entry.usedForTracking === false), "brak analityki → usedForTracking=false");
   }
+  // Opcjonalna funkcja „Tu, gdzie jesteś” (ADR-0037, decyzja M5): kod powiatu wyliczony z położenia trafia
+  // na serwer z tokenem urządzenia, więc obie konsole deklarują przybliżoną lokalizację jako zbieraną —
+  // tak jak publiczne etykiety sklepów. Android prosi tylko o lokalizację przybliżoną, a opisy sklepowe
+  // nie twierdzą, że aplikacja nie używa lokalizacji.
+  if (facts.lokalizacja) {
+    const appleLocation = declarations.appPrivacy.find((entry) => entry.type === "Location/Coarse Location");
+    const playLocation = dataSafety.collected.find((entry) => entry.type === "Location/Approximate location");
+    expect(appleLocation?.linkedToUser === true && appleLocation?.usedForTracking === false && !appPrivacyTypes.includes("Location/Precise Location"), "lokalizacja → App Privacy: Location/Coarse Location, powiązana z użytkownikiem, bez śledzenia, bez Precise Location");
+    expect(playLocation?.required === false && playLocation?.shared === false && !dataSafetyTypes.includes("Location/Precise location"), "lokalizacja → Data safety: Location/Approximate location, opcjonalna, niewspółdzielona, bez Precise location");
+    expect(!declarations.dataNotCollected.includes("Location") && !(dataSafety.notCollected ?? []).includes("Location"), "lokalizacja → bez Location na listach „nie zbierane”");
+    expect(playDeclarations.contentRating?.questionnaire?.sharesUserLocation === false, "lokalizacja → content rating: bez udostępniania lokalizacji innym użytkownikom");
+    const manifest = (playDeclarations.permissionsInManifest ?? []).join(" ");
+    expect(typeof declarations.permissions?.location === "string" && /WhenInUse/u.test(declarations.permissions.location), "lokalizacja → App Store: uprawnienie NSLocationWhenInUseUsageDescription w permissions.location");
+    expect(/ACCESS_COARSE_LOCATION/u.test(manifest) && !/ACCESS_FINE_LOCATION|ACCESS_BACKGROUND_LOCATION/u.test(manifest), "lokalizacja → Play: tylko ACCESS_COARSE_LOCATION w permissionsInManifest");
+    const listings = [...LOCALES.map((locale) => appStore.description[locale]), ...LOCALES.map((locale) => googlePlay.fullDescription[locale])].join("\n");
+    expect(!/bez czytania położenia|nie czyta położenia|no reading of your phone's location|no location\b/iu.test(listings), "lokalizacja → opisy sklepowe bez twierdzenia o braku lokalizacji");
+  }
+  requireEqual(facts.uprawnienia?.android, playDeclarations.permissionsInManifest, "dane-przekazywane.json: uprawnienia.android vs google-play-declarations.json: permissionsInManifest");
   if (/konto/iu.test(absent)) {
     expect(declarations.requiresAccount === false && playDeclarations.requiresAccount === false, "brak konta → requiresAccount=false w obu sklepach");
   }

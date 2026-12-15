@@ -26,7 +26,7 @@ ani tabletów z Androidem (patrz „Decyzje przed wysyłką”).
 | `site/` | katalog publikowany 1:1 — płaskie pliki `.html` (`pomoc.html` → `/pomoc`), `404.html`, `robots.txt`, `sitemap.xml`, `assets/` |
 | `site/assets/css/alarm-<8 hex>.css` | jedyny arkusz stylów; nazwa = pierwsze 8 znaków SHA-256 treści (ochrona przed starym cache) |
 | `site/assets/` | znak SVG, ikona 512, grafika promocyjna 1024×500, obraz OG 1200×630, zrzuty App Store (1320×2868 oraz 1284×2778 dla slotu 6,5") i Google Play (1080×1920) |
-| `data/site.json` | origin publiczny, ścieżka bazowa, lista tras, wydawca, adresy sklepów (puste do publikacji) |
+| `data/site.json` | origin publiczny, ścieżka bazowa, lista tras, wydawca, adresy stron produktu w sklepach (od 2026-12-15) |
 | `data/dane-przekazywane.json` | fakty o danych opuszczających telefon — jedyne źródło prawdy dla polityki prywatności |
 | `data/app-store.json`, `data/app-store-declarations.json` | wpis i deklaracje App Store Connect (pl-PL + en-GB) |
 | `data/google-play.json`, `data/google-play-declarations.json` | wpis i deklaracje Play Console (pl-PL + en-GB) |
@@ -49,7 +49,8 @@ npm run check
 ```
 
 `npm test` uruchamia testy nazwane identyfikatorami kryteriów akceptacji (`SITE-ROUTES`, `SITE-CHECK`,
-`ASSETS-DIMS`, `PRIVACY-FACTS`, `NO-TWIN-LEFTOVERS`, `STORE-LIMITS`, `STORE-DECL`). `npm run check`
+`ASSETS-DIMS`, `ASSETS-CONTENT`, `PRIVACY-FACTS`, `NO-TWIN-LEFTOVERS`, `SITE-STORES`, `STORE-LIMITS`, `STORE-DECL`,
+`STORE-STATUS`). `npm run check`
 wypisuje raport JSON i kończy się kodem 1 przy pierwszym naruszeniu.
 
 Witryna nie ma zależności produkcyjnych ani deweloperskich, analityki, formularzy, skryptów,
@@ -123,27 +124,31 @@ IOD, Biuro Ochrony Ludności) przed wpisaniem do konsol sklepów:
     właściciela produktu): obowiązuje od 21 września 2026 r.; podstawa prawna art. 6 ust. 1 lit. e
     RODO; przekazywanie poza EOG — standardowe klauzule umowne; rejestracja usuwana na wniosek albo
     przez serwer po zgłoszeniu nieważnego tokenu przez Apple lub Google (serwer nie ma porządkowania
-    po czasie); token push zadeklarowany jako „Linked to You”. Pliki `data/` zostają w stanie
-    `DRAFT_NOT_SUBMITTED` do chwili wysyłki do recenzji (wymóg walidatora).
+    po czasie); token push zadeklarowany jako „Linked to You”. Aktualizacja dla wersji 1.1.8
+    (serwer `alarm.gov.pl`, opcjonalna lokalizacja „Tu, gdzie jesteś”, usuwanie rejestracji
+    z aplikacji, nowa data obowiązywania) **czeka na akceptację KG PSP/IOD** — PR
+    `docs/stan-1-1-8-sklepy`.
 11. **Ikona 512** — `icon-512.png` jest 32-bitowym PNG z kanałem alfa (typ koloru 6), tak jak opisuje
     ją Play Console; skrypt kontrolny dopuszcza też wariant 24-bitowy, gdyby konsola zażądała pliku
     bez przezroczystości. Skrypt dekoduje też piksele ikony i odrzuca planszę prawie jednolitą
     (poza dominującym kolorem mniej niż 5% pikseli) — 2026-11-30 do Play trafił zrzut
     niezaładowanego obrazka (biały kwadrat, 0,87% pikseli poza tłem). Źródłem ikony jest
     `assets/icon.png` aplikacji (biały trójkąt na czerwonym tle).
-12. **Adres sklepów** — App Store: wydanie 1.0.5 opublikowane 2026-09-23, **wycofane ze sprzedaży
-    2026-09-25 decyzją wydawcy** (Pricing and Availability → 0 krajów; odwracalne przez „Manage
-    Availability”). Google Play: wersja produkcyjna w przeglądzie od 2026-09-22, **2026-09-25 dostępność
-    ustawiona na „Wycofane”** (Ustawienia zaawansowane → Dostępność aplikacji) — po zatwierdzeniu
-    aplikacja nie pojawi się w sklepie. Statusy w `data/`: oba `WITHDRAWN`, `storeUrls` = `null`;
-    walidator (`check-store-data`) wymaga adresu produktu dokładnie przy statusie `RELEASED`
-    i `null` przy każdym innym. Ponowne udostępnienie: przywrócić kraje w ASC i „Opublikowane”
-    w Play, ustawić `RELEASED` + adresy, dodać przyciski pobierania na stronie głównej.
+12. **Adres sklepów** — od 2026-12-15 wersja 1.1.8 jest dostępna w obu sklepach, wyłącznie
+    w Polsce: Google Play — produkcja od ok. 09:08 (versionCode 15),
+    <https://play.google.com/store/apps/details?id=info.soia.alarm>; App Store — wydana o 13:14
+    czasu polskiego (2026-12-15T12:14:55Z), tylko polski App Store,
+    <https://apps.apple.com/pl/app/alarm-soia/id6805916290>. Wcześniejsze wycofanie z 2026-09-25
+    (ASC 0 krajów, Play „Wycofane”) jest nieaktualne. Statusy w `data/`: oba `RELEASED`,
+    `storeUrls` = strony produktu, `availableIn: ["PL"]` w deklaracjach (`countries` zostaje
+    docelową listą 27 państw UE). Walidator (`check-store-data`) wymaga adresu produktu dokładnie
+    przy statusie `RELEASED`, `null` przy każdym innym, a przy `RELEASED` — niepustego
+    `availableIn` będącego podzbiorem `countries`. Strona główna i Pomoc linkują do obu sklepów.
 
-13. **Cofnięcie zgody w aplikacji** — polityka i Data safety opisują usunięcie rejestracji na wniosek
-    do IOD, bo wersja 1.0.3 nie ma w Ustawieniach kontrolki, która wysyłałaby żądanie usunięcia
-    (`DELETE /api/public/devices/{token}`). Decyzja produktowa: wdrożyć w kolejnej wersji (osobny PR)
-    i wtedy zaktualizować politykę oraz `deletionNote`.
+13. **Cofnięcie zgody w aplikacji** — wdrożone w wersji 1.1.7: wyłączenie powiadomień
+    w Ustawieniach aplikacji albo usunięcie ostatniego obszaru wysyła żądanie usunięcia rejestracji
+    (`DELETE /api/public/devices/{token}`). Polityka i `deletionNote` opisują to od PR
+    `docs/stan-1-1-8-sklepy`; wniosek do IOD zostaje drugą drogą.
 14. **Nadawca na zrzutach ćwiczebnych** — rozstrzygnięte 2026-09-21 razem z pozycją 8: alerty
     ĆWICZENIE na zrzutach mają nadawcę „Państwowa Straż Pożarna (ćwiczenie)”; wcześniejsze zrzuty
     przypisywały je „Rządowemu Centrum Bezpieczeństwa” (lokalna Brama sprzed ADR-0109).
@@ -153,6 +158,18 @@ IOD, Biuro Ochrony Ludności) przed wpisaniem do konsol sklepów:
     z czytnikiem ekranu), informacje zwrotne i procedura skargowa. Daty sporządzenia i przeglądu
     oraz status do potwierdzenia przez koordynatora dostępności KG PSP; następny przegląd
     najpóźniej do 31 marca 2027 r.
+16. **Lokalizacja w deklaracjach sklepowych** — rozstrzygnięte zgodnie z ADR-0037 (decyzja M5)
+    aplikacji; stan publicznych etykiet obu sklepów potwierdzony 2026-12-15. Od wersji 1.1.7
+    aplikacja ma opcjonalny obszar „Tu, gdzie jesteś” (iOS `NSLocationWhenInUseUsageDescription`,
+    Android `ACCESS_COARSE_LOCATION`). Współrzędne nie opuszczają telefonu, ale kod powiatu
+    ustalony z położenia trafia na serwer w rejestracji powiadomień, powiązany z tokenem
+    urządzenia — dlatego `data/*-declarations.json` deklarują lokalizację jako zbieraną: App Store
+    *Location → Coarse Location* (powiązana z użytkownikiem, cel App Functionality, bez śledzenia),
+    Google Play *Lokalizacja → Przybliżona lokalizacja* (opcjonalnie, cel Funkcje aplikacji,
+    bez udostępniania). `npm test` odrzuca lokalizację na listach „nie zbierane” i twierdzenia
+    stron, że lokalizacja nie jest zbierana. `permissionsInManifest` to rzeczywista lista uprawnień
+    z artefaktu produkcyjnego 1.1.8 (versionCode 15, `dumpsys package`), równa
+    `uprawnienia.android` w `data/dane-przekazywane.json`; część uprawnień wnoszą biblioteki.
 
 ## Prawa
 

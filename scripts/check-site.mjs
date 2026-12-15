@@ -489,6 +489,17 @@ export async function checkSite(repositoryRoot) {
     if (!keyword.test(summary)) throw new Error(`Strona Dane i prywatność nie zawiera ${keyword}`);
   }
 
+  // Opcjonalna lokalizacja („Tu, gdzie jesteś”): polityka i podsumowanie opisują ją razem z tym, że
+  // współrzędne nie opuszczają telefonu, a żadna strona nie twierdzi, że aplikacja nie czyta położenia.
+  if (facts.lokalizacja) {
+    for (const [file, html] of [["polityka-prywatnosci.html", policy], ["dane-i-prywatnosc.html", summary]]) {
+      if (!/Tu, gdzie jesteś/u.test(html) || !/współrzędne/iu.test(html)) throw new Error(`${file}: brak opisu funkcji „Tu, gdzie jesteś” i współrzędnych (data/dane-przekazywane.json → lokalizacja)`);
+    }
+    for (const [file, html] of pages) {
+      if (/nie czyta (?:położenia|lokalizacji)|brak lokalizacji|lokalizacj\p{L}* nie (?:jest|są) zbieran|nie zbiera\p{L}* (?:\p{L}+ )?lokalizacj/iu.test(html)) forbiddenMatches.push(`${file}:twierdzenie o braku lokalizacji`);
+    }
+  }
+
   if (forbiddenMatches.length > 0) throw new Error(forbiddenMatches.join(", "));
   if (twinLeftovers.length > 0) throw new Error(`Pozostałości bliźniaka: ${twinLeftovers.join(", ")}`);
   if (externalRuntimeUrls.length > 0) throw new Error(`Zewnętrzne zasoby runtime: ${externalRuntimeUrls.join(", ")}`);
