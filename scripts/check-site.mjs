@@ -496,7 +496,7 @@ export async function checkSite(repositoryRoot) {
       if (!/Tu, gdzie jesteś/u.test(html) || !/współrzędne/iu.test(html)) throw new Error(`${file}: brak opisu funkcji „Tu, gdzie jesteś” i współrzędnych (data/dane-przekazywane.json → lokalizacja)`);
     }
     for (const [file, html] of pages) {
-      if (/nie czyta (?:położenia|lokalizacji)|brak lokalizacji/iu.test(html)) forbiddenMatches.push(`${file}:twierdzenie o braku lokalizacji`);
+      if (/nie czyta (?:położenia|lokalizacji)|brak lokalizacji|lokalizacj\p{L}* nie (?:jest|są) zbieran|nie zbiera\p{L}* (?:\p{L}+ )?lokalizacj/iu.test(html)) forbiddenMatches.push(`${file}:twierdzenie o braku lokalizacji`);
     }
   }
 

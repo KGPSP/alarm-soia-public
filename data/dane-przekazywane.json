@@ -18,7 +18,8 @@
     "zgoda": "iOS: lokalizacja „podczas używania aplikacji”, bez opcji „Zawsze”; Android: wyłącznie lokalizacja przybliżona (ACCESS_COARSE_LOCATION, bez ACCESS_FINE_LOCATION); bez lokalizacji w tle",
     "pomiar": "przy starcie aplikacji i przy każdym powrocie do aplikacji, tylko gdy funkcja jest włączona",
     "przetwarzanie": "położenie jest przeliczane na telefonie na kod powiatu (TERYT) na podstawie granic zapisanych w aplikacji; blisko granicy powiatu aplikacja obserwuje też sąsiednie powiaty; współrzędne nie opuszczają urządzenia i nie są zapisywane w bazie aplikacji",
-    "wysylka": "do serwera ostrzeżeń trafia wyłącznie kod powiatu (TERYT) w liście obszarów rejestracji powiadomień — tak jak przy obszarach wybranych ręcznie",
+    "wysylka": "do serwera ostrzeżeń trafia wyłącznie kod powiatu (TERYT) w liście obszarów rejestracji powiadomień — tak jak przy obszarach wybranych ręcznie; kod jest powiązany z tokenem push urządzenia, więc jest przybliżoną lokalizacją telefonu",
+    "deklaracje": "App Store: Location → Coarse Location (Data Linked to You, App Functionality, bez śledzenia); Google Play: Lokalizacja → Przybliżona lokalizacja, opcjonalnie, Funkcje aplikacji (ADR-0037, decyzja M5)",
     "lokalnie": "kody ostatnio ustalonych powiatów i stan funkcji, bez współrzędnych"
   },
   "uslugi_platformowe": [
@@ -29,7 +30,7 @@
     "analityka, reklamy, identyfikator reklamowy (AD_ID)",
     "raportowanie awarii — SDK Sentry jest w pakiecie, ale Sentry.init nie jest wywoływane",
     "konto użytkownika, logowanie, hasła",
-    "mikrofon, nagrywanie, odtwarzanie w tle — od wersji 1.1.8 aplikacja nie deklaruje dostępu do mikrofonu ani Face ID",
+    "mikrofon, nagrywanie, odtwarzanie w tle — aplikacja nie ma uprawnienia do mikrofonu (Android: brak RECORD_AUDIO); na iPhonie od wersji 1.1.8 nie deklaruje też dostępu do mikrofonu ani Face ID",
     "kamera poza latarką — obraz z aparatu nie jest zapisywany ani wysyłany (latarka miga podczas alarmu P1, zgoda pytana raz przy pierwszym alarmie)"
   ],
   "lokalnie_na_telefonie": [
@@ -39,6 +40,6 @@
   ],
   "uprawnienia": {
     "ios": ["powiadomienia (w tym Critical Alerts i Time Sensitive — entitlement Apple MPJHKAS7D9, tylko wariant production)", "kamera (latarka podczas alarmu P1)", "lokalizacja podczas używania aplikacji — NSLocationWhenInUseUsageDescription (opcjonalna funkcja „Tu, gdzie jesteś”; bez „Zawsze”)"],
-    "android": ["POST_NOTIFICATIONS", "CAMERA (latarka)", "ACCESS_COARSE_LOCATION (opcjonalna funkcja „Tu, gdzie jesteś”)", "VIBRATE", "RECEIVE_BOOT_COMPLETED", "WAKE_LOCK", "INTERNET, ACCESS_NETWORK_STATE", "c2dm.permission.RECEIVE (FCM)"]
+    "android": ["ACCESS_COARSE_LOCATION (opcjonalna funkcja „Tu, gdzie jesteś”)", "ACCESS_NETWORK_STATE", "ACCESS_WIFI_STATE", "CAMERA (latarka)", "DOWNLOAD_WITHOUT_NOTIFICATION", "INTERNET", "MODIFY_AUDIO_SETTINGS", "POST_NOTIFICATIONS", "READ_APP_BADGE", "READ_EXTERNAL_STORAGE", "RECEIVE_BOOT_COMPLETED", "SYSTEM_ALERT_WINDOW", "USE_BIOMETRIC", "USE_FINGERPRINT", "VIBRATE", "WAKE_LOCK", "WRITE_EXTERNAL_STORAGE", "com.android.vending.CHECK_LICENSE", "com.google.android.c2dm.permission.RECEIVE (FCM)", "com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE", "info.soia.alarm.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION", "uprawnienia plakietek ikon launcherów różnych producentów (com.sec.android.provider.badge.*, com.htc.launcher.*, com.huawei.android.launcher.*, com.oppo.launcher.*, com.sonyericsson.home.*, com.sonymobile.home.*, com.majeur.launcher.*, com.anddoes.launcher.*, me.everything.badger.*)"]
   }
 }

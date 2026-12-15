@@ -108,7 +108,7 @@ test("STORE-LIMITS słowa kluczowe: przecinki bez spacji, bez powtórzeń, bez n
   await rejectsAfter((edit) => edit("app-store.json", (document) => { document.keywords["en-GB"] = "alerts, warnings"; }), /przecinki/u);
 });
 
-test("STORE-DECL Apple: 27 kodów UE, tylko IPHONE, dataCollected, Device ID + Other Data z celem App Functionality, usedForTracking=false, ageRating, DSA, encryption, Critical Alerts", async () => {
+test("STORE-DECL Apple: 27 kodów UE, tylko IPHONE, dataCollected, Coarse Location + Device ID + Other Data z celem App Functionality, usedForTracking=false, ageRating, DSA, encryption, Critical Alerts", async () => {
   const report = await checkStoreData(root);
   const declarations = await data("app-store-declarations.json");
 
@@ -116,7 +116,9 @@ test("STORE-DECL Apple: 27 kodów UE, tylko IPHONE, dataCollected, Device ID + O
   assert.deepEqual([...declarations.countries].sort(), [...EU_27].sort());
   assert.deepEqual(declarations.deviceFamilies, ["IPHONE"]);
   assert.equal(declarations.dataCollected, true);
-  assert.deepEqual(report.appPrivacyTypes, ["Identifiers/Device ID", "Other Data/Other Data Types"]);
+  assert.deepEqual(report.appPrivacyTypes, ["Location/Coarse Location", "Identifiers/Device ID", "Other Data/Other Data Types"]);
+  assert.ok(!declarations.dataNotCollected.includes("Location"));
+  assert.equal(declarations.locationNote, undefined);
   for (const entry of declarations.appPrivacy) {
     assert.deepEqual(entry.purposes, ["App Functionality"]);
     assert.equal(entry.usedForTracking, false);
@@ -137,9 +139,12 @@ test("STORE-DECL Apple: 27 kodów UE, tylko IPHONE, dataCollected, Device ID + O
   assert.match(declarations.permissions.location, /NSLocationWhenInUseUsageDescription/u);
   await rejectsAfter((edit) => edit("app-store-declarations.json", (document) => { document.countries = document.countries.filter((code) => code !== "PL"); }), /27 państw|availableIn/u);
   await rejectsAfter((edit) => edit("app-store-declarations.json", (document) => { document.appPrivacy[0].usedForTracking = true; }), /śledzenia/u);
+  await rejectsAfter((edit) => edit("app-store-declarations.json", (document) => { document.appPrivacy = document.appPrivacy.filter((entry) => !/^Location\//u.test(entry.type)); document.dataNotCollected.unshift("Location"); }), /Coarse Location/u);
+  await rejectsAfter((edit) => edit("app-store-declarations.json", (document) => { document.dataNotCollected.unshift("Location"); }), /nie zbierane/u);
+  await rejectsAfter((edit) => edit("app-store-declarations.json", (document) => { document.appPrivacy[0].type = "Location/Precise Location"; }), /Coarse Location/u);
 });
 
-test("STORE-DECL Play: 27 kodów UE, governmentApp, ads=false, newsApp=false, advertisingId=false, 18_PLUS bez ograniczania nieletnich, TOOLS, Data safety z Device IDs i App activity, encryptedInTransit, deletionMechanism", async () => {
+test("STORE-DECL Play: 27 kodów UE, governmentApp, ads=false, newsApp=false, advertisingId=false, 18_PLUS bez ograniczania nieletnich, TOOLS, Data safety z opcjonalną przybliżoną lokalizacją, Device IDs i App activity, encryptedInTransit, deletionMechanism", async () => {
   const report = await checkStoreData(root);
   const declarations = await data("google-play-declarations.json");
 
@@ -155,9 +160,11 @@ test("STORE-DECL Play: 27 kodów UE, governmentApp, ads=false, newsApp=false, ad
   assert.equal(declarations.restrictMinorAccess, false);
   assert.equal(declarations.category, "TOOLS");
   assert.match(declarations.contentRating.expected, /PEGI 3/u);
-  assert.deepEqual(report.dataSafetyTypes, ["Device or other IDs", "App activity/Other actions"]);
+  assert.deepEqual(report.dataSafetyTypes, ["Device or other IDs", "Location/Approximate location", "App activity/Other actions"]);
+  assert.ok(!declarations.dataSafety.notCollected.includes("Location"));
+  assert.equal(declarations.dataSafety.locationNote, undefined);
   for (const entry of declarations.dataSafety.collected) {
-    assert.equal(entry.required, true);
+    assert.equal(entry.required, entry.type !== "Location/Approximate location");
     assert.equal(entry.shared, false);
     assert.equal(entry.ephemeral, false);
     assert.deepEqual(entry.purposes, ["App functionality"]);
@@ -172,6 +179,11 @@ test("STORE-DECL Play: 27 kodów UE, governmentApp, ads=false, newsApp=false, ad
   assert.deepEqual(declarations.formFactors, ["PHONE"]);
   assert.deepEqual(declarations.publisher, site.publisher);
   await rejectsAfter((edit) => edit("google-play-declarations.json", (document) => { document.governmentApp = false; }), /governmentApp/u);
+  await rejectsAfter((edit) => edit("google-play-declarations.json", (document) => { document.dataSafety.collected.find((entry) => entry.type === "Location/Approximate location").required = true; }), /opcjonalny/u);
+  await rejectsAfter((edit) => edit("google-play-declarations.json", (document) => { document.dataSafety.collected[0].required = false; }), /wymagany/u);
+  await rejectsAfter((edit) => edit("google-play-declarations.json", (document) => { document.dataSafety.collected = document.dataSafety.collected.filter((entry) => !/^Location\//u.test(entry.type)); }), /Approximate location/u);
+  await rejectsAfter((edit) => edit("google-play-declarations.json", (document) => { document.dataSafety.notCollected.unshift("Location"); }), /nie zbierane/u);
+  await rejectsAfter((edit) => edit("google-play-declarations.json", (document) => { document.permissionsInManifest = document.permissionsInManifest.filter((permission) => !/^USE_BIOMETRIC/u.test(permission)); }), /permissionsInManifest/u);
   await rejectsAfter((edit) => edit("google-play-declarations.json", (document) => { document.dataSafety.deletionNote = "cofnięcie zgody w aplikacji"; }), /deletionNote wskazującą IOD/u);
   await rejectsAfter((edit) => edit("google-play-declarations.json", (document) => { document.targetAudience = ["13_15", "18_PLUS"]; }), /targetAudience/u);
 });

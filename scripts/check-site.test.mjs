@@ -212,20 +212,28 @@ test("ASSETS-CONTENT SITE-CHECK odrzuca ikonę 512 będącą zrzutem niezaładow
   }
 });
 
-test("PRIVACY-FACTS opcjonalna lokalizacja: strony opisują „Tu, gdzie jesteś” zamiast twierdzić, że aplikacja nie czyta położenia; SITE-CHECK odrzuca takie twierdzenie", async () => {
+test("PRIVACY-FACTS opcjonalna lokalizacja: strony opisują „Tu, gdzie jesteś” i deklarowaną przybliżoną lokalizację zamiast twierdzić, że aplikacja nie czyta położenia albo nie zbiera lokalizacji; SITE-CHECK odrzuca takie twierdzenie", async () => {
   const facts = JSON.parse(await readFile(join(root, "data", "dane-przekazywane.json"), "utf8"));
   assert.ok(facts.lokalizacja, "data/dane-przekazywane.json: blok lokalizacja");
   assert.doesNotMatch(facts.brak.join(" "), /lokalizacj/iu);
   for (const route of site.routes) {
-    assert.doesNotMatch(await page(route.file), /nie czyta (?:położenia|lokalizacji)|brak lokalizacji/iu, route.file);
+    assert.doesNotMatch(await page(route.file), /nie czyta (?:położenia|lokalizacji)|brak lokalizacji|lokalizacj\p{L}* nie (?:jest|są) zbieran/iu, route.file);
   }
   for (const file of ["polityka-prywatnosci.html", "dane-i-prywatnosc.html", "pomoc.html"]) {
     assert.match(await page(file), /Tu, gdzie jesteś/u, file);
   }
+  for (const file of ["polityka-prywatnosci.html", "dane-i-prywatnosc.html"]) {
+    const html = await page(file);
+    assert.match(html, /przybliżon\p{L}* lokalizacj/iu, file);
+    assert.match(html, /tokenem urządzenia/u, file);
+  }
+  assert.match(await page("dane-i-prywatnosc.html"), /Location → Coarse Location/u);
   const helpPath = join(root, "site", "pomoc.html");
   const original = await readFile(helpPath, "utf8");
   await writeFile(helpPath, original.replace("</main>", "<p>Aplikacja nie czyta położenia telefonu.</p></main>"), "utf8");
   try {
+    await assert.rejects(() => checkSite(root), /twierdzenie o braku lokalizacji/u);
+    await writeFile(helpPath, original.replace("</main>", "<p>Lokalizacja nie jest zbierana.</p></main>"), "utf8");
     await assert.rejects(() => checkSite(root), /twierdzenie o braku lokalizacji/u);
   } finally {
     await writeFile(helpPath, original, "utf8");

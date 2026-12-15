@@ -45,6 +45,14 @@
         "note": "token push FCM (oraz identyfikator instalacji Firebase i losowy identyfikator instalacji EAS jako dostawcy usług)"
       },
       {
+        "type": "Location/Approximate location",
+        "required": false,
+        "shared": false,
+        "ephemeral": false,
+        "purposes": ["App functionality"],
+        "note": "opcjonalna funkcja „Tu, gdzie jesteś” (od 1.1.7) — położenie przeliczane na telefonie na kod powiatu; współrzędne nie opuszczają urządzenia, na serwer trafia kod powiatu w rejestracji powiadomień, powiązany z tokenem urządzenia (ADR-0037, decyzja M5); stan publicznej sekcji Data safety potwierdzony 2026-12-15"
+      },
+      {
         "type": "App activity/Other actions",
         "required": true,
         "shared": false,
@@ -53,15 +61,15 @@
         "note": "kody TERYT obserwowanych obszarów (w tym kod powiatu ustalony na telefonie przez opcjonalną funkcję „Tu, gdzie jesteś”) i priorytety powiadomień przesyłane z rejestracją"
       }
     ],
-    "locationNote": "Od wersji 1.1.7 manifest zawiera ACCESS_COARSE_LOCATION (opcjonalna funkcja „Tu, gdzie jesteś”, tylko przy otwartej aplikacji). Współrzędne są przetwarzane wyłącznie na urządzeniu i go nie opuszczają; do serwera trafia tylko kod powiatu w rekordzie App activity. DO_DECYZJI KG PSP/IOD: ADR-0037 (M5) aplikacji przewidywał deklarację Location → Approximate location (opcjonalna) dla kodu powiatu ustalonego z lokalizacji — stan formularza Data safety w Play Console do potwierdzenia.",
-    "notCollected": ["Location", "App info and performance (crash logs, diagnostics)", "Personal info", "Messages", "Photos and videos", "Audio files", "Files and docs", "Contacts", "Calendar", "Health and fitness", "Financial info", "Web browsing"],
+    "notCollected": ["App info and performance (crash logs, diagnostics)", "Personal info", "Messages", "Photos and videos", "Audio files", "Files and docs", "Contacts", "Calendar", "Health and fitness", "Financial info", "Web browsing"],
     "encryptedInTransit": true,
     "deletionMechanism": true,
     "deletionNote": "z aplikacji (od wersji 1.1.7): wyłączenie powiadomień w Ustawieniach aplikacji albo usunięcie ostatniego obserwowanego obszaru wysyła żądanie usunięcia rejestracji (DELETE), ponawiane do potwierdzenia przez serwer; ponadto wniosek do IOD (iod@kg.straz.gov.pl)",
     "independentSecurityReview": false
   },
-  "permissionsInManifest": ["POST_NOTIFICATIONS", "CAMERA (latarka)", "ACCESS_COARSE_LOCATION (opcjonalna funkcja „Tu, gdzie jesteś”)", "VIBRATE", "RECEIVE_BOOT_COMPLETED", "WAKE_LOCK", "INTERNET", "ACCESS_NETWORK_STATE", "com.google.android.c2dm.permission.RECEIVE (FCM)"],
-  "sensitivePermissionDeclarations": "NIE DOTYCZY — brak AD_ID, USE_FULL_SCREEN_INTENT, SCHEDULE_EXACT_ALARM, FOREGROUND_SERVICE, ACCESS_FINE_LOCATION i ACCESS_BACKGROUND_LOCATION; ACCESS_COARSE_LOCATION tylko na pierwszym planie (bez formularza lokalizacji w tle); potwierdzać na artefakcie produkcyjnym przed każdym submitem",
+  "permissionsInManifest": ["ACCESS_COARSE_LOCATION (opcjonalna funkcja „Tu, gdzie jesteś”)", "ACCESS_NETWORK_STATE", "ACCESS_WIFI_STATE", "CAMERA (latarka)", "DOWNLOAD_WITHOUT_NOTIFICATION", "INTERNET", "MODIFY_AUDIO_SETTINGS", "POST_NOTIFICATIONS", "READ_APP_BADGE", "READ_EXTERNAL_STORAGE", "RECEIVE_BOOT_COMPLETED", "SYSTEM_ALERT_WINDOW", "USE_BIOMETRIC", "USE_FINGERPRINT", "VIBRATE", "WAKE_LOCK", "WRITE_EXTERNAL_STORAGE", "com.android.vending.CHECK_LICENSE", "com.google.android.c2dm.permission.RECEIVE (FCM)", "com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE", "info.soia.alarm.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION", "uprawnienia plakietek ikon launcherów różnych producentów (com.sec.android.provider.badge.*, com.htc.launcher.*, com.huawei.android.launcher.*, com.oppo.launcher.*, com.sonyericsson.home.*, com.sonymobile.home.*, com.majeur.launcher.*, com.anddoes.launcher.*, me.everything.badger.*)"],
+  "permissionsSource": "dumpsys package artefaktu produkcyjnego 1.1.8 (versionCode 15) zainstalowanego z Google Play, odczyt 2026-12-15; część uprawnień wnoszą biblioteki",
+  "sensitivePermissionDeclarations": "Na liście z artefaktu 1.1.8 nie ma uprawnień, dla których Play Console wymaga osobnego formularza: brak ACCESS_FINE_LOCATION, ACCESS_BACKGROUND_LOCATION, AD_ID, USE_FULL_SCREEN_INTENT, SCHEDULE_EXACT_ALARM, FOREGROUND_SERVICE, MANAGE_EXTERNAL_STORAGE, READ_MEDIA_*, QUERY_ALL_PACKAGES i REQUEST_INSTALL_PACKAGES; ACCESS_COARSE_LOCATION tylko na pierwszym planie. Listę potwierdzać na artefakcie produkcyjnym przed każdym submitem",
   "countries": [
     "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE",
     "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"

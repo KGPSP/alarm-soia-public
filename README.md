@@ -158,13 +158,18 @@ IOD, Biuro Ochrony Ludności) przed wpisaniem do konsol sklepów:
     z czytnikiem ekranu), informacje zwrotne i procedura skargowa. Daty sporządzenia i przeglądu
     oraz status do potwierdzenia przez koordynatora dostępności KG PSP; następny przegląd
     najpóźniej do 31 marca 2027 r.
-16. **Lokalizacja w deklaracjach sklepowych** — DO DECYZJI KG PSP/IOD. Od wersji 1.1.7 aplikacja
-    ma opcjonalny obszar „Tu, gdzie jesteś” (iOS `NSLocationWhenInUseUsageDescription`, Android
-    `ACCESS_COARSE_LOCATION`); współrzędne nie opuszczają telefonu, do serwera trafia tylko kod
-    powiatu w liście TERYT. `data/*-declarations.json` zostawiają lokalizację w „nie zbierane”
-    (kod powiatu jest objęty pozycją Other Data / App activity) i opisują to w `locationNote`.
-    ADR-0037 (M5) aplikacji przewidywał deklarację „Coarse Location” / „Approximate location”
-    — stan formularzy w obu konsolach trzeba potwierdzić.
+16. **Lokalizacja w deklaracjach sklepowych** — rozstrzygnięte zgodnie z ADR-0037 (decyzja M5)
+    aplikacji; stan publicznych etykiet obu sklepów potwierdzony 2026-12-15. Od wersji 1.1.7
+    aplikacja ma opcjonalny obszar „Tu, gdzie jesteś” (iOS `NSLocationWhenInUseUsageDescription`,
+    Android `ACCESS_COARSE_LOCATION`). Współrzędne nie opuszczają telefonu, ale kod powiatu
+    ustalony z położenia trafia na serwer w rejestracji powiadomień, powiązany z tokenem
+    urządzenia — dlatego `data/*-declarations.json` deklarują lokalizację jako zbieraną: App Store
+    *Location → Coarse Location* (powiązana z użytkownikiem, cel App Functionality, bez śledzenia),
+    Google Play *Lokalizacja → Przybliżona lokalizacja* (opcjonalnie, cel Funkcje aplikacji,
+    bez udostępniania). `npm test` odrzuca lokalizację na listach „nie zbierane” i twierdzenia
+    stron, że lokalizacja nie jest zbierana. `permissionsInManifest` to rzeczywista lista uprawnień
+    z artefaktu produkcyjnego 1.1.8 (versionCode 15, `dumpsys package`), równa
+    `uprawnienia.android` w `data/dane-przekazywane.json`; część uprawnień wnoszą biblioteki.
 
 ## Prawa
 
