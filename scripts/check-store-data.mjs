@@ -121,6 +121,15 @@ export async function checkStoreData(repositoryRoot) {
     }
   }
 
+  // Przy statusie RELEASED deklaracje wskazują kraje, w których aplikacja jest faktycznie dostępna
+  // (availableIn) — podzbiór docelowej listy countries.
+  for (const [name, document] of [["app-store-declarations.json", appStoreDeclarations], ["google-play-declarations.json", googlePlayDeclarations]]) {
+    if (document.status !== "RELEASED") continue;
+    const available = document.availableIn;
+    if (!Array.isArray(available) || available.length === 0) throw new Error(`${name}: availableIn wymagane przy statusie RELEASED`);
+    if (!available.every((code) => document.countries.includes(code))) throw new Error(`${name}: availableIn musi być podzbiorem countries`);
+  }
+
   // App Store — limity per lokalizacja
   const apple = { characters: {}, bytes: {} };
   for (const [field, limit] of Object.entries(APPLE_CHARACTER_LIMITS)) {
@@ -258,6 +267,15 @@ export async function checkStoreData(repositoryRoot) {
     expect(!dataSafetyTypes.some((type) => /app info and performance|crash|diagnostic/iu.test(type)), "brak analityki → bez App info and performance w Data safety");
     expect(playDeclarations.advertisingId === false && playDeclarations.ads === false, "brak reklam → advertisingId=false, ads=false");
     expect(declarations.appPrivacy.every((entry) => entry.usedForTracking === false), "brak analityki → usedForTracking=false");
+  }
+  // Opcjonalna funkcja „Tu, gdzie jesteś”: uprawnienie lokalizacji jest zadeklarowane, Android prosi tylko
+  // o lokalizację przybliżoną, a opisy sklepowe nie twierdzą, że aplikacja nie używa lokalizacji.
+  if (facts.lokalizacja) {
+    const manifest = (playDeclarations.permissionsInManifest ?? []).join(" ");
+    expect(typeof declarations.permissions?.location === "string" && /WhenInUse/u.test(declarations.permissions.location), "lokalizacja → App Store: uprawnienie NSLocationWhenInUseUsageDescription w permissions.location");
+    expect(/ACCESS_COARSE_LOCATION/u.test(manifest) && !/ACCESS_FINE_LOCATION|ACCESS_BACKGROUND_LOCATION/u.test(manifest), "lokalizacja → Play: tylko ACCESS_COARSE_LOCATION w permissionsInManifest");
+    const listings = [...LOCALES.map((locale) => appStore.description[locale]), ...LOCALES.map((locale) => googlePlay.fullDescription[locale])].join("\n");
+    expect(!/bez czytania położenia|nie czyta położenia|no reading of your phone's location|no location\b/iu.test(listings), "lokalizacja → opisy sklepowe bez twierdzenia o braku lokalizacji");
   }
   if (/konto/iu.test(absent)) {
     expect(declarations.requiresAccount === false && playDeclarations.requiresAccount === false, "brak konta → requiresAccount=false w obu sklepach");

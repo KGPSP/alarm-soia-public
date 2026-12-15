@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "status": "WITHDRAWN",
+  "status": "RELEASED",
   "primaryLanguage": "pl",
   "localizations": ["pl-PL", "en-GB"],
   "category": "UTILITIES",
@@ -12,6 +12,8 @@
     "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE",
     "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"
   ],
+  "availableIn": ["PL"],
+  "countriesNote": "countries = docelowa lista 27 państw UE; od 2026-12-15 wersja 1.1.8 jest dostępna wyłącznie w polskim App Store (availableIn)",
   "deviceFamilies": ["IPHONE"],
   "requiresAccount": false,
   "signInRequiredForReview": false,
@@ -29,10 +31,11 @@
       "purposes": ["App Functionality"],
       "linkedToUser": true,
       "usedForTracking": false,
-      "note": "kody TERYT, priorytety, platforma, environment, wersja aplikacji (ten sam rekord rejestracji)"
+      "note": "kody TERYT (w tym kod powiatu ustalony na telefonie przez opcjonalną funkcję „Tu, gdzie jesteś”), priorytety, platforma, environment, wersja aplikacji (ten sam rekord rejestracji)"
     }
   ],
   "dataNotCollected": ["Location", "Usage Data", "Diagnostics", "Contact Info", "User Content"],
+  "locationNote": "Od wersji 1.1.7 aplikacja ma uprawnienie NSLocationWhenInUseUsageDescription (opcjonalna funkcja „Tu, gdzie jesteś”). Współrzędne są przetwarzane wyłącznie na urządzeniu i go nie opuszczają; do serwera trafia tylko kod powiatu w rekordzie Other Data Types. DO_DECYZJI KG PSP/IOD: ADR-0037 (M5) aplikacji przewidywał deklarację Location → Coarse Location dla kodu powiatu ustalonego z lokalizacji — stan formularza App Privacy w App Store Connect do potwierdzenia.",
   "ageRating": {
     "proposed": "4+",
     "alternative": "13+ jeśli rozdział „Pierwsza pomoc” poradnika PDF = Medical or Treatment Information: Infrequent",
@@ -72,11 +75,13 @@
   "entitlements": ["critical-alerts", "time-sensitive"],
   "permissions": {
     "notifications": "alerty, dźwięk, plakietka, Critical Alerts (P1), Time Sensitive (P2)",
-    "camera": "wyłącznie latarka podczas alarmu P1"
+    "camera": "wyłącznie latarka podczas alarmu P1",
+    "location": "lokalizacja podczas używania aplikacji (NSLocationWhenInUseUsageDescription), bez „Zawsze” i bez tła — wyłącznie opcjonalna funkcja „Tu, gdzie jesteś”",
+    "notDeclared": "mikrofon (NSMicrophoneUsageDescription) i Face ID (NSFaceIDUsageDescription) — usunięte w wersji 1.1.8"
   },
   "automaticRelease": false,
   "phasedRelease": false,
-  "version": "1.0.5",
+  "version": "1.1.8",
   "build": null,
   "supportEmail": "pomoc@kg.straz.gov.pl",
   "privacyEmail": "iod@kg.straz.gov.pl"

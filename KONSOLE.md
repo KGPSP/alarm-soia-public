@@ -2,8 +2,14 @@
 
 Instrukcja dla osoby wypełniającej Google Play Console i App Store Connect. Każda wartość poniżej
 pochodzi z plików `data/` tego repozytorium (jedyne źródło prawdy; walidowane przez `npm test`),
-a ich stan to nadal `DRAFT_NOT_SUBMITTED`. Pozycje oznaczone **DECYZJA** wymagają rozstrzygnięcia
-KG PSP przed wysłaniem do recenzji (szczegóły: README, „Decyzje przed wysyłką”).
+a ich stan od 2026-12-15 to `RELEASED` (wersja 1.1.8 w obu sklepach, tylko Polska). Pozycje
+oznaczone **DECYZJA** wymagają rozstrzygnięcia KG PSP (szczegóły: README, „Decyzje przed wysyłką”).
+
+**Stan 2026-12-15:** Google Play — wersja 1.1.8 (versionCode 15) w produkcji od ok. 09:08, dostępna
+tylko w Polsce (<https://play.google.com/store/apps/details?id=info.soia.alarm>). App Store — wersja
+1.1.8 wydana o 13:14 czasu polskiego, tylko polski App Store
+(<https://apps.apple.com/pl/app/alarm-soia/id6805916290>). Opisy wycofania z 2026-09-25 niżej są
+historyczne. „Co nowego” 1.1.8: `releaseNotes` w `data/app-store.json` i `data/google-play.json`.
 
 Adresy publiczne (strona na GitHub Pages, zweryfikowane 2026-09-16):
 
@@ -68,11 +74,15 @@ Wpis aplikacji ALARM.SOIA już istnieje (ścieżka wewnętrzna od 1.0.3). Kolejn
      (iod@kg.straz.gov.pl)”; typy: **Identyfikatory urządzenia lub inne** (token push FCM;
      wymagane, nieudostępniane, cel: funkcje aplikacji) oraz **Aktywność w aplikacji → Inne
      działania** (kody TERYT obszarów i priorytety; jak wyżej). Wszystkie pozostałe typy: nie
-     zbierane (`notCollected`). Niezależny audyt bezpieczeństwa: nie.
+     zbierane (`notCollected`). Niezależny audyt bezpieczeństwa: nie. **DECYZJA:** lokalizacja
+     (`locationNote`) — od 1.1.7 kod powiatu z opcjonalnej funkcji „Tu, gdzie jesteś” trafia na
+     serwer w liście TERYT; czy deklarować „Przybliżona lokalizacja”, rozstrzyga KG PSP/IOD.
 4. **Kraje**: 27 państw UE z `countries`. **Cena**: bezpłatna.
 5. **Informacje o wydaniu** (przy każdej wersji): `releaseNotes` pl-PL i en-GB.
-6. **Uprawnienia wrażliwe**: brak deklaracji (`sensitivePermissionDeclarations`) — potwierdzić na
-   artefakcie produkcyjnym przed wysyłką (lista manifestu w `permissionsInManifest`).
+6. **Uprawnienia wrażliwe**: brak deklaracji (`sensitivePermissionDeclarations`) — od 1.1.7 manifest
+   ma `ACCESS_COARSE_LOCATION` tylko na pierwszym planie (bez lokalizacji w tle i bez
+   `ACCESS_FINE_LOCATION`); potwierdzić na artefakcie produkcyjnym przed wysyłką (lista manifestu
+   w `permissionsInManifest`).
 
 ## B. App Store Connect (`data/app-store.json`, `data/app-store-declarations.json`)
 
@@ -87,7 +97,8 @@ Wpis aplikacji ALARM.SOIA już istnieje (ścieżka wewnętrzna od 1.0.3). Kolejn
    urządzenia* — cel „Funkcje aplikacji”, powiązane z użytkownikiem: tak (wariant „nie” wymaga
    opinii IOD), śledzenie: nie. *Inne dane → Inne typy danych* — jak wyżej (kody TERYT,
    priorytety, platforma, wersja). Nie zbierane: lokalizacja, dane o użyciu, diagnostyka, dane
-   kontaktowe, treści użytkownika. Śledzenie: nie.
+   kontaktowe, treści użytkownika. Śledzenie: nie. **DECYZJA:** lokalizacja (`locationNote`) — jak
+   w Play: kod powiatu z „Tu, gdzie jesteś” (uprawnienie `NSLocationWhenInUseUsageDescription`).
 4. **Ceny i dostępność**: bezpłatna, 27 państw UE z `countries`, wydanie ręczne
    (`releaseType: MANUAL`), bez wydania etapowego.
 5. **Zgodność z DSA (Digital Services Act)**: zadeklarować **non-trader** (`dsa.traderStatus:
@@ -133,6 +144,8 @@ Wpis aplikacji ALARM.SOIA już istnieje (ścieżka wewnętrzna od 1.0.3). Kolejn
 | 4 | ~~Akceptacja polityki prywatności przez IOD~~ — **rozstrzygnięte 2026-09-21** (obowiązuje od 21.09.2026, art. 6 ust. 1 lit. e RODO, standardowe klauzule umowne) | strona + obie konsole | polityka na stronie; `status` w `data/` zmienia się przy wysyłce |
 | 5 | Pismo „Government apps” (równolegle) | Play Console | `governmentAppProof` |
 | 6 | ~~Prawa do poradnika PDF~~ — **rozstrzygnięte 2026-09-22: treści osób trzecich z prawami** | App Store Connect | `contentRights.status` |
+| 7 | Lokalizacja w App Privacy / Data safety (kod powiatu z „Tu, gdzie jesteś”, od 1.1.7) | obie konsole | `locationNote` w deklaracjach |
+| 8 | Polityka prywatności dla 1.1.8 (serwer `alarm.gov.pl`, lokalizacja, usuwanie z aplikacji, data obowiązywania) | strona | `site/polityka-prywatnosci.html` |
 
 Po rozstrzygnięciu: wpisać wartości do `data/`, zmienić `status` na zatwierdzony, `npm test`,
 commit — dopiero potem przepisać do konsol.

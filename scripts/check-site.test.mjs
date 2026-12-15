@@ -135,14 +135,14 @@ test("PRIVACY-FACTS polityka prywatności pokrywa każde pole z data/dane-przeka
   assert.deepEqual(report.privacyFacts.missing, []);
   assert.equal(facts.zadania[0].id, "rejestracja-push");
   assert.equal(facts.zadania[0].pola.length, 6);
-  for (const label of ["token", "platform", "environment", "wersj", "TERYT", "priorytet", "alarm.soia.info", "Apple", "analityk", "iod@kg.straz.gov.pl", "usun"]) {
+  for (const label of ["token", "platform", "environment", "wersj", "TERYT", "priorytet", "alarm.gov.pl", "Apple", "analityk", "iod@kg.straz.gov.pl", "usun"]) {
     assert.ok(report.privacyFacts.required.includes(label), `wymagane słowo-klucz: ${label}`);
   }
   const privacy = await page("polityka-prywatnosci.html");
   for (const pattern of [
     /token/iu, /platform/iu, /environment/iu, /wersj/iu, /TERYT/u, /priorytet/iu,
-    /alarm\.soia\.info/u, /Apple Maps/u, /APNs/u, /FCM/u, /analityk/iu, /awari/iu, /lokalizacj/iu,
-    /iod@kg\.straz\.gov\.pl/u, /usun/iu, /Komendant Główny Państwowej Straży Pożarnej/u, /21 września 2026/u, /art\. 6 ust\. 1 lit\. e RODO/u, /standardowe klauzule umowne/u, /48 godzin/u,
+    /alarm\.gov\.pl/u, /Apple Maps/u, /APNs/u, /FCM/u, /analityk/iu, /awari/iu, /lokalizacj/iu,
+    /iod@kg\.straz\.gov\.pl/u, /usun/iu, /Komendant Główny Państwowej Straży Pożarnej/u, /15 grudnia 2026/u, /21 września 2026/u, /Tu, gdzie jesteś/u, /współrzędne nie są wysyłane/u, /art\. 6 ust\. 1 lit\. e RODO/u, /standardowe klauzule umowne/u, /48 godzin/u,
   ]) {
     assert.match(privacy, pattern);
   }
@@ -209,5 +209,33 @@ test("ASSETS-CONTENT SITE-CHECK odrzuca ikonę 512 będącą zrzutem niezaładow
     await assert.rejects(() => checkSite(root), /Grafika prawie jednolita: assets\/google-play\/icon-512\.png/u);
   } finally {
     await writeFile(iconPath, original);
+  }
+});
+
+test("PRIVACY-FACTS opcjonalna lokalizacja: strony opisują „Tu, gdzie jesteś” zamiast twierdzić, że aplikacja nie czyta położenia; SITE-CHECK odrzuca takie twierdzenie", async () => {
+  const facts = JSON.parse(await readFile(join(root, "data", "dane-przekazywane.json"), "utf8"));
+  assert.ok(facts.lokalizacja, "data/dane-przekazywane.json: blok lokalizacja");
+  assert.doesNotMatch(facts.brak.join(" "), /lokalizacj/iu);
+  for (const route of site.routes) {
+    assert.doesNotMatch(await page(route.file), /nie czyta (?:położenia|lokalizacji)|brak lokalizacji/iu, route.file);
+  }
+  for (const file of ["polityka-prywatnosci.html", "dane-i-prywatnosc.html", "pomoc.html"]) {
+    assert.match(await page(file), /Tu, gdzie jesteś/u, file);
+  }
+  const helpPath = join(root, "site", "pomoc.html");
+  const original = await readFile(helpPath, "utf8");
+  await writeFile(helpPath, original.replace("</main>", "<p>Aplikacja nie czyta położenia telefonu.</p></main>"), "utf8");
+  try {
+    await assert.rejects(() => checkSite(root), /twierdzenie o braku lokalizacji/u);
+  } finally {
+    await writeFile(helpPath, original, "utf8");
+  }
+});
+
+test("SITE-STORES strona główna i Pomoc linkują do stron produktu w App Store i Google Play z data/site.json", async () => {
+  for (const file of ["index.html", "pomoc.html", "wydania.html"]) {
+    const html = await page(file);
+    assert.ok(html.includes(`href="${site.storeUrls.appStore}"`), `${file}: link App Store`);
+    assert.ok(html.includes(`href="${site.storeUrls.googlePlay}"`), `${file}: link Google Play`);
   }
 });
