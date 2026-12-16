@@ -70,8 +70,12 @@ Wpis aplikacji ALARM.SOIA już istnieje (ścieżka wewnętrzna od 1.0.3). Kolejn
    - *Ocena treści (IARC)*: kwestionariusz kategorii „Narzędzia / inne”; wszystkie pytania „nie”
      (`contentRating.questionnaire`); pytanie o nieograniczony internet — linki otwierają się
      w przeglądarce systemowej, zaznaczyć zgodnie z tym; oczekiwany wynik PEGI 3.
-   - *Docelowi odbiorcy i treści*: wyłącznie 18+ (`targetAudience`), aplikacja nie jest
-     skierowana do dzieci; bez ograniczania dostępu nieletnim (`restrictMinorAccess: false`).
+   - *Docelowi odbiorcy i treści*: 13–15, 16–17 i 18+ (`targetAudience`; od 2026-12-16, wcześniej
+     wyłącznie 18+; zmiana wysłana do sprawdzenia przez Google 2026-12-16). Bez grup poniżej 13 lat —
+     aplikacja nie jest skierowana do dzieci i nie wchodzi do programu „Rodzina”; Play zastrzega, że
+     w części krajów osoby 13–15 mogą być uznane za dzieci (wtedy obowiązują zasady dla aplikacji
+     rodzinnych: brak reklam, odpowiednie treści, SDK zgodne z COPPA/RODO). Bez ograniczania dostępu
+     nieletnim (`restrictMinorAccess: false`).
    - *Aplikacja informacyjna*: nie. *Aplikacja związana z COVID-19*: nie. *Funkcje finansowe*:
      nie. *Aplikacje zdrowotne*: nie. *Identyfikator reklamowy*: nie.
    - *Aplikacje rządowe*: tak (`governmentApp: true`) — **DECYZJA: pismo KG PSP** na papierze

@@ -14,7 +14,7 @@
   "healthFeatures": false,
   "advertisingId": false,
   "inAppPurchases": false,
-  "targetAudience": ["18_PLUS"],
+  "targetAudience": ["13_15", "16_17", "18_PLUS"],
   "restrictMinorAccess": false,
   "category": "TOOLS",
   "contentRating": {

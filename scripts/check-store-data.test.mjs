@@ -144,7 +144,7 @@ test("STORE-DECL Apple: 27 kodów UE, tylko IPHONE, dataCollected, Coarse Locati
   await rejectsAfter((edit) => edit("app-store-declarations.json", (document) => { document.appPrivacy[0].type = "Location/Precise Location"; }), /Coarse Location/u);
 });
 
-test("STORE-DECL Play: 27 kodów UE, governmentApp, ads=false, newsApp=false, advertisingId=false, 18_PLUS bez ograniczania nieletnich, TOOLS, Data safety z opcjonalną przybliżoną lokalizacją, Device IDs i App activity, encryptedInTransit, deletionMechanism", async () => {
+test("STORE-DECL Play: 27 kodów UE, governmentApp, ads=false, newsApp=false, advertisingId=false, grupa docelowa 13+ (13–15, 16–17, 18+) bez grup dziecięcych i bez ograniczania nieletnich, TOOLS, Data safety z opcjonalną przybliżoną lokalizacją, Device IDs i App activity, encryptedInTransit, deletionMechanism", async () => {
   const report = await checkStoreData(root);
   const declarations = await data("google-play-declarations.json");
 
@@ -156,7 +156,7 @@ test("STORE-DECL Play: 27 kodów UE, governmentApp, ads=false, newsApp=false, ad
   assert.equal(declarations.financialFeatures, false);
   assert.equal(declarations.healthFeatures, false);
   assert.equal(declarations.advertisingId, false);
-  assert.deepEqual(declarations.targetAudience, ["18_PLUS"]);
+  assert.deepEqual(declarations.targetAudience, ["13_15", "16_17", "18_PLUS"]);
   assert.equal(declarations.restrictMinorAccess, false);
   assert.equal(declarations.category, "TOOLS");
   assert.match(declarations.contentRating.expected, /PEGI 3/u);
@@ -185,7 +185,7 @@ test("STORE-DECL Play: 27 kodów UE, governmentApp, ads=false, newsApp=false, ad
   await rejectsAfter((edit) => edit("google-play-declarations.json", (document) => { document.dataSafety.notCollected.unshift("Location"); }), /nie zbierane/u);
   await rejectsAfter((edit) => edit("google-play-declarations.json", (document) => { document.permissionsInManifest = document.permissionsInManifest.filter((permission) => !/^USE_BIOMETRIC/u.test(permission)); }), /permissionsInManifest/u);
   await rejectsAfter((edit) => edit("google-play-declarations.json", (document) => { document.dataSafety.deletionNote = "cofnięcie zgody w aplikacji"; }), /deletionNote wskazującą IOD/u);
-  await rejectsAfter((edit) => edit("google-play-declarations.json", (document) => { document.targetAudience = ["13_15", "18_PLUS"]; }), /targetAudience/u);
+  await rejectsAfter((edit) => edit("google-play-declarations.json", (document) => { document.targetAudience = ["9_12", "13_15", "16_17", "18_PLUS"]; }), /targetAudience/u);
 });
 
 test("STORE-DECL deklaracje są spójne z data/dane-przekazywane.json: token push → Device ID / Device or other IDs, TERYT → Other Data / App activity, opcjonalna lokalizacja tylko na telefonie, brak analityki", async () => {
