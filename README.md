@@ -126,10 +126,11 @@ IOD, Biuro Ochrony Ludności) przed wpisaniem do konsol sklepów:
     przez serwer po zgłoszeniu nieważnego tokenu przez Apple lub Google (serwer nie ma porządkowania
     po czasie); token push zadeklarowany jako „Linked to You”. Aktualizacja dla wersji 1.1.8
     (serwer `alarm.gov.pl`, opcjonalna lokalizacja „Tu, gdzie jesteś”, usuwanie rejestracji
-    z aplikacji, nowa data obowiązywania) **czeka na akceptację KG PSP/IOD** — PR
-    `docs/stan-1-1-8-sklepy`. Aktualizacja dla wersji 1.1.9 (pierwsza rejestracja powiadomień
+    z aplikacji, nowa data obowiązywania) — zaakceptowana przez właściciela produktu 2026-12-16
+    (PR #9). Aktualizacja dla wersji 1.1.9 (pierwsza rejestracja powiadomień
     dopiero po włączeniu ich w aplikacji, pominięcie kroku = brak rejestracji; obowiązuje od
-    16 grudnia 2026 r.) również czeka na akceptację KG PSP/IOD — PR `docs/stan-1-1-9-ue`.
+    16 grudnia 2026 r.) — zaakceptowana przez właściciela produktu 2026-12-16 (PR #10), razem
+    z warunkowym zdaniem o przekazywaniu poza EOG dla serwera `alarm.gov.pl` i jego hostingu.
 11. **Ikona 512** — `icon-512.png` jest 32-bitowym PNG z kanałem alfa (typ koloru 6), tak jak opisuje
     ją Play Console; skrypt kontrolny dopuszcza też wariant 24-bitowy, gdyby konsola zażądała pliku
     bez przezroczystości. Skrypt dekoduje też piksele ikony i odrzuca planszę prawie jednolitą
