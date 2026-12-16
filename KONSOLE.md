@@ -2,18 +2,19 @@
 
 Instrukcja dla osoby wypełniającej Google Play Console i App Store Connect. Każda wartość poniżej
 pochodzi z plików `data/` tego repozytorium (jedyne źródło prawdy; walidowane przez `npm test`),
-a ich stan od 2026-12-15 to `RELEASED` (od 2026-12-16 wersja 1.1.9: App Store w 27 państwach UE,
-Google Play w Polsce — rozszerzenie na pozostałe państwa UE czeka na zatwierdzenie przez Google). Pozycje
+a ich stan od 2026-12-15 to `RELEASED` (od 2026-12-16 wersja 1.1.9 w obu sklepach we wszystkich
+27 państwach UE; Google Play: 1.1.9 od 2026-12-15, w 27 państwach UE od 2026-12-16). Pozycje
 oznaczone **DECYZJA** wymagają rozstrzygnięcia KG PSP (szczegóły: README, „Decyzje przed wysyłką”).
 
 **Stan 2026-12-16:** App Store — wersja 1.1.9 wydana 16.12.2026 o ok. 11:09 czasu polskiego
 (2026-12-16T10:09:27Z), dostępna we wszystkich 27 państwach UE i tylko w nich, ocena 4+
 (<https://apps.apple.com/pl/app/alarm-soia/id6805916290>). Google Play — wersja 1.1.9
-(versionCode 16) w produkcji od 15 grudnia 2026 r., dostępna na razie tylko w Polsce
-(<https://play.google.com/store/apps/details?id=info.soia.alarm>); 16.12.2026 wysłano do
-sprawdzenia przez Google rozszerzenie na pozostałe 26 państw UE (zwykle do kilku dni, maks. 7) —
-po zatwierdzeniu ustawić `availableIn` w `data/google-play-declarations.json` na 27 kodów UE.
-Wcześniej, od 2026-12-15, wersja 1.1.8 była w obu sklepach tylko w Polsce. Opisy wycofania
+(versionCode 16) w produkcji od 15 grudnia 2026 r.; od 16 grudnia 2026 r. dostępna we wszystkich
+27 państwach UE (<https://play.google.com/store/apps/details?id=info.soia.alarm>) — rozszerzenie
+z Polski na pozostałe 26 państw UE Google zatwierdził i opublikował 16.12.2026 (ścieżka produkcyjna:
+27 krajów/regionów, każdy „Objęty kierowaniem”); `availableIn` w
+`data/google-play-declarations.json` = 27 kodów UE. Wcześniej, od 2026-12-15, wersja 1.1.8 była
+w obu sklepach tylko w Polsce, a 1.1.9 w Google Play do 16.12.2026 również tylko w Polsce. Opisy wycofania
 z 2026-09-25 niżej są historyczne. „Co nowego” 1.1.9: `releaseNotes` w `data/app-store.json`
 i `data/google-play.json`.
 
@@ -84,8 +85,8 @@ Wpis aplikacji ALARM.SOIA już istnieje (ścieżka wewnętrzna od 1.0.3). Kolejn
      z funkcji „Tu, gdzie jesteś”, powiązany z tokenem urządzenia; ADR-0037, decyzja M5; stan
      publicznej sekcji potwierdzony 2026-12-15). Wszystkie pozostałe typy: nie zbierane
      (`notCollected`). Niezależny audyt bezpieczeństwa: nie.
-4. **Kraje**: 27 państw UE z `countries` (stan 2026-12-16: produkcja 1.1.9 tylko w Polsce; rozszerzenie na
-   pozostałe 26 państw UE wysłane do sprawdzenia 2026-12-16). **Cena**: bezpłatna.
+4. **Kraje**: 27 państw UE z `countries` (stan 2026-12-16: produkcja 1.1.9 we wszystkich 27 państwach UE;
+   rozszerzenie z Polski zatwierdzone i opublikowane przez Google 2026-12-16). **Cena**: bezpłatna.
 5. **Informacje o wydaniu** (przy każdej wersji): `releaseNotes` pl-PL i en-GB.
 6. **Uprawnienia wrażliwe**: brak formularzy (`sensitivePermissionDeclarations`) — manifest 1.1.8
    (i bez zmian 1.1.9, versionCode 16, sprawdzone 2026-12-16) ma `ACCESS_COARSE_LOCATION` tylko na pierwszym planie, bez `ACCESS_FINE_LOCATION`,

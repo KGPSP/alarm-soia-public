@@ -173,7 +173,7 @@ test("STORE-DECL Play: 27 kodów UE, governmentApp, ads=false, newsApp=false, ad
   assert.equal(declarations.dataSafety.deletionMechanism, true);
   assert.match(declarations.dataSafety.deletionNote, /\bIOD\b/u);
   assert.match(declarations.dataSafety.deletionNote, /Ustawieniach aplikacji/u);
-  assert.deepEqual(declarations.availableIn, ["PL"]);
+  assert.deepEqual([...declarations.availableIn].sort(), [...EU_27].sort());
   assert.ok(declarations.permissionsInManifest.some((permission) => /^ACCESS_COARSE_LOCATION/u.test(permission)));
   assert.ok(!declarations.permissionsInManifest.some((permission) => /ACCESS_FINE_LOCATION|ACCESS_BACKGROUND_LOCATION/u.test(permission)));
   assert.deepEqual(declarations.formFactors, ["PHONE"]);
@@ -208,7 +208,7 @@ test("STORE-DECL deklaracje są spójne z data/dane-przekazywane.json: token pus
   await rejectsAfter((edit) => edit("google-play.json", (document) => { document.fullDescription["pl-PL"] += " Bez czytania położenia telefonu."; }), /opisy sklepowe/u);
 });
 
-test("STORE-STATUS cykl życia: oba sklepy RELEASED z adresami stron produktu, App Store w 27 państwach UE, Google Play w Polsce; status obcy, rozjazd wpis↔deklaracje, brak adresu przy RELEASED, adres poza RELEASED i dostępność spoza countries odrzucane", async () => {
+test("STORE-STATUS cykl życia: oba sklepy RELEASED z adresami stron produktu, App Store i Google Play w 27 państwach UE; status obcy, rozjazd wpis↔deklaracje, brak adresu przy RELEASED, adres poza RELEASED i dostępność spoza countries odrzucane", async () => {
   assert.equal((await data("app-store.json")).status, "RELEASED");
   assert.equal((await data("google-play.json")).status, "RELEASED");
   assert.equal(site.storeUrls.appStore, "https://apps.apple.com/pl/app/alarm-soia/id6805916290");
