@@ -144,8 +144,8 @@ IOD, Biuro Ochrony Ludności) przed wpisaniem do konsol sklepów:
     w produkcji od 15 grudnia 2026 r., od 16 grudnia 2026 r. dostępna we wszystkich 27 państwach
     UE (rozszerzenie z Polski zatwierdzone i opublikowane przez Google 16.12.2026),
     <https://play.google.com/store/apps/details?id=info.soia.alarm>. Oceny treści w Play
-    najniższe (PEGI 3, USK 0, ESRB Everyone, IARC 3+, ClassInd L); deklaracja grupy docelowej 18+
-    nie blokuje pobierania. Wcześniej, od 2026-12-15, wersja 1.1.8 była w obu sklepach tylko
+    najniższe (PEGI 3, USK 0, ESRB Everyone, IARC 3+, ClassInd L); deklaracja grupy docelowej od
+    2026-12-16: 13+ (13–15, 16–17, 18+; wcześniej 18+; zmiana w sprawdzeniu Google) — nie blokuje pobierania. Wcześniej, od 2026-12-15, wersja 1.1.8 była w obu sklepach tylko
     w Polsce, a 1.1.9 w Google Play do 16.12.2026 również tylko w Polsce; wycofanie z 2026-09-25 (ASC 0 krajów, Play „Wycofane”) jest nieaktualne. Statusy
     w `data/`: oba `RELEASED`, `storeUrls` = strony produktu; `availableIn` w deklaracjach
     obu sklepów = wszystkie 27 kodów UE (jak `countries`; historia w `countriesNote`). Walidator (`check-store-data`) wymaga adresu produktu dokładnie

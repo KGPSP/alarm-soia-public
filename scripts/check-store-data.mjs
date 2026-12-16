@@ -15,6 +15,9 @@ export const APPLE_BYTE_LIMITS = { keywords: 100 };
 export const PLAY_CHARACTER_LIMITS = { appName: 30, shortDescription: 80, fullDescription: 4000, releaseNotes: 500 };
 // Cykl życia pakietu: projekt → wysłany do przeglądu sklepu → wydany (dostępny dla użytkowników)
 // → wycofany (dystrybucja wstrzymana decyzją wydawcy; wpis i deklaracje zostają w konsoli).
+// Grupa docelowa Play od 2026-12-16 (decyzja właściciela produktu): 13+ bez grup poniżej 13 lat —
+// grupy dziecięce objęłyby aplikację programem „Rodzina” Google Play.
+export const PLAY_TARGET_AUDIENCE = ["13_15", "16_17", "18_PLUS"];
 export const STORE_STATUSES = ["DRAFT_NOT_SUBMITTED", "SUBMITTED_FOR_REVIEW", "RELEASED", "WITHDRAWN"];
 // Adresy sklepów w data/site.json: null do chwili wydania, potem wyłącznie strona produktu tej aplikacji.
 export const STORE_URL_PATTERNS = {
@@ -183,7 +186,7 @@ export async function checkStoreData(repositoryRoot) {
   requireEqual(googlePlay.developerName, site.publisher.name, "google-play.json: developerName");
   requireEqual(googlePlay.contactEmail, site.publisher.supportEmail, "google-play.json: contactEmail");
   requireEqual(googlePlay.category, "TOOLS", "google-play.json: category");
-  requireEqual(googlePlay.targetAudience, "18_PLUS", "google-play.json: targetAudience");
+  requireEqual(googlePlay.targetAudience, "13_PLUS", "google-play.json: targetAudience");
   for (const locale of LOCALES) {
     if (/\b(?:news|wiadomości)\b/iu.test(googlePlay.fullDescription[locale])) throw new Error(`google-play.json: fullDescription[${locale}] nie może opisywać aplikacji jako newsowej`);
   }
@@ -223,7 +226,7 @@ export async function checkStoreData(repositoryRoot) {
   ]) {
     requireEqual(playDeclarations[field], expected, `google-play-declarations.json: ${field}`);
   }
-  requireEqual(playDeclarations.targetAudience, ["18_PLUS"], "google-play-declarations.json: targetAudience");
+  requireEqual(playDeclarations.targetAudience, PLAY_TARGET_AUDIENCE, "google-play-declarations.json: targetAudience");
   requireEqual(playDeclarations.formFactors, ["PHONE"], "google-play-declarations.json: formFactors");
   if (!/PEGI 3/u.test(playDeclarations.contentRating?.expected ?? "")) throw new Error("google-play-declarations.json: contentRating.expected powinien zawierać PEGI 3");
   const dataSafety = playDeclarations.dataSafety;
@@ -241,7 +244,7 @@ export async function checkStoreData(repositoryRoot) {
   requireEqual(dataSafety.deletionMechanism, true, "google-play-declarations.json: dataSafety.deletionMechanism");
   if (!dataSafety.deletionNote) throw new Error("google-play-declarations.json: dataSafety.deletionNote wymagane");
   requireEqual(playDeclarations.publisher, site.publisher, "google-play-declarations.json: publisher");
-  requireEqual(googlePlay.targetAudience, playDeclarations.targetAudience[0], "google-play.json: targetAudience vs deklaracje");
+  requireEqual(googlePlay.targetAudience, `${playDeclarations.targetAudience[0].split("_")[0]}_PLUS`, "google-play.json: targetAudience vs deklaracje");
   requireEqual(googlePlay.category, playDeclarations.category, "google-play.json: category vs deklaracje");
 
   // Spójność z faktami o danych opuszczających telefon

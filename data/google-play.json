@@ -28,7 +28,7 @@
     "max": 5,
     "note": "Nazwy tagów nie są opublikowane w pomocy Play — dobór z listy w konsoli (np. bezpieczeństwo, powiadomienia, pogoda)."
   },
-  "targetAudience": "18_PLUS",
+  "targetAudience": "13_PLUS",
   "version": "1.1.9",
   "versionCode": 16,
   "releasedOn": "2026-12-15",
