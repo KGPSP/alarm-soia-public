@@ -74,8 +74,11 @@
     "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE",
     "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"
   ],
-  "availableIn": ["PL"],
-  "countriesNote": "countries = docelowa lista 27 państw UE; stan 2026-12-16: produkcja dostępna wyłącznie w Polsce (availableIn) — od 2026-12-15, obecnie wersja 1.1.9 (versionCode 16, w produkcji od 2026-12-15; wcześniej tego dnia 1.1.8, versionCode 15); rozszerzenie dostępności na pozostałe 26 państw UE wysłano do sprawdzenia przez Google 2026-12-16 — availableIn zmienia się dopiero po zatwierdzeniu przez Google",
+  "availableIn": [
+    "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE",
+    "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"
+  ],
+  "countriesNote": "countries = docelowa lista 27 państw UE; od 2026-12-16 produkcja jest dostępna we wszystkich 27 państwach UE (availableIn = countries; każdy kraj „Objęty kierowaniem” w Play Console) — rozszerzenie z Polski na pozostałe 26 państw UE Google zatwierdził i opublikował 2026-12-16; aktualna wersja 1.1.9 (versionCode 16) jest w produkcji od 2026-12-15; wcześniej, od 2026-12-15, produkcja (1.1.8, versionCode 15, potem 1.1.9) była dostępna wyłącznie w Polsce",
   "formFactors": ["PHONE"],
   "tabletScreenshots": "OPCJONALNE — aplikacja jest dostępna na tabletach Android (supports-screens); zrzuty 7\"/10\" poza zakresem tego wydania, decyzja KG PSP",
   "developerProfile": {

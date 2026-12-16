@@ -140,15 +140,14 @@ IOD, Biuro Ochrony Ludności) przed wpisaniem do konsol sklepów:
     App Store — wydana 16.12.2026 o ok. 11:09 czasu polskiego (2026-12-16T10:09:27Z), dostępna
     we wszystkich 27 państwach UE i tylko w nich (wymóg: wszystkie kraje UE), ocena 4+,
     <https://apps.apple.com/pl/app/alarm-soia/id6805916290>. Google Play — 1.1.9 (versionCode 16)
-    w produkcji od 15 grudnia 2026 r., dostępna na razie tylko w Polsce; 16.12.2026 wysłano do
-    sprawdzenia przez Google rozszerzenie na pozostałe 26 państw UE (zwykle do kilku dni, maks.
-    7), <https://play.google.com/store/apps/details?id=info.soia.alarm>. Oceny treści w Play
+    w produkcji od 15 grudnia 2026 r., od 16 grudnia 2026 r. dostępna we wszystkich 27 państwach
+    UE (rozszerzenie z Polski zatwierdzone i opublikowane przez Google 16.12.2026),
+    <https://play.google.com/store/apps/details?id=info.soia.alarm>. Oceny treści w Play
     najniższe (PEGI 3, USK 0, ESRB Everyone, IARC 3+, ClassInd L); deklaracja grupy docelowej 18+
     nie blokuje pobierania. Wcześniej, od 2026-12-15, wersja 1.1.8 była w obu sklepach tylko
-    w Polsce; wycofanie z 2026-09-25 (ASC 0 krajów, Play „Wycofane”) jest nieaktualne. Statusy
+    w Polsce, a 1.1.9 w Google Play do 16.12.2026 również tylko w Polsce; wycofanie z 2026-09-25 (ASC 0 krajów, Play „Wycofane”) jest nieaktualne. Statusy
     w `data/`: oba `RELEASED`, `storeUrls` = strony produktu; `availableIn` w deklaracjach
-    App Store = wszystkie 27 kodów UE (jak `countries`), w Google Play `["PL"]` do czasu
-    zatwierdzenia rozszerzenia przez Google (`countriesNote`). Walidator (`check-store-data`) wymaga adresu produktu dokładnie
+    obu sklepów = wszystkie 27 kodów UE (jak `countries`; historia w `countriesNote`). Walidator (`check-store-data`) wymaga adresu produktu dokładnie
     przy statusie `RELEASED`, `null` przy każdym innym, a przy `RELEASED` — niepustego
     `availableIn` będącego podzbiorem `countries`. Strona główna i Pomoc linkują do obu sklepów.
 
