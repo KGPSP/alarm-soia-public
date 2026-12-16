@@ -68,14 +68,14 @@
     "independentSecurityReview": false
   },
   "permissionsInManifest": ["ACCESS_COARSE_LOCATION (opcjonalna funkcja „Tu, gdzie jesteś”)", "ACCESS_NETWORK_STATE", "ACCESS_WIFI_STATE", "CAMERA (latarka)", "DOWNLOAD_WITHOUT_NOTIFICATION", "INTERNET", "MODIFY_AUDIO_SETTINGS", "POST_NOTIFICATIONS", "READ_APP_BADGE", "READ_EXTERNAL_STORAGE", "RECEIVE_BOOT_COMPLETED", "SYSTEM_ALERT_WINDOW", "USE_BIOMETRIC", "USE_FINGERPRINT", "VIBRATE", "WAKE_LOCK", "WRITE_EXTERNAL_STORAGE", "com.android.vending.CHECK_LICENSE", "com.google.android.c2dm.permission.RECEIVE (FCM)", "com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE", "info.soia.alarm.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION", "uprawnienia plakietek ikon launcherów różnych producentów (com.sec.android.provider.badge.*, com.htc.launcher.*, com.huawei.android.launcher.*, com.oppo.launcher.*, com.sonyericsson.home.*, com.sonymobile.home.*, com.majeur.launcher.*, com.anddoes.launcher.*, me.everything.badger.*)"],
-  "permissionsSource": "dumpsys package artefaktu produkcyjnego 1.1.8 (versionCode 15) zainstalowanego z Google Play, odczyt 2026-12-15; część uprawnień wnoszą biblioteki",
-  "sensitivePermissionDeclarations": "Na liście z artefaktu 1.1.8 nie ma uprawnień, dla których Play Console wymaga osobnego formularza: brak ACCESS_FINE_LOCATION, ACCESS_BACKGROUND_LOCATION, AD_ID, USE_FULL_SCREEN_INTENT, SCHEDULE_EXACT_ALARM, FOREGROUND_SERVICE, MANAGE_EXTERNAL_STORAGE, READ_MEDIA_*, QUERY_ALL_PACKAGES i REQUEST_INSTALL_PACKAGES; ACCESS_COARSE_LOCATION tylko na pierwszym planie. Listę potwierdzać na artefakcie produkcyjnym przed każdym submitem",
+  "permissionsSource": "dumpsys package artefaktu produkcyjnego 1.1.8 (versionCode 15) zainstalowanego z Google Play, odczyt 2026-12-15; lista identyczna dla 1.1.9 (versionCode 16) z Google Play, odczyt 2026-12-16; część uprawnień wnoszą biblioteki",
+  "sensitivePermissionDeclarations": "Na liście z artefaktów 1.1.8 i 1.1.9 nie ma uprawnień, dla których Play Console wymaga osobnego formularza: brak ACCESS_FINE_LOCATION, ACCESS_BACKGROUND_LOCATION, AD_ID, USE_FULL_SCREEN_INTENT, SCHEDULE_EXACT_ALARM, FOREGROUND_SERVICE, MANAGE_EXTERNAL_STORAGE, READ_MEDIA_*, QUERY_ALL_PACKAGES i REQUEST_INSTALL_PACKAGES; ACCESS_COARSE_LOCATION tylko na pierwszym planie. Listę potwierdzać na artefakcie produkcyjnym przed każdym submitem",
   "countries": [
     "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE",
     "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"
   ],
   "availableIn": ["PL"],
-  "countriesNote": "countries = docelowa lista 27 państw UE; od 2026-12-15 wersja 1.1.8 (versionCode 15) jest w produkcji wyłącznie w Polsce (availableIn)",
+  "countriesNote": "countries = docelowa lista 27 państw UE; stan 2026-12-16: produkcja dostępna wyłącznie w Polsce (availableIn) — od 2026-12-15, obecnie wersja 1.1.9 (versionCode 16, w produkcji od 2026-12-15; wcześniej tego dnia 1.1.8, versionCode 15); rozszerzenie dostępności na pozostałe 26 państw UE wysłano do sprawdzenia przez Google 2026-12-16 — availableIn zmienia się dopiero po zatwierdzeniu przez Google",
   "formFactors": ["PHONE"],
   "tabletScreenshots": "OPCJONALNE — aplikacja jest dostępna na tabletach Android (supports-screens); zrzuty 7\"/10\" poza zakresem tego wydania, decyzja KG PSP",
   "developerProfile": {

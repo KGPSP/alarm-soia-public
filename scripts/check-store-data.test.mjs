@@ -135,7 +135,7 @@ test("STORE-DECL Apple: 27 kodów UE, tylko IPHONE, dataCollected, Coarse Locati
   assert.equal(declarations.releaseType, "MANUAL");
   assert.equal(declarations.price, "FREE");
   assert.equal(declarations.status, "RELEASED");
-  assert.deepEqual(declarations.availableIn, ["PL"]);
+  assert.deepEqual([...declarations.availableIn].sort(), [...EU_27].sort());
   assert.match(declarations.permissions.location, /NSLocationWhenInUseUsageDescription/u);
   await rejectsAfter((edit) => edit("app-store-declarations.json", (document) => { document.countries = document.countries.filter((code) => code !== "PL"); }), /27 państw|availableIn/u);
   await rejectsAfter((edit) => edit("app-store-declarations.json", (document) => { document.appPrivacy[0].usedForTracking = true; }), /śledzenia/u);
@@ -208,13 +208,13 @@ test("STORE-DECL deklaracje są spójne z data/dane-przekazywane.json: token pus
   await rejectsAfter((edit) => edit("google-play.json", (document) => { document.fullDescription["pl-PL"] += " Bez czytania położenia telefonu."; }), /opisy sklepowe/u);
 });
 
-test("STORE-STATUS cykl życia: oba sklepy RELEASED z adresami stron produktu i dostępnością w Polsce; status obcy, rozjazd wpis↔deklaracje, brak adresu przy RELEASED, adres poza RELEASED i dostępność spoza countries odrzucane", async () => {
+test("STORE-STATUS cykl życia: oba sklepy RELEASED z adresami stron produktu, App Store w 27 państwach UE, Google Play w Polsce; status obcy, rozjazd wpis↔deklaracje, brak adresu przy RELEASED, adres poza RELEASED i dostępność spoza countries odrzucane", async () => {
   assert.equal((await data("app-store.json")).status, "RELEASED");
   assert.equal((await data("google-play.json")).status, "RELEASED");
   assert.equal(site.storeUrls.appStore, "https://apps.apple.com/pl/app/alarm-soia/id6805916290");
   assert.equal(site.storeUrls.googlePlay, "https://play.google.com/store/apps/details?id=info.soia.alarm");
-  assert.equal((await data("app-store.json")).version, "1.1.8");
-  assert.equal((await data("google-play.json")).version, "1.1.8");
+  assert.equal((await data("app-store.json")).version, "1.1.9");
+  assert.equal((await data("google-play.json")).version, "1.1.9");
   await rejectsAfter((edit) => edit("google-play.json", (document) => { document.status = "PUBLISHED"; }), /status musi być jednym z/u);
   await rejectsAfter((edit) => edit("app-store-declarations.json", (document) => { document.status = "SUBMITTED_FOR_REVIEW"; }), /ten sam status/u);
   await rejectsAfter((edit) => edit("site.json", (document) => { document.storeUrls.appStore = null; }), /stroną produktu/u);

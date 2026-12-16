@@ -2,14 +2,20 @@
 
 Instrukcja dla osoby wypełniającej Google Play Console i App Store Connect. Każda wartość poniżej
 pochodzi z plików `data/` tego repozytorium (jedyne źródło prawdy; walidowane przez `npm test`),
-a ich stan od 2026-12-15 to `RELEASED` (wersja 1.1.8 w obu sklepach, tylko Polska). Pozycje
+a ich stan od 2026-12-15 to `RELEASED` (od 2026-12-16 wersja 1.1.9: App Store w 27 państwach UE,
+Google Play w Polsce — rozszerzenie na pozostałe państwa UE czeka na zatwierdzenie przez Google). Pozycje
 oznaczone **DECYZJA** wymagają rozstrzygnięcia KG PSP (szczegóły: README, „Decyzje przed wysyłką”).
 
-**Stan 2026-12-15:** Google Play — wersja 1.1.8 (versionCode 15) w produkcji od ok. 09:08, dostępna
-tylko w Polsce (<https://play.google.com/store/apps/details?id=info.soia.alarm>). App Store — wersja
-1.1.8 wydana o 13:14 czasu polskiego, tylko polski App Store
-(<https://apps.apple.com/pl/app/alarm-soia/id6805916290>). Opisy wycofania z 2026-09-25 niżej są
-historyczne. „Co nowego” 1.1.8: `releaseNotes` w `data/app-store.json` i `data/google-play.json`.
+**Stan 2026-12-16:** App Store — wersja 1.1.9 wydana 16.12.2026 o ok. 11:09 czasu polskiego
+(2026-12-16T10:09:27Z), dostępna we wszystkich 27 państwach UE i tylko w nich, ocena 4+
+(<https://apps.apple.com/pl/app/alarm-soia/id6805916290>). Google Play — wersja 1.1.9
+(versionCode 16) w produkcji od 15 grudnia 2026 r., dostępna na razie tylko w Polsce
+(<https://play.google.com/store/apps/details?id=info.soia.alarm>); 16.12.2026 wysłano do
+sprawdzenia przez Google rozszerzenie na pozostałe 26 państw UE (zwykle do kilku dni, maks. 7) —
+po zatwierdzeniu ustawić `availableIn` w `data/google-play-declarations.json` na 27 kodów UE.
+Wcześniej, od 2026-12-15, wersja 1.1.8 była w obu sklepach tylko w Polsce. Opisy wycofania
+z 2026-09-25 niżej są historyczne. „Co nowego” 1.1.9: `releaseNotes` w `data/app-store.json`
+i `data/google-play.json`.
 
 Adresy publiczne (strona na GitHub Pages, zweryfikowane 2026-09-16):
 
@@ -78,10 +84,11 @@ Wpis aplikacji ALARM.SOIA już istnieje (ścieżka wewnętrzna od 1.0.3). Kolejn
      z funkcji „Tu, gdzie jesteś”, powiązany z tokenem urządzenia; ADR-0037, decyzja M5; stan
      publicznej sekcji potwierdzony 2026-12-15). Wszystkie pozostałe typy: nie zbierane
      (`notCollected`). Niezależny audyt bezpieczeństwa: nie.
-4. **Kraje**: 27 państw UE z `countries`. **Cena**: bezpłatna.
+4. **Kraje**: 27 państw UE z `countries` (stan 2026-12-16: produkcja 1.1.9 tylko w Polsce; rozszerzenie na
+   pozostałe 26 państw UE wysłane do sprawdzenia 2026-12-16). **Cena**: bezpłatna.
 5. **Informacje o wydaniu** (przy każdej wersji): `releaseNotes` pl-PL i en-GB.
 6. **Uprawnienia wrażliwe**: brak formularzy (`sensitivePermissionDeclarations`) — manifest 1.1.8
-   ma `ACCESS_COARSE_LOCATION` tylko na pierwszym planie, bez `ACCESS_FINE_LOCATION`,
+   (i bez zmian 1.1.9, versionCode 16, sprawdzone 2026-12-16) ma `ACCESS_COARSE_LOCATION` tylko na pierwszym planie, bez `ACCESS_FINE_LOCATION`,
    `ACCESS_BACKGROUND_LOCATION`, `AD_ID`, `USE_FULL_SCREEN_INTENT`, `SCHEDULE_EXACT_ALARM`,
    `FOREGROUND_SERVICE` i `MANAGE_EXTERNAL_STORAGE`. `permissionsInManifest` to rzeczywista lista
    z artefaktu produkcyjnego 1.1.8 (`dumpsys package`, 2026-12-15); część uprawnień (np. pamięć,
@@ -151,7 +158,7 @@ Wpis aplikacji ALARM.SOIA już istnieje (ścieżka wewnętrzna od 1.0.3). Kolejn
 | 5 | Pismo „Government apps” (równolegle) | Play Console | `governmentAppProof` |
 | 6 | ~~Prawa do poradnika PDF~~ — **rozstrzygnięte 2026-09-22: treści osób trzecich z prawami** | App Store Connect | `contentRights.status` |
 | 7 | ~~Lokalizacja w App Privacy / Data safety~~ — **rozstrzygnięte (ADR-0037, M5): przybliżona lokalizacja zbierana opcjonalnie; etykiety sklepów potwierdzone 2026-12-15** | obie konsole | `appPrivacy` / `dataSafety.collected` |
-| 8 | Polityka prywatności dla 1.1.8 (serwer `alarm.gov.pl`, lokalizacja, usuwanie z aplikacji, data obowiązywania) | strona | `site/polityka-prywatnosci.html` |
+| 8 | Polityka prywatności dla 1.1.8 (serwer `alarm.gov.pl`, lokalizacja, usuwanie z aplikacji, data obowiązywania) i 1.1.9 (pierwsza rejestracja po włączeniu powiadomień w aplikacji, od 16.12.2026) | strona | `site/polityka-prywatnosci.html` |
 
 Po rozstrzygnięciu: wpisać wartości do `data/`, zmienić `status` na zatwierdzony, `npm test`,
 commit — dopiero potem przepisać do konsol.

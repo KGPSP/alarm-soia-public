@@ -12,8 +12,11 @@
     "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE",
     "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"
   ],
-  "availableIn": ["PL"],
-  "countriesNote": "countries = docelowa lista 27 państw UE; od 2026-12-15 wersja 1.1.8 jest dostępna wyłącznie w polskim App Store (availableIn)",
+  "availableIn": [
+    "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE",
+    "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"
+  ],
+  "countriesNote": "countries = docelowa lista 27 państw UE; od 2026-12-16 wersja 1.1.9 (wydana 2026-12-16T10:09:27Z) jest dostępna we wszystkich 27 państwach UE i tylko w nich (availableIn = countries; potwierdzone w App Store Connect i publicznie, ocena 4+); wcześniej, od 2026-12-15, wersja 1.1.8 była dostępna wyłącznie w polskim App Store",
   "deviceFamilies": ["IPHONE"],
   "requiresAccount": false,
   "signInRequiredForReview": false,
@@ -87,7 +90,7 @@
   },
   "automaticRelease": false,
   "phasedRelease": false,
-  "version": "1.1.8",
+  "version": "1.1.9",
   "build": null,
   "supportEmail": "pomoc@kg.straz.gov.pl",
   "privacyEmail": "iod@kg.straz.gov.pl"
