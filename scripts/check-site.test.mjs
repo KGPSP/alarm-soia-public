@@ -142,7 +142,7 @@ test("PRIVACY-FACTS polityka prywatności pokrywa każde pole z data/dane-przeka
   for (const pattern of [
     /token/iu, /platform/iu, /environment/iu, /wersj/iu, /TERYT/u, /priorytet/iu,
     /alarm\.gov\.pl/u, /Apple Maps/u, /APNs/u, /FCM/u, /analityk/iu, /awari/iu, /lokalizacj/iu,
-    /iod@kg\.straz\.gov\.pl/u, /usun/iu, /Komendant Główny Państwowej Straży Pożarnej/u, /16 grudnia 2026/u, /15 grudnia 2026/u, /21 września 2026/u, /Tu, gdzie jesteś/u, /współrzędne nie są wysyłane/u, /art\. 6 ust\. 1 lit\. e RODO/u, /standardowe klauzule umowne/u, /48 godzin/u,
+    /iod@kg\.straz\.gov\.pl/u, /usun/iu, /Komendant Główny Państwowej Straży Pożarnej/u, /Obowiązuje od dnia wydania 1\.1\.11/u, /16 grudnia 2026/u, /15 grudnia 2026/u, /21 września 2026/u, /Tu, gdzie jesteś/u, /współrzędne nie są wysyłane/u, /art\. 6 ust\. 1 lit\. e RODO/u, /standardowe klauzule umowne/u, /48 godzin/u,
   ]) {
     assert.match(privacy, pattern);
   }
@@ -237,6 +237,55 @@ test("PRIVACY-FACTS opcjonalna lokalizacja: strony opisują „Tu, gdzie jesteś
     await assert.rejects(() => checkSite(root), /twierdzenie o braku lokalizacji/u);
   } finally {
     await writeFile(helpPath, original, "utf8");
+  }
+});
+
+test("PRIVACY-FACTS znacznik pozycji na Mapie: strony opisują znacznik, ograniczenia platform, domyślny brak podkładu i brak cofnięcia zgody przez „Wyłącz”", async () => {
+  const facts = JSON.parse(await readFile(join(root, "data", "dane-przekazywane.json"), "utf8"));
+  assert.match(facts.lokalizacja.mapa ?? "", /natywny znacznik pozycji/u);
+  assert.match(facts.lokalizacja.mapa ?? "", /nie cofa zgody systemowej/u);
+  assert.match(facts.uslugi_platformowe.find((entry) => entry.id === "apple-maps")?.uwaga ?? "", /systemowy znacznik pozycji na mapie Apple rysuje system iOS/u);
+
+  const policy = await page("polityka-prywatnosci.html");
+  for (const pattern of [
+    /Obowiązuje od dnia wydania 1\.1\.11/u,
+    /na ekranie Mapa może być widoczny znacznik Twojej pozycji/u,
+    /bez podkładu, domyślnie, znacznika nie ma, dopóki nie włączysz podkładu/u,
+    /w trybie mapy zapisanej w telefonie znacznika nie ma również po włączeniu podkładu/u,
+    /na Androidzie od wersji 11, także bez podkładu/u,
+    /na Androidzie 7–10 znacznika nie ma/u,
+    /nie cofa zgody systemowej/u,
+    /systemowy znacznik pozycji na mapie Apple rysuje system iOS/u,
+  ]) {
+    assert.match(policy, pattern);
+  }
+  const summary = await page("dane-i-prywatnosc.html");
+  for (const pattern of [
+    /ekran Mapa może pokazywać znacznik pozycji/u,
+    /bez podkładu, domyślnie, znacznika nie ma/u,
+    /na Androidzie od wersji 11, także bez podkładu/u,
+    /nie cofa zgody systemowej/u,
+  ]) {
+    assert.match(summary, pattern);
+  }
+  const help = await page("pomoc.html");
+  for (const pattern of [
+    /ekran Mapa może pokazywać znacznik Twojej pozycji/u,
+    /Mapa nie pyta o zgodę/u,
+    /bez podkładu \(domyślnie\) pojawia się dopiero po włączeniu podkładu/u,
+    /na Androidzie od wersji 11 działa także bez podkładu/u,
+    /Przycisk „Wyłącz” nie cofa zgody systemowej/u,
+    /Mapa domyślnie pokazuje granice i ostrzeżenia bez podkładu mapy/u,
+  ]) {
+    assert.match(help, pattern);
+  }
+  const security = await page("bezpieczenstwo.html");
+  for (const pattern of [
+    /Mapa może pokazać lokalnie znacznik pozycji/u,
+    /na Androidzie od wersji 11 także bez podkładu/u,
+    /współrzędne nadal nie opuszczają telefonu/u,
+  ]) {
+    assert.match(security, pattern);
   }
 });
 
