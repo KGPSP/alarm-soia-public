@@ -2,9 +2,19 @@
 
 Instrukcja dla osoby wypełniającej Google Play Console i App Store Connect. Każda wartość poniżej
 pochodzi z plików `data/` tego repozytorium (jedyne źródło prawdy; walidowane przez `npm test`),
-a ich stan od 2026-12-15 to `RELEASED` (od 2026-12-16 wersja 1.1.9 w obu sklepach we wszystkich
-27 państwach UE; Google Play: 1.1.9 od 2026-12-15, w 27 państwach UE od 2026-12-16). Pozycje
+a ich stan od 2026-12-15 to `RELEASED` (od 2026-12-16 aplikacja jest w obu sklepach we wszystkich
+27 państwach UE; bieżąca wersja — „Stan 2026-12-19” niżej). Pozycje
 oznaczone **DECYZJA** wymagają rozstrzygnięcia KG PSP (szczegóły: README, „Decyzje przed wysyłką”).
+
+**Stan 2026-12-19:** wersja 1.1.12 wysłana do sprawdzenia w obu sklepach. Google Play: produkcja
+1.1.12 (versionCode 19), wdrożenie 100%, wszystkie 27 państw UE. App Store: 1.1.12 (build 25),
+„Waiting for Review”, wydanie ręczne, 27 państw UE. Wersja 1.1.11: w Google Play produkcja od
+18.12.2026 (versionCode 18); w App Store build 24 zatwierdzony, ale jego wydanie anulowano 19.12.2026
+(Developer Rejected), a tę samą wersję w App Store Connect przemianowano na 1.1.12 z buildem 25 —
+1.1.11 nie była dostępna w App Store. Wersja 1.1.10 była w obu sklepach od 17.12.2026. Daty
+publikacji 1.1.12: README, „Decyzje przed wysyłką”, poz. 12. „Co nowego” 1.1.12: `releaseNotes`
+w `data/app-store.json` i `data/google-play.json`, tekst zaakceptowany 19.12.2026 (w App Store
+wysłany po polsku; en-GB w `data/app-store.json` to tekst en-GB z Google Play).
 
 **Stan 2026-12-16:** App Store — wersja 1.1.9 wydana 16.12.2026 o ok. 11:09 czasu polskiego
 (2026-12-16T10:09:27Z), dostępna we wszystkich 27 państwach UE i tylko w nich, ocena 4+
@@ -15,8 +25,7 @@ z Polski na pozostałe 26 państw UE Google zatwierdził i opublikował 16.12.20
 27 krajów/regionów, każdy „Objęty kierowaniem”); `availableIn` w
 `data/google-play-declarations.json` = 27 kodów UE. Wcześniej, od 2026-12-15, wersja 1.1.8 była
 w obu sklepach tylko w Polsce, a 1.1.9 w Google Play do 16.12.2026 również tylko w Polsce. Opisy wycofania
-z 2026-09-25 niżej są historyczne. „Co nowego” 1.1.9: `releaseNotes` w `data/app-store.json`
-i `data/google-play.json`.
+z 2026-09-25 niżej są historyczne.
 
 Adresy publiczne (strona na GitHub Pages, zweryfikowane 2026-09-16):
 
