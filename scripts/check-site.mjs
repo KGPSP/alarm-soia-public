@@ -490,7 +490,7 @@ export async function checkSite(repositoryRoot) {
   }
 
   // Opcjonalna lokalizacja („Tu, gdzie jesteś”): polityka i podsumowanie opisują ją razem z tym, że
-  // współrzędne nie opuszczają telefonu, a żadna strona nie twierdzi, że aplikacja nie czyta położenia.
+  // współrzędne nie są wysyłane do KG PSP, a żadna strona nie twierdzi, że aplikacja nie czyta położenia.
   if (facts.lokalizacja) {
     for (const [file, html] of [["polityka-prywatnosci.html", policy], ["dane-i-prywatnosc.html", summary]]) {
       if (!/Tu, gdzie jesteś/u.test(html) || !/współrzędne/iu.test(html)) throw new Error(`${file}: brak opisu funkcji „Tu, gdzie jesteś” i współrzędnych (data/dane-przekazywane.json → lokalizacja)`);

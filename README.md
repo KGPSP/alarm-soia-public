@@ -131,6 +131,13 @@ IOD, Biuro Ochrony Ludności) przed wpisaniem do konsol sklepów:
     dopiero po włączeniu ich w aplikacji, pominięcie kroku = brak rejestracji; obowiązuje od
     16 grudnia 2026 r.) — zaakceptowana przez właściciela produktu 2026-12-16 (PR #10), razem
     z warunkowym zdaniem o przekazywaniu poza EOG dla serwera `alarm.gov.pl` i jego hostingu.
+    Aktualizacja dla wersji 1.1.12 i 1.1.13 (przycisk „Pokaż moją pozycję”; od 1.1.13 lokalizacja
+    dokładna na Androidzie, kropka pozycji na iPhonie i ostatnia znana pozycja przy przedłużonym
+    pomiarze; kategorie deklaracji bez zmian; obowiązuje od 19 grudnia 2026 r., publikacja przed
+    wejściem 1.1.13 do sklepów — zdania „od wersji 1.1.13” są prawdziwe przed wydaniem i po nim)
+    — **czeka na
+    akceptację właściciela produktu** (PR #16, #18 i #20; warunek scalenia)
+    [AKCEPTACJA-1.1.13].
 11. **Ikona 512** — `icon-512.png` jest 32-bitowym PNG z kanałem alfa (typ koloru 6), tak jak opisuje
     ją Play Console; skrypt kontrolny dopuszcza też wariant 24-bitowy, gdyby konsola zażądała pliku
     bez przezroczystości. Skrypt dekoduje też piksele ikony i odrzuca planszę prawie jednolitą
@@ -168,17 +175,23 @@ IOD, Biuro Ochrony Ludności) przed wpisaniem do konsol sklepów:
 16. **Lokalizacja w deklaracjach sklepowych** — rozstrzygnięte zgodnie z ADR-0037 (decyzja M5)
     aplikacji; stan publicznych etykiet obu sklepów potwierdzony 2026-12-15. Od wersji 1.1.7
     aplikacja ma opcjonalny obszar „Tu, gdzie jesteś” (iOS `NSLocationWhenInUseUsageDescription`,
-    Android `ACCESS_COARSE_LOCATION`). Współrzędne z funkcji „Tu, gdzie jesteś” nie są wysyłane
+    Android `ACCESS_COARSE_LOCATION`, od wersji 1.1.13 także `ACCESS_FINE_LOCATION` — lokalizacja
+    dokładna podczas używania aplikacji, na Androidzie 12+ do wyboru z przybliżoną, bez lokalizacji
+    w tle). Współrzędne z funkcji „Tu, gdzie jesteś” (także dokładne) nie są wysyłane
     do KG PSP, ale kod powiatu ustalony z położenia trafia na serwer w rejestracji powiadomień,
     powiązany z tokenem urządzenia — dlatego `data/*-declarations.json` deklarują lokalizację
     jako zbieraną: App Store
     *Location → Coarse Location* (powiązana z użytkownikiem, cel App Functionality, bez śledzenia),
     Google Play *Lokalizacja → Przybliżona lokalizacja* (opcjonalnie, cel Funkcje aplikacji,
-    bez udostępniania). `npm test` odrzuca lokalizację na listach „nie zbierane” i twierdzenia
+    bez udostępniania). Kategorie zostają bez zmian także od 1.1.13 (decyzja właściciela produktu
+    z 2026-12-19): do KG PSP trafia nadal wyłącznie kod powiatu. `npm test` odrzuca lokalizację
+    na listach „nie zbierane” i twierdzenia
     stron, że lokalizacja nie jest zbierana. `permissionsInManifest` to rzeczywista lista uprawnień
     z artefaktu produkcyjnego 1.1.8 (versionCode 15, `dumpsys package`), potwierdzona bez zmian
-    dla 1.1.9 (versionCode 16, 2026-12-16), równa
-    `uprawnienia.android` w `data/dane-przekazywane.json`; część uprawnień wnoszą biblioteki.
+    dla 1.1.9 (versionCode 16, 2026-12-16); dla 1.1.13 odczytana z manifestu AAB produkcyjnego
+    (versionCode 20, 2026-12-19) — względem 1.1.12 dochodzi wyłącznie `ACCESS_FINE_LOCATION`, bez
+    lokalizacji w tle. Lista jest równa `uprawnienia.android` w `data/dane-przekazywane.json`;
+    część uprawnień wnoszą biblioteki.
 
 ## Prawa
 
