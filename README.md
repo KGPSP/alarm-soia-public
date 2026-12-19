@@ -133,10 +133,9 @@ IOD, Biuro Ochrony Ludności) przed wpisaniem do konsol sklepów:
     z warunkowym zdaniem o przekazywaniu poza EOG dla serwera `alarm.gov.pl` i jego hostingu.
     Aktualizacja dla wersji 1.1.12 i 1.1.13 (przycisk „Pokaż moją pozycję”; od 1.1.13 lokalizacja
     dokładna na Androidzie, kropka pozycji na iPhonie i ostatnia znana pozycja przy przedłużonym
-    pomiarze; kategorie deklaracji bez zmian; obowiązuje od 19 grudnia 2026 r., publikacja przed
-    wejściem 1.1.13 do sklepów — zdania „od wersji 1.1.13” są prawdziwe przed wydaniem i po nim)
-    — **czeka na
-    akceptację właściciela produktu** (PR #16, #18 i #20; warunek scalenia)
+    pomiarze; kategorie deklaracji bez zmian; obowiązuje od 19 grudnia 2026 r., dnia wydania 1.1.13
+    w Google Play; zdania „od wersji 1.1.13” są prawdziwe także przed wydaniem w App Store) —
+    **czeka na akceptację właściciela produktu** (PR #15, #16, #18 i #20; warunek scalenia)
     [AKCEPTACJA-1.1.13].
 11. **Ikona 512** — `icon-512.png` jest 32-bitowym PNG z kanałem alfa (typ koloru 6), tak jak opisuje
     ją Play Console; skrypt kontrolny dopuszcza też wariant 24-bitowy, gdyby konsola zażądała pliku
