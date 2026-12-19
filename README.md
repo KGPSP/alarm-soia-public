@@ -137,10 +137,10 @@ IOD, Biuro Ochrony Ludności) przed wpisaniem do konsol sklepów:
     (poza dominującym kolorem mniej niż 5% pikseli) — 2026-11-30 do Play trafił zrzut
     niezaładowanego obrazka (biały kwadrat, 0,87% pikseli poza tłem). Źródłem ikony jest
     `assets/icon.png` aplikacji (biały trójkąt na czerwonym tle).
-12. **Adres sklepów** — wersja 1.1.13 jest aktualna w obu sklepach, we wszystkich 27 państwach UE:
-    App Store od [DATA-1.1.13-APP-STORE] (build 26, wydanie ręczne), Google Play od
-    [DATA-1.1.13-GOOGLE-PLAY] (versionCode 20, wdrożenie ustawione na 100%); obie wysłane do sprawdzenia
-    2026-12-19. Wersja 1.1.12 była tylko w Google Play (versionCode 19, produkcja i test otwarty od
+12. **Adres sklepów** — aplikacja jest w obu sklepach we wszystkich 27 państwach UE. Google Play:
+    wersja 1.1.13 (versionCode 20, wdrożenie 100%) opublikowana 19 grudnia 2026 r. o 20:56, także na
+    ścieżce testu otwartego. App Store: wersja 1.1.10 (od 17 grudnia 2026 r.); 1.1.13 (build 26,
+    wydanie ręczne) wysłana do recenzji 2026-12-19 — datę wydania dopisuje osobny PR. Wersja 1.1.12 była tylko w Google Play (versionCode 19, produkcja i test otwarty od
     19 grudnia 2026 r.): w App Store 2026-12-19 wycofano ją z recenzji (Developer Rejected), a tę samą
     wersję w App Store Connect zgłoszono jako 1.1.13 z buildem 26. Wersja 1.1.11 również była tylko
     w Google Play (versionCode 18, produkcja od 18 grudnia 2026 r.): w App Store Apple ją zatwierdził,

@@ -78,7 +78,7 @@
     "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE",
     "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"
   ],
-  "countriesNote": "countries = docelowa lista 27 państw UE; od 2026-12-16 produkcja jest dostępna we wszystkich 27 państwach UE (availableIn = countries; każdy kraj „Objęty kierowaniem” w Play Console) — rozszerzenie z Polski na pozostałe 26 państw UE Google zatwierdził i opublikował 2026-12-16; aktualna wersja 1.1.13 (versionCode 20, wdrożenie 100%) jest w produkcji od [DATA-1.1.13-GOOGLE-PLAY]; wcześniej 1.1.12 (versionCode 19) od 2026-12-19, 1.1.11 (versionCode 18) od 2026-12-18, 1.1.10 od 2026-12-17 i 1.1.9 (versionCode 16) od 2026-12-15; wcześniej, od 2026-12-15, produkcja (1.1.8, versionCode 15, potem 1.1.9) była dostępna wyłącznie w Polsce",
+  "countriesNote": "countries = docelowa lista 27 państw UE; od 2026-12-16 produkcja jest dostępna we wszystkich 27 państwach UE (availableIn = countries; każdy kraj „Objęty kierowaniem” w Play Console) — rozszerzenie z Polski na pozostałe 26 państw UE Google zatwierdził i opublikował 2026-12-16; aktualna wersja 1.1.13 (versionCode 20, wdrożenie 100%) jest w produkcji od 2026-12-19 (opublikowana o 20:56, także na ścieżce testu otwartego); wcześniej 1.1.12 (versionCode 19) od 2026-12-19, 1.1.11 (versionCode 18) od 2026-12-18, 1.1.10 od 2026-12-17 i 1.1.9 (versionCode 16) od 2026-12-15; wcześniej, od 2026-12-15, produkcja (1.1.8, versionCode 15, potem 1.1.9) była dostępna wyłącznie w Polsce",
   "formFactors": ["PHONE"],
   "tabletScreenshots": "OPCJONALNE — aplikacja jest dostępna na tabletach Android (supports-screens); zrzuty 7\"/10\" poza zakresem tego wydania, decyzja KG PSP",
   "developerProfile": {
