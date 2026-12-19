@@ -85,7 +85,7 @@
   "permissions": {
     "notifications": "alerty, dźwięk, plakietka, Critical Alerts (P1), Time Sensitive (P2)",
     "camera": "wyłącznie latarka podczas alarmu P1",
-    "location": "lokalizacja podczas używania aplikacji (NSLocationWhenInUseUsageDescription), bez „Zawsze” i bez tła — opcjonalna funkcja „Tu, gdzie jesteś”; z tej samej zgody korzysta znacznik pozycji na Mapie, pokazywany po udzielonej zgodzie",
+    "location": "lokalizacja podczas używania aplikacji (NSLocationWhenInUseUsageDescription), bez „Zawsze” i bez tła — opcjonalna funkcja „Tu, gdzie jesteś” i, od 1.1.13, przycisk „Pokaż moją pozycję” na Mapie, który po dotknięciu prosi o zgodę, gdy system pozwala zapytać; z tej samej zgody korzysta znacznik pozycji na Mapie, pokazywany po udzielonej zgodzie, gdy wybrana mapa i wersja systemu go obsługują",
     "notDeclared": "mikrofon (NSMicrophoneUsageDescription) i Face ID (NSFaceIDUsageDescription) — usunięte w wersji 1.1.8"
   },
   "automaticRelease": false,

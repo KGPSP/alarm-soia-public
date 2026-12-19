@@ -177,9 +177,10 @@ IOD, Biuro Ochrony Ludności) przed wpisaniem do konsol sklepów:
 16. **Lokalizacja w deklaracjach sklepowych** — rozstrzygnięte zgodnie z ADR-0037 (decyzja M5)
     aplikacji; stan publicznych etykiet obu sklepów potwierdzony 2026-12-15. Od wersji 1.1.7
     aplikacja ma opcjonalny obszar „Tu, gdzie jesteś” (iOS `NSLocationWhenInUseUsageDescription`,
-    Android `ACCESS_COARSE_LOCATION`). Współrzędne nie opuszczają telefonu, ale kod powiatu
-    ustalony z położenia trafia na serwer w rejestracji powiadomień, powiązany z tokenem
-    urządzenia — dlatego `data/*-declarations.json` deklarują lokalizację jako zbieraną: App Store
+    Android `ACCESS_COARSE_LOCATION`). Współrzędne z funkcji „Tu, gdzie jesteś” nie są wysyłane
+    do KG PSP, ale kod powiatu ustalony z położenia trafia na serwer w rejestracji powiadomień,
+    powiązany z tokenem urządzenia — dlatego `data/*-declarations.json` deklarują lokalizację
+    jako zbieraną: App Store
     *Location → Coarse Location* (powiązana z użytkownikiem, cel App Functionality, bez śledzenia),
     Google Play *Lokalizacja → Przybliżona lokalizacja* (opcjonalnie, cel Funkcje aplikacji,
     bez udostępniania). `npm test` odrzuca lokalizację na listach „nie zbierane” i twierdzenia
