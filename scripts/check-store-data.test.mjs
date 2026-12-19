@@ -246,8 +246,8 @@ test("STORE-STATUS cykl życia: oba sklepy RELEASED z adresami stron produktu, A
   assert.equal((await data("google-play.json")).status, "RELEASED");
   assert.equal(site.storeUrls.appStore, "https://apps.apple.com/pl/app/alarm-soia/id6805916290");
   assert.equal(site.storeUrls.googlePlay, "https://play.google.com/store/apps/details?id=info.soia.alarm");
-  assert.equal((await data("app-store.json")).version, "1.1.9");
-  assert.equal((await data("google-play.json")).version, "1.1.9");
+  assert.equal((await data("app-store.json")).version, "1.1.13");
+  assert.equal((await data("google-play.json")).version, "1.1.13");
   await rejectsAfter((edit) => edit("google-play.json", (document) => { document.status = "PUBLISHED"; }), /status musi być jednym z/u);
   await rejectsAfter((edit) => edit("app-store-declarations.json", (document) => { document.status = "SUBMITTED_FOR_REVIEW"; }), /ten sam status/u);
   await rejectsAfter((edit) => edit("site.json", (document) => { document.storeUrls.appStore = null; }), /stroną produktu/u);
