@@ -34,6 +34,14 @@ z Polski na pozostałe 26 państw UE Google zatwierdził i opublikował 16.12.20
 w obu sklepach tylko w Polsce, a 1.1.9 w Google Play do 16.12.2026 również tylko w Polsce. Opisy wycofania
 z 2026-09-25 niżej są historyczne.
 
+**Po publikacji 1.1.13 (do wpisania w konsolach, nie w trakcie recenzji):** Google Play — pełny
+opis pl-PL i en-GB z `data/google-play.json` (pasek TEST, współrzędne z adresatem KG PSP, zdanie
+o lokalizacji dokładnej albo przybliżonej); wysłać dopiero po zakończeniu sprawdzania 1.1.13, bo
+dosłanie zmiany restartuje recenzję. App Store — opis pl-PL i en-GB z `data/app-store.json`
+(pasek TEST) i informacje dla recenzenta (`reviewNotes`, pkt 7) wpisuje się razem z następną
+wersją, bo opis wersji opublikowanej nie jest edytowalny. Kategorie App Privacy i Data safety bez
+zmian. Play Console: formularz uprawnień do lokalizacji nie jest potrzebny (brak lokalizacji w tle).
+
 Adresy publiczne (strona na GitHub Pages, zweryfikowane 2026-09-16):
 
 | Pole | Wartość |
@@ -103,16 +111,19 @@ Wpis aplikacji ALARM.SOIA już istnieje (ścieżka wewnętrzna od 1.0.3). Kolejn
      działania** (kody TERYT obszarów i priorytety; jak wyżej) oraz **Lokalizacja → Przybliżona
      lokalizacja** — **opcjonalnie**, nieudostępniana, cel: funkcje aplikacji (od 1.1.7 kod powiatu
      z funkcji „Tu, gdzie jesteś”, powiązany z tokenem urządzenia; ADR-0037, decyzja M5; stan
-     publicznej sekcji potwierdzony 2026-12-15). Wszystkie pozostałe typy: nie zbierane
+     publicznej sekcji potwierdzony 2026-12-15; od 1.1.13 bez zmian mimo lokalizacji dokładnej na
+     telefonie — decyzja właściciela produktu z 2026-12-19). Wszystkie pozostałe typy: nie zbierane
      (`notCollected`). Niezależny audyt bezpieczeństwa: nie.
 4. **Kraje**: 27 państw UE z `countries` (stan 2026-12-16: produkcja 1.1.9 we wszystkich 27 państwach UE;
    rozszerzenie z Polski zatwierdzone i opublikowane przez Google 2026-12-16). **Cena**: bezpłatna.
 5. **Informacje o wydaniu** (przy każdej wersji): `releaseNotes` pl-PL i en-GB.
-6. **Uprawnienia wrażliwe**: brak formularzy (`sensitivePermissionDeclarations`) — manifest 1.1.8
-   (i bez zmian 1.1.9, versionCode 16, sprawdzone 2026-12-16) ma `ACCESS_COARSE_LOCATION` tylko na pierwszym planie, bez `ACCESS_FINE_LOCATION`,
+6. **Uprawnienia wrażliwe**: brak formularzy (`sensitivePermissionDeclarations`) — manifest 1.1.13
+   (AAB versionCode 20, odczyt 2026-12-19) ma `ACCESS_COARSE_LOCATION` i — od 1.1.13 —
+   `ACCESS_FINE_LOCATION`, oba tylko na pierwszym planie, bez
    `ACCESS_BACKGROUND_LOCATION`, `AD_ID`, `USE_FULL_SCREEN_INTENT`, `SCHEDULE_EXACT_ALARM`,
    `FOREGROUND_SERVICE` i `MANAGE_EXTERNAL_STORAGE`. `permissionsInManifest` to rzeczywista lista
-   z artefaktu produkcyjnego 1.1.8 (`dumpsys package`, 2026-12-15); część uprawnień (np. pamięć,
+   z artefaktu produkcyjnego 1.1.8 (`dumpsys package`, 2026-12-15), dla 1.1.13 z manifestu AAB
+   (względem 1.1.12 dochodzi tylko `ACCESS_FINE_LOCATION`); część uprawnień (np. pamięć,
    biometria, `SYSTEM_ALERT_WINDOW`) wnoszą biblioteki. Przed każdą wysyłką porównać listę
    z nowym artefaktem.
 
@@ -131,7 +142,8 @@ Wpis aplikacji ALARM.SOIA już istnieje (ścieżka wewnętrzna od 1.0.3). Kolejn
    priorytety, platforma, wersja). *Lokalizacja → Lokalizacja przybliżona* — cel „Funkcje
    aplikacji”, powiązane z użytkownikiem: tak, śledzenie: nie (kod powiatu z „Tu, gdzie jesteś”,
    uprawnienie `NSLocationWhenInUseUsageDescription`; ADR-0037, decyzja M5; stan publicznej etykiety
-   potwierdzony 2026-12-15). Nie zbierane: dane o użyciu, diagnostyka, dane kontaktowe, treści
+   potwierdzony 2026-12-15; od 1.1.13 bez zmian — decyzja właściciela produktu z 2026-12-19).
+   Nie zbierane: dane o użyciu, diagnostyka, dane kontaktowe, treści
    użytkownika. Śledzenie: nie.
 4. **Ceny i dostępność**: bezpłatna, 27 państw UE z `countries`, wydanie ręczne
    (`releaseType: MANUAL`), bez wydania etapowego.
@@ -178,7 +190,7 @@ Wpis aplikacji ALARM.SOIA już istnieje (ścieżka wewnętrzna od 1.0.3). Kolejn
 | 4 | ~~Akceptacja polityki prywatności przez IOD~~ — **rozstrzygnięte 2026-09-21** (obowiązuje od 21.09.2026, art. 6 ust. 1 lit. e RODO, standardowe klauzule umowne) | strona + obie konsole | polityka na stronie; `status` w `data/` zmienia się przy wysyłce |
 | 5 | Pismo „Government apps” (równolegle) | Play Console | `governmentAppProof` |
 | 6 | ~~Prawa do poradnika PDF~~ — **rozstrzygnięte 2026-09-22: treści osób trzecich z prawami** | App Store Connect | `contentRights.status` |
-| 7 | ~~Lokalizacja w App Privacy / Data safety~~ — **rozstrzygnięte (ADR-0037, M5): przybliżona lokalizacja zbierana opcjonalnie; etykiety sklepów potwierdzone 2026-12-15** | obie konsole | `appPrivacy` / `dataSafety.collected` |
+| 7 | ~~Lokalizacja w App Privacy / Data safety~~ — **rozstrzygnięte (ADR-0037, M5): przybliżona lokalizacja zbierana opcjonalnie; etykiety sklepów potwierdzone 2026-12-15; 2026-12-19: bez zmian także dla 1.1.13 (lokalizacja dokładna na telefonie, do KG PSP tylko kod powiatu)** | obie konsole | `appPrivacy` / `dataSafety.collected` |
 | 8 | Polityka prywatności dla 1.1.8 (serwer `alarm.gov.pl`, lokalizacja, usuwanie z aplikacji, data obowiązywania) i 1.1.9 (pierwsza rejestracja po włączeniu powiadomień w aplikacji, od 16.12.2026) | strona | `site/polityka-prywatnosci.html` |
 
 Po rozstrzygnięciu: wpisać wartości do `data/`, zmienić `status` na zatwierdzony, `npm test`,

@@ -175,7 +175,8 @@ test("STORE-DECL Play: 27 kodów UE, governmentApp, ads=false, newsApp=false, ad
   assert.match(declarations.dataSafety.deletionNote, /Ustawieniach aplikacji/u);
   assert.deepEqual([...declarations.availableIn].sort(), [...EU_27].sort());
   assert.ok(declarations.permissionsInManifest.some((permission) => /^ACCESS_COARSE_LOCATION/u.test(permission)));
-  assert.ok(!declarations.permissionsInManifest.some((permission) => /ACCESS_FINE_LOCATION|ACCESS_BACKGROUND_LOCATION/u.test(permission)));
+  assert.ok(declarations.permissionsInManifest.some((permission) => /^ACCESS_FINE_LOCATION/u.test(permission)));
+  assert.ok(!declarations.permissionsInManifest.some((permission) => /ACCESS_BACKGROUND_LOCATION/u.test(permission)));
   assert.deepEqual(declarations.formFactors, ["PHONE"]);
   assert.deepEqual(declarations.publisher, site.publisher);
   await rejectsAfter((edit) => edit("google-play-declarations.json", (document) => { document.governmentApp = false; }), /governmentApp/u);
@@ -196,7 +197,8 @@ test("STORE-DECL deklaracje są spójne z data/dane-przekazywane.json: token pus
   assert.match(facts.zadania[0].pola.join(" "), /TERYT/u);
   assert.doesNotMatch(facts.brak.join(" "), /lokalizacj/iu);
   assert.match(facts.lokalizacja.wysylka, /wyłącznie kod powiatu/u);
-  assert.match(facts.lokalizacja.przetwarzanie, /nie opuszczają urządzenia/u);
+  assert.match(facts.lokalizacja.przetwarzanie, /nie są wysyłane do KG PSP/u);
+  assert.doesNotMatch(facts.lokalizacja.przetwarzanie, /nie opuszczają urządzenia/u);
   assert.match(facts.brak.join(" "), /analityk/iu);
   assert.ok(report.consistency.some((message) => /Device ID/u.test(message)));
   assert.ok(report.consistency.some((message) => /Device or other IDs/u.test(message)));
@@ -204,8 +206,39 @@ test("STORE-DECL deklaracje są spójne z data/dane-przekazywane.json: token pus
   assert.ok(report.consistency.some((message) => /ACCESS_COARSE_LOCATION/u.test(message)));
   assert.ok(report.consistency.length >= 10);
   await rejectsAfter((edit) => edit("app-store-declarations.json", (document) => { document.appPrivacy = document.appPrivacy.filter((entry) => entry.type !== "Identifiers/Device ID"); }), /Device ID/u);
-  await rejectsAfter((edit) => edit("google-play-declarations.json", (document) => { document.permissionsInManifest.push("ACCESS_FINE_LOCATION"); }), /ACCESS_COARSE_LOCATION/u);
+  await rejectsAfter((edit) => edit("google-play-declarations.json", (document) => { document.permissionsInManifest.push("ACCESS_BACKGROUND_LOCATION"); }), /ACCESS_BACKGROUND_LOCATION/u);
   await rejectsAfter((edit) => edit("google-play.json", (document) => { document.fullDescription["pl-PL"] += " Bez czytania położenia telefonu."; }), /opisy sklepowe/u);
+});
+
+test("STORE-DECL lokalizacja dokładna (1.1.13): Android z ACCESS_FINE_LOCATION bez lokalizacji w tle, kategorie przybliżone bez zmian, opisy i noty z adresatem KG PSP bez starych fraz", async () => {
+  const facts = await data("dane-przekazywane.json");
+  const play = await data("google-play.json");
+  const apple = await data("app-store.json");
+  const playDeclarations = await data("google-play-declarations.json");
+  const appleDeclarations = await data("app-store-declarations.json");
+
+  assert.ok(facts.uprawnienia.android.some((permission) => /^ACCESS_FINE_LOCATION \(od 1\.1\.13/u.test(permission)));
+  assert.match(facts.lokalizacja.zgoda, /Android od 1\.1\.13: lokalizacja dokładna lub przybliżona podczas używania aplikacji/u);
+  assert.match(facts.lokalizacja.zgoda, /bez lokalizacji w tle/u);
+  assert.match(facts.lokalizacja.deklaracje, /kategorie bez zmian także od 1\.1\.13/u);
+  assert.match(play.fullDescription["pl-PL"], /Aplikacja nie wysyła współrzędnych do KG PSP i korzysta z lokalizacji wyłącznie podczas używania aplikacji — dokładnej albo przybliżonej, zależnie od udzielonej zgody\./u);
+  assert.match(play.fullDescription["en-GB"], /The app does not send coordinates to KG PSP and uses location only while the app is in use — precise or approximate, depending on the permission you give\./u);
+  assert.match(apple.reviewNotes, /aplikacja nie wysyła współrzędnych do KG PSP, do serwera trafia wyłącznie kod powiatu \(TERYT\)/u);
+  for (const note of [
+    playDeclarations.dataSafety.collected.find((entry) => entry.type === "Location/Approximate location").note,
+    appleDeclarations.appPrivacy.find((entry) => entry.type === "Location/Coarse Location").note,
+  ]) {
+    assert.match(note, /aplikacja nie wysyła współrzędnych do KG PSP \(od 1\.1\.13 także dokładnych\)/u);
+    assert.match(note, /kategoria bez zmian w 1\.1\.13/u);
+  }
+  assert.match(playDeclarations.sensitivePermissionDeclarations, /brak ACCESS_BACKGROUND_LOCATION/u);
+  assert.doesNotMatch(playDeclarations.sensitivePermissionDeclarations, /brak ACCESS_FINE_LOCATION/u);
+  assert.match(playDeclarations.permissionsSource, /manifest AAB produkcyjnego 1\.1\.13/u);
+  const all = JSON.stringify([facts, play, apple, playDeclarations, appleDeclarations]);
+  for (const old of [/prosi tylko o lokalizację przybliżoną/u, /asks only for approximate location/u, /nie opuszczają urządzenia/u, /wyłącznie lokalizacja przybliżona \(ACCESS_COARSE_LOCATION, bez ACCESS_FINE_LOCATION\)/u]) {
+    assert.doesNotMatch(all, old);
+  }
+  await rejectsAfter((edit) => edit("google-play-declarations.json", (document) => { document.permissionsInManifest[0] += " oraz ACCESS_BACKGROUND_LOCATION"; }), /ACCESS_BACKGROUND_LOCATION/u);
 });
 
 test("STORE-STATUS cykl życia: oba sklepy RELEASED z adresami stron produktu, App Store i Google Play w 27 państwach UE; status obcy, rozjazd wpis↔deklaracje, brak adresu przy RELEASED, adres poza RELEASED i dostępność spoza countries odrzucane", async () => {

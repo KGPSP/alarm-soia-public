@@ -142,7 +142,7 @@ test("PRIVACY-FACTS polityka prywatności pokrywa każde pole z data/dane-przeka
   for (const pattern of [
     /token/iu, /platform/iu, /environment/iu, /wersj/iu, /TERYT/u, /priorytet/iu,
     /alarm\.gov\.pl/u, /Apple Maps/u, /APNs/u, /FCM/u, /analityk/iu, /awari/iu, /lokalizacj/iu,
-    /iod@kg\.straz\.gov\.pl/u, /usun/iu, /Komendant Główny Państwowej Straży Pożarnej/u, /Obowiązuje od dnia wydania 1\.1\.12/u, /18 grudnia 2026/u, /16 grudnia 2026/u, /15 grudnia 2026/u, /21 września 2026/u, /Tu, gdzie jesteś/u, /nie zapisuje współrzędnych w swojej bazie i nie wysyła ich do KG PSP/u, /art\. 6 ust\. 1 lit\. e RODO/u, /standardowe klauzule umowne/u, /48 godzin/u,
+    /iod@kg\.straz\.gov\.pl/u, /usun/iu, /Komendant Główny Państwowej Straży Pożarnej/u, /Obowiązuje od (?:19|20) grudnia 2026 r\. Poprzednie wersje obowiązywały od 18 grudnia 2026 r\./u, /18 grudnia 2026/u, /16 grudnia 2026/u, /15 grudnia 2026/u, /21 września 2026/u, /Tu, gdzie jesteś/u, /nie zapisuje współrzędnych w swojej bazie i nie wysyła ich do KG PSP/u, /art\. 6 ust\. 1 lit\. e RODO/u, /standardowe klauzule umowne/u, /48 godzin/u,
   ]) {
     assert.match(privacy, pattern);
   }
@@ -244,17 +244,18 @@ test("PRIVACY-FACTS znacznik pozycji na Mapie: strony opisują znacznik, ogranic
   const facts = JSON.parse(await readFile(join(root, "data", "dane-przekazywane.json"), "utf8"));
   assert.match(facts.lokalizacja.mapa ?? "", /natywny znacznik pozycji/u);
   assert.match(facts.lokalizacja.mapa ?? "", /nie cofa zgody systemowej/u);
-  assert.match(facts.lokalizacja.mapa ?? "", /aplikacja nie wysyła współrzędnych znacznika do serwera KG PSP; na iPhonie natywny znacznik MapKit korzysta z usług Apple/u);
+  assert.match(facts.lokalizacja.mapa ?? "", /aplikacja nie wysyła współrzędnych znacznika ani kropki do serwera KG PSP; na iPhonie natywny znacznik MapKit korzysta z usług Apple/u);
   assert.doesNotMatch(facts.lokalizacja.mapa ?? "", /nic nie trafia do serwera/u);
   assert.match(facts.uslugi_platformowe.find((entry) => entry.id === "apple-maps")?.uwaga ?? "", /systemowy znacznik pozycji na mapie Apple rysuje system iOS/u);
 
   const policy = await page("polityka-prywatnosci.html");
   for (const pattern of [
-    /Obowiązuje od dnia wydania 1\.1\.12/u,
+    /Obowiązuje od (?:19|20) grudnia 2026 r\./u,
     /na ekranie Mapa może być widoczny znacznik Twojej pozycji/u,
-    /bez podkładu, domyślnie, znacznika nie ma, dopóki nie włączysz podkładu/u,
-    /w trybie mapy zapisanej w telefonie znacznika nie ma również po włączeniu podkładu/u,
-    /na Androidzie od wersji 11, także bez podkładu/u,
+    /Na iPhonie z włączonym podkładem Map Apple rysuje go systemowa mapa Apple/u,
+    /Od wersji 1\.1\.13 w pozostałych przypadkach znacznik pojawia się dopiero po udanym użyciu przycisku „Pokaż moją pozycję”/u,
+    /na iPhonie bez podkładu i w trybie mapy zapisanej w telefonie aplikacja rysuje kropkę w miejscu pomiaru/u,
+    /na Androidzie od wersji 11 znacznik rysuje biblioteka mapy, także bez podkładu/u,
     /na Androidzie 7–10 znacznika nie ma/u,
     /nie cofa zgody systemowej/u,
     /systemowy znacznik pozycji na mapie Apple rysuje system iOS/u,
@@ -274,8 +275,8 @@ test("PRIVACY-FACTS znacznik pozycji na Mapie: strony opisują znacznik, ogranic
   const summary = await page("dane-i-prywatnosc.html");
   for (const pattern of [
     /ekran Mapa może pokazywać znacznik pozycji/u,
-    /bez podkładu, domyślnie, znacznika nie ma/u,
-    /na Androidzie od wersji 11, także bez podkładu/u,
+    /kropkę w miejscu pomiaru na iPhonie bez podkładu/u,
+    /na Androidzie od wersji 11 znacznik biblioteki mapy, także bez podkładu/u,
     /nie cofa zgody systemowej/u,
     /Mapa ma też przycisk „Pokaż moją pozycję”/u,
     /Nie zapisuje tych współrzędnych trwale i nie wysyła ich do KG PSP/u,
@@ -293,8 +294,8 @@ test("PRIVACY-FACTS znacznik pozycji na Mapie: strony opisują znacznik, ogranic
     /Przy przyznanej zgodzie przycisk rozpoczyna próbę ustalenia położenia\. Jeśli telefon nie ustali pozycji, aplikacja pokaże komunikat, a mapa nie przesunie się na Twoją okolicę/u,
     /Gdy pozycja jest dostępna, przycisk przesuwa mapę na Twoją okolicę/u,
     /zmień go w ustawieniach telefonu/u,
-    /bez podkładu \(domyślnie\) pojawia się dopiero po włączeniu podkładu/u,
-    /na Androidzie od wersji 11 działa także bez podkładu/u,
+    /Na iPhonie natywny znacznik jest tylko na systemowej mapie Apple, czyli po włączeniu podkładu Map Apple/u,
+    /a Android od wersji 11 — znacznik, także bez podkładu/u,
     /Przycisk „Wyłącz” nie cofa zgody systemowej/u,
     /Mapa domyślnie pokazuje granice i ostrzeżenia bez podkładu mapy/u,
   ]) {
@@ -305,11 +306,45 @@ test("PRIVACY-FACTS znacznik pozycji na Mapie: strony opisują znacznik, ogranic
   const security = await page("bezpieczenstwo.html");
   for (const pattern of [
     /Mapa może pokazać lokalnie znacznik pozycji/u,
-    /na Androidzie od wersji 11 także bez podkładu/u,
+    /na Androidzie od wersji 11 po udanym „Pokaż moją pozycję”, także bez podkładu/u,
     /nie są wysyłane do KG PSP/u,
     /Przycisk „Pokaż moją pozycję” \(od wersji 1\.1\.12, na iPhonie od 1\.1\.13\) przesuwa mapę/u,
   ]) {
     assert.match(security, pattern);
+  }
+});
+
+test("PRIVACY-FACTS lokalizacja dokładna (1.1.13): polityka, Pomoc, Dane i prywatność i Bezpieczeństwo opisują wybór dokładna/przybliżona na Androidzie, brak tła, niezmienione kategorie i współrzędne z adresatem KG PSP; bez starych fraz poza historią wydań", async () => {
+  const policy = await page("polityka-prywatnosci.html");
+  for (const pattern of [
+    /Na Androidzie od wersji 1\.1\.13 prosi o lokalizację dokładną na czas używania aplikacji; na Androidzie 12 i nowszym możesz w oknie systemu wybrać zamiast niej przybliżoną\. Aplikacja nie ustala położenia w tle\./u,
+    /korzystają z lokalizacji dokładnej \(GPS\), jeśli udzielisz na nią zgody/u,
+    /Mapa może użyć ostatniej pozycji ustalonej przez system w ciągu ostatnich 5 minut/u,
+    /Tak pozostaje także od wersji 1\.1\.13, mimo że telefon może mierzyć położenie dokładnie: dokładnych współrzędnych aplikacja nie wysyła do KG PSP\./u,
+  ]) {
+    assert.match(policy, pattern);
+  }
+  const summary = await page("dane-i-prywatnosc.html");
+  for (const pattern of [
+    /dla wersji 1\.1\.12 i 1\.1\.13 \(stan na/u,
+    /Location → Coarse Location/u,
+    /Lokalizacja → Przybliżona lokalizacja/u,
+    /współrzędne nie są wysyłane do KG PSP\. Kod trafia/u,
+    /Od wersji 1\.1\.13 telefon może mierzyć położenie dokładnie, ale dokładnych współrzędnych aplikacja nie wysyła do KG PSP, więc deklaracje się nie zmieniły\./u,
+    /Android od wersji 1\.1\.13 — o lokalizację dokładną na czas używania aplikacji \(na Androidzie 12 i nowszym możesz wybrać przybliżoną\)/u,
+  ]) {
+    assert.match(summary, pattern);
+  }
+  const help = await page("pomoc.html");
+  assert.match(help, /Ta funkcja nie wysyła współrzędnych do KG PSP\./u);
+  assert.match(help, /Android od wersji 1\.1\.13 prosi o lokalizację dokładną na czas używania aplikacji; na Androidzie 12 i nowszym możesz wybrać przybliżoną/u);
+  assert.match(await page("bezpieczenstwo.html"), /współrzędne nie są wysyłane do KG PSP, na serwer trafia tylko kod powiatu/u);
+  assert.match(await page("index.html"), /bez wysyłania współrzędnych do KG PSP/u);
+  for (const route of site.routes.filter((entry) => entry.file !== "wydania.html")) {
+    const html = await page(route.file);
+    for (const old of [/prosi tylko o lokalizację przybliżoną/u, /Na Androidzie aplikacja korzysta z lokalizacji przybliżonej/u, /współrzędne nie opuszczają (?:urządzenia|telefonu)/u, /bez wysyłania współrzędnych\.</u]) {
+      assert.doesNotMatch(html, old, `${route.file}: ${old}`);
+    }
   }
 });
 

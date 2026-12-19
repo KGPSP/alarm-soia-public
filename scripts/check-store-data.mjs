@@ -277,8 +277,10 @@ export async function checkStoreData(repositoryRoot) {
   }
   // Opcjonalna funkcja „Tu, gdzie jesteś” (ADR-0037, decyzja M5): kod powiatu wyliczony z położenia trafia
   // na serwer z tokenem urządzenia, więc obie konsole deklarują przybliżoną lokalizację jako zbieraną —
-  // tak jak publiczne etykiety sklepów. Android prosi tylko o lokalizację przybliżoną, a opisy sklepowe
-  // nie twierdzą, że aplikacja nie używa lokalizacji.
+  // tak jak publiczne etykiety sklepów. Od 1.1.13 Android może prosić o lokalizację dokładną
+  // (ACCESS_FINE_LOCATION, tylko na pierwszym planie); kategorie zostają przybliżone, bo do KG PSP trafia
+  // tylko kod powiatu (decyzja właściciela produktu z 2026-12-19). Lokalizacja w tle jest zakazana,
+  // a opisy sklepowe nie twierdzą, że aplikacja nie używa lokalizacji.
   if (facts.lokalizacja) {
     const appleLocation = declarations.appPrivacy.find((entry) => entry.type === "Location/Coarse Location");
     const playLocation = dataSafety.collected.find((entry) => entry.type === "Location/Approximate location");
@@ -288,7 +290,7 @@ export async function checkStoreData(repositoryRoot) {
     expect(playDeclarations.contentRating?.questionnaire?.sharesUserLocation === false, "lokalizacja → content rating: bez udostępniania lokalizacji innym użytkownikom");
     const manifest = (playDeclarations.permissionsInManifest ?? []).join(" ");
     expect(typeof declarations.permissions?.location === "string" && /WhenInUse/u.test(declarations.permissions.location), "lokalizacja → App Store: uprawnienie NSLocationWhenInUseUsageDescription w permissions.location");
-    expect(/ACCESS_COARSE_LOCATION/u.test(manifest) && !/ACCESS_FINE_LOCATION|ACCESS_BACKGROUND_LOCATION/u.test(manifest), "lokalizacja → Play: tylko ACCESS_COARSE_LOCATION w permissionsInManifest");
+    expect(/ACCESS_COARSE_LOCATION/u.test(manifest) && !/ACCESS_BACKGROUND_LOCATION/u.test(manifest), "lokalizacja → Play: ACCESS_COARSE_LOCATION (od 1.1.13 także ACCESS_FINE_LOCATION) w permissionsInManifest, bez ACCESS_BACKGROUND_LOCATION");
     const listings = [...LOCALES.map((locale) => appStore.description[locale]), ...LOCALES.map((locale) => googlePlay.fullDescription[locale])].join("\n");
     expect(!/bez czytania położenia|nie czyta położenia|no reading of your phone's location|no location\b/iu.test(listings), "lokalizacja → opisy sklepowe bez twierdzenia o braku lokalizacji");
   }

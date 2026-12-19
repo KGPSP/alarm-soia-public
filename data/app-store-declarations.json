@@ -27,7 +27,7 @@
       "purposes": ["App Functionality"],
       "linkedToUser": true,
       "usedForTracking": false,
-      "note": "opcjonalna funkcja „Tu, gdzie jesteś” (od 1.1.7) — położenie przeliczane na telefonie na kod powiatu; współrzędne nie opuszczają urządzenia, na serwer trafia kod powiatu w rejestracji powiadomień, powiązany z tokenem urządzenia (ADR-0037, decyzja M5); stan publicznej etykiety App Store potwierdzony 2026-12-15"
+      "note": "opcjonalna funkcja „Tu, gdzie jesteś” (od 1.1.7) — położenie przeliczane na telefonie na kod powiatu; aplikacja nie wysyła współrzędnych do KG PSP (od 1.1.13 także dokładnych), na serwer trafia kod powiatu w rejestracji powiadomień, powiązany z tokenem urządzenia (ADR-0037, decyzja M5; kategoria bez zmian w 1.1.13 — decyzja właściciela produktu z 2026-12-19); stan publicznej etykiety App Store potwierdzony 2026-12-15"
     },
     {
       "type": "Identifiers/Device ID",
@@ -85,7 +85,7 @@
   "permissions": {
     "notifications": "alerty, dźwięk, plakietka, Critical Alerts (P1), Time Sensitive (P2)",
     "camera": "wyłącznie latarka podczas alarmu P1",
-    "location": "lokalizacja podczas używania aplikacji (NSLocationWhenInUseUsageDescription), bez „Zawsze” i bez tła — opcjonalna funkcja „Tu, gdzie jesteś” i, od 1.1.13, przycisk „Pokaż moją pozycję” na Mapie, który po dotknięciu prosi o zgodę, gdy system pozwala zapytać; z tej samej zgody korzysta znacznik pozycji na Mapie, pokazywany po udzielonej zgodzie, gdy wybrana mapa i wersja systemu go obsługują",
+    "location": "lokalizacja podczas używania aplikacji (NSLocationWhenInUseUsageDescription), bez „Zawsze” i bez tła — opcjonalna funkcja „Tu, gdzie jesteś” i, od 1.1.13, przycisk „Pokaż moją pozycję” na Mapie, który po dotknięciu prosi o zgodę, gdy system pozwala zapytać; z tej samej zgody korzysta znacznik pozycji na Mapie, pokazywany po udzielonej zgodzie, gdy wybrana mapa i wersja systemu go obsługują; od 1.1.13 przy zgodzie na dokładną lokalizację pomiar jest dokładny, a na Mapie bez podkładu Map Apple aplikacja rysuje kropkę w miejscu pomiaru",
     "notDeclared": "mikrofon (NSMicrophoneUsageDescription) i Face ID (NSFaceIDUsageDescription) — usunięte w wersji 1.1.8"
   },
   "automaticRelease": false,
