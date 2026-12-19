@@ -139,7 +139,7 @@ IOD, Biuro Ochrony Ludności) przed wpisaniem do konsol sklepów:
     `assets/icon.png` aplikacji (biały trójkąt na czerwonym tle).
 12. **Adres sklepów** — wersja 1.1.12 jest aktualna w obu sklepach, we wszystkich 27 państwach UE:
     App Store od [DATA-1.1.12-APP-STORE] (build 25, wydanie ręczne), Google Play od
-    [DATA-1.1.12-GOOGLE-PLAY] (versionCode 19, wdrożenie 100%); obie wysłane do sprawdzenia
+    [DATA-1.1.12-GOOGLE-PLAY] (versionCode 19, wdrożenie ustawione na 100%); obie wysłane do sprawdzenia
     2026-12-19. Wersja 1.1.11 była tylko w Google Play (versionCode 18, produkcja od 18 grudnia
     2026 r.): w App Store Apple ją zatwierdził, ale 2026-12-19 jej wydanie anulowano (Developer
     Rejected), a tę samą wersję w App Store Connect zgłoszono jako 1.1.12 z buildem 25. Wersja 1.1.10

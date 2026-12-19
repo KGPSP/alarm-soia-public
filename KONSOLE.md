@@ -6,8 +6,9 @@ a ich stan od 2026-12-15 to `RELEASED` (od 2026-12-16 aplikacja jest w obu sklep
 27 państwach UE; bieżąca wersja — „Stan 2026-12-19” niżej). Pozycje
 oznaczone **DECYZJA** wymagają rozstrzygnięcia KG PSP (szczegóły: README, „Decyzje przed wysyłką”).
 
-**Stan 2026-12-19:** wersja 1.1.12 wysłana do sprawdzenia w obu sklepach. Google Play: produkcja
-1.1.12 (versionCode 19), wdrożenie 100%, wszystkie 27 państw UE. App Store: 1.1.12 (build 25),
+**Stan 2026-12-19:** wersja 1.1.12 wysłana do sprawdzenia w obu sklepach. Google Play: wersja 1.1.12
+(versionCode 19) wysłana do sprawdzenia na ścieżce produkcyjnej z ustawionym wdrożeniem na 100%
+w 27 państwach UE oraz na ścieżce testu otwartego. App Store: 1.1.12 (build 25),
 „Waiting for Review”, wydanie ręczne, 27 państw UE. Wersja 1.1.11: w Google Play produkcja od
 18.12.2026 (versionCode 18); w App Store build 24 zatwierdzony, ale jego wydanie anulowano 19.12.2026
 (Developer Rejected), a tę samą wersję w App Store Connect przemianowano na 1.1.12 z buildem 25 —
