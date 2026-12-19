@@ -137,12 +137,15 @@ IOD, Biuro Ochrony Ludności) przed wpisaniem do konsol sklepów:
     (poza dominującym kolorem mniej niż 5% pikseli) — 2026-11-30 do Play trafił zrzut
     niezaładowanego obrazka (biały kwadrat, 0,87% pikseli poza tłem). Źródłem ikony jest
     `assets/icon.png` aplikacji (biały trójkąt na czerwonym tle).
-12. **Adres sklepów** — wersja 1.1.12 jest aktualna w obu sklepach, we wszystkich 27 państwach UE:
-    App Store od [DATA-1.1.12-APP-STORE] (build 25, wydanie ręczne), Google Play od
-    [DATA-1.1.12-GOOGLE-PLAY] (versionCode 19, wdrożenie ustawione na 100%); obie wysłane do sprawdzenia
-    2026-12-19. Wersja 1.1.11 była tylko w Google Play (versionCode 18, produkcja od 18 grudnia
-    2026 r.): w App Store Apple ją zatwierdził, ale 2026-12-19 jej wydanie anulowano (Developer
-    Rejected), a tę samą wersję w App Store Connect zgłoszono jako 1.1.12 z buildem 25. Wersja 1.1.10
+12. **Adres sklepów** — wersja 1.1.13 jest aktualna w obu sklepach, we wszystkich 27 państwach UE:
+    App Store od [DATA-1.1.13-APP-STORE] (build 26, wydanie ręczne), Google Play od
+    [DATA-1.1.13-GOOGLE-PLAY] (versionCode 20, wdrożenie ustawione na 100%); obie wysłane do sprawdzenia
+    2026-12-19. Wersja 1.1.12 była tylko w Google Play (versionCode 19, produkcja i test otwarty od
+    19 grudnia 2026 r.): w App Store 2026-12-19 wycofano ją z recenzji (Developer Rejected), a tę samą
+    wersję w App Store Connect zgłoszono jako 1.1.13 z buildem 26. Wersja 1.1.11 również była tylko
+    w Google Play (versionCode 18, produkcja od 18 grudnia 2026 r.): w App Store Apple ją zatwierdził,
+    ale 2026-12-19 jej wydanie anulowano (Developer Rejected), a tę samą wersję w App Store Connect
+    zgłoszono jako 1.1.12 z buildem 25. Wersja 1.1.10
     była w obu sklepach od 17 grudnia 2026 r. Wcześniejszy stan, 2026-12-16: wersja 1.1.9 aktualna w obu sklepach.
     App Store — wydana 16.12.2026 o ok. 11:09 czasu polskiego (2026-12-16T10:09:27Z), dostępna
     we wszystkich 27 państwach UE i tylko w nich (wymóg: wszystkie kraje UE), ocena 4+,

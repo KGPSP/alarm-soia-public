@@ -6,16 +6,22 @@ a ich stan od 2026-12-15 to `RELEASED` (od 2026-12-16 aplikacja jest w obu sklep
 27 państwach UE; bieżąca wersja — „Stan 2026-12-19” niżej). Pozycje
 oznaczone **DECYZJA** wymagają rozstrzygnięcia KG PSP (szczegóły: README, „Decyzje przed wysyłką”).
 
-**Stan 2026-12-19:** wersja 1.1.12 wysłana do sprawdzenia w obu sklepach. Google Play: wersja 1.1.12
-(versionCode 19) wysłana do sprawdzenia na ścieżce produkcyjnej z ustawionym wdrożeniem na 100%
-w 27 państwach UE oraz na ścieżce testu otwartego. App Store: 1.1.12 (build 25),
-„Waiting for Review”, wydanie ręczne, 27 państw UE. Wersja 1.1.11: w Google Play produkcja od
-18.12.2026 (versionCode 18); w App Store build 24 zatwierdzony, ale jego wydanie anulowano 19.12.2026
-(Developer Rejected), a tę samą wersję w App Store Connect przemianowano na 1.1.12 z buildem 25 —
-1.1.11 nie była dostępna w App Store. Wersja 1.1.10 była w obu sklepach od 17.12.2026. Daty
-publikacji 1.1.12: README, „Decyzje przed wysyłką”, poz. 12. „Co nowego” 1.1.12: `releaseNotes`
-w `data/app-store.json` i `data/google-play.json`, tekst zaakceptowany 19.12.2026 (w App Store
-wysłany po polsku; en-GB w `data/app-store.json` to tekst en-GB z Google Play).
+**Stan 2026-12-19 (wieczór):** wersja 1.1.13 wysłana do sprawdzenia w obu sklepach. Google Play:
+wersja 1.1.13 (versionCode 20) wysłana do sprawdzenia na ścieżce produkcyjnej z ustawionym
+wdrożeniem na 100% w 27 państwach UE oraz na ścieżce testu otwartego (od 19.12.2026 też 27 państw
+UE). App Store: 1.1.13 (build 26), „Waiting for Review”, wydanie ręczne, 27 państw UE; tego samego
+dnia 1.1.12 (build 25) wycofano z recenzji (Developer Rejected), a wersję w App Store Connect
+przemianowano na 1.1.13. TestFlight: build 26 w grupie „Testy otwarte PL” czeka na Beta App Review.
+Wersja 1.1.12: w Google Play produkcja i test otwarty od 19.12.2026 (versionCode 19); w App Store nie
+była dostępna. Wersja 1.1.11: w Google Play produkcja od 18.12.2026 (versionCode 18); w App Store
+build 24 zatwierdzony, ale jego wydanie anulowano 19.12.2026 (Developer Rejected), a tę samą wersję
+w App Store Connect przemianowano na 1.1.12 z buildem 25 — 1.1.11 nie była dostępna w App Store.
+Wersja 1.1.10 była w obu sklepach od 17.12.2026. Daty publikacji 1.1.13: README, „Decyzje przed
+wysyłką”, poz. 12. „Co nowego” 1.1.13: `releaseNotes` w `data/app-store.json`
+i `data/google-play.json`, tekst zaakceptowany 19.12.2026. W App Store wysłany po polsku: notatki
+1.1.13, pod nimi „Także w tej wersji (z 1.1.12):” i tekst 1.1.12 (926 znaków), bo na iPhonie 1.1.13
+zastępuje niewydane 1.1.11 i 1.1.12; en-GB w `data/app-store.json` to tekst en-GB 1.1.13 z Google
+Play.
 
 **Stan 2026-12-16:** App Store — wersja 1.1.9 wydana 16.12.2026 o ok. 11:09 czasu polskiego
 (2026-12-16T10:09:27Z), dostępna we wszystkich 27 państwach UE i tylko w nich, ocena 4+
