@@ -355,3 +355,36 @@ test("SITE-STORES strona główna i Pomoc linkują do stron produktu w App Store
     assert.ok(html.includes(`href="${site.storeUrls.googlePlay}"`), `${file}: link Google Play`);
   }
 });
+
+test("PRIVACY-FACTS pozycja na żywo i podążanie (1.1.15, #996): dane, polityka, Dane i prywatność, Pomoc i Bezpieczeństwo opisują odczyt tylko przy otwartej Mapie, podążanie i brak wysyłki współrzędnych", async () => {
+  const facts = JSON.parse(await readFile(join(root, "data", "dane-przekazywane.json"), "utf8"));
+  assert.match(facts.lokalizacja.mapa ?? "", /od 1\.1\.15 pozycja na żywo/u);
+  assert.match(facts.lokalizacja.mapa ?? "", /bez lokalizacji w tle/u);
+  assert.match(facts.lokalizacja.mapa ?? "", /bez trwałego zapisu i bez wysyłki do serwera KG PSP; deklaracje sklepów bez zmian/u);
+  const naZywo = [
+    /Od wersji 1\.1\.15 kropka pozycji jest widoczna stale, bez dotykania przycisku/u,
+    /aplikacja odczytuje położenie telefonu na bieżąco i przesuwa kropkę razem z Tobą/u,
+    /Odczyt na bieżąco kończy się po wyjściu z zakładki Mapa, przejściu aplikacji do tła albo cofnięciu zgody/u,
+    /Od wersji 1\.1\.15 przycisk „Pokaż moją pozycję” przesuwa mapę na Twoją pozycję i włącza podążanie/u,
+    /Przesunięcie mapy palcem, szczypanie albo przyciski przesuwania kończą podążanie/u,
+    /współrzędne służą wyłącznie do narysowania kropki i ustawienia widoku mapy, zostają w pamięci telefonu, nie są zapisywane trwale ani wysyłane do KG PSP/u,
+  ];
+  for (const file of ["polityka-prywatnosci.html", "dane-i-prywatnosc.html"]) {
+    const html = await page(file);
+    for (const pattern of naZywo) assert.match(html, pattern, `${file}: ${pattern}`);
+  }
+  const policy = await page("polityka-prywatnosci.html");
+  assert.match(policy, /Od wersji 1\.1\.15 dotyczy to także pozycji kropki odczytywanej na bieżąco przy otwartej Mapie/u);
+  assert.match(policy, /w trakcie podążania mapy za pozycją aplikacja przesuwa kamerę mapy Apple za położeniem telefonu/u);
+  const help = await page("pomoc.html");
+  for (const pattern of [
+    /Od wersji 1\.1\.15 kropka Twojej pozycji jest na Mapie widoczna stale i przesuwa się razem z Tobą/u,
+    /włącza podążanie: mapa jedzie za kropką, jak w nawigacji/u,
+    /Położenie jest odczytywane tylko przy otwartej Mapie i aktywnej aplikacji/u,
+    /aplikacja nie zapisuje ich trwale i nie wysyła do KG PSP/u,
+  ]) {
+    assert.match(help, pattern);
+  }
+  const security = await page("bezpieczenstwo.html");
+  assert.match(security, /Od wersji 1\.1\.15 kropka pozycji przesuwa się na żywo przy otwartej Mapie, a przycisk włącza podążanie mapy/u);
+});
