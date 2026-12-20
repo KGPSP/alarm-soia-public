@@ -242,9 +242,10 @@ test("PRIVACY-FACTS opcjonalna lokalizacja: strony opisują „Tu, gdzie jesteś
 
 test("PRIVACY-FACTS znacznik pozycji na Mapie: strony opisują znacznik, ograniczenia platform, domyślny brak podkładu i brak cofnięcia zgody przez „Wyłącz”", async () => {
   const facts = JSON.parse(await readFile(join(root, "data", "dane-przekazywane.json"), "utf8"));
-  assert.match(facts.lokalizacja.mapa ?? "", /natywny znacznik pozycji/u);
+  assert.match(facts.lokalizacja.mapa ?? "", /znacznik pozycji rysowany na telefonie/u);
+  assert.match(facts.lokalizacja.mapa ?? "", /od wersji 1\.1\.15 na bieżąco po pierwszym poprawnym odczycie/u);
   assert.match(facts.lokalizacja.mapa ?? "", /nie cofa zgody systemowej/u);
-  assert.match(facts.lokalizacja.mapa ?? "", /aplikacja nie wysyła współrzędnych znacznika ani kropki do serwera KG PSP; na iPhonie natywny znacznik MapKit korzysta z usług Apple/u);
+  assert.match(facts.lokalizacja.mapa ?? "", /aplikacja nie wysyła współrzędnych znacznika ani kropki do serwera KG PSP; na iPhonie systemowy znacznik MapKit korzysta z usług Apple/u);
   assert.doesNotMatch(facts.lokalizacja.mapa ?? "", /nic nie trafia do serwera/u);
   assert.match(facts.uslugi_platformowe.find((entry) => entry.id === "apple-maps")?.uwaga ?? "", /systemowy znacznik pozycji na mapie Apple rysuje system iOS/u);
 
@@ -253,10 +254,10 @@ test("PRIVACY-FACTS znacznik pozycji na Mapie: strony opisują znacznik, ogranic
     /Obowiązuje od (?:19|20) grudnia 2026 r\./u,
     /na ekranie Mapa może być widoczny znacznik Twojej pozycji/u,
     /Na iPhonie z włączonym podkładem Map Apple rysuje go systemowa mapa Apple/u,
-    /Od wersji 1\.1\.13 w pozostałych przypadkach znacznik pojawia się dopiero po udanym użyciu przycisku „Pokaż moją pozycję”/u,
-    /na iPhonie bez podkładu i w trybie mapy zapisanej w telefonie aplikacja rysuje kropkę w miejscu pomiaru/u,
-    /na Androidzie od wersji 11 znacznik rysuje biblioteka mapy, także bez podkładu/u,
-    /na Androidzie 7–10 znacznika nie ma/u,
+    /W wersjach 1\.1\.13–1\.1\.14 w pozostałych przypadkach znacznik pojawiał się dopiero po udanym użyciu przycisku „Pokaż moją pozycję”/u,
+    /na iPhonie bez podkładu i w trybie mapy zapisanej w telefonie aplikacja rysowała kropkę w miejscu pomiaru/u,
+    /na Androidzie od wersji 11 znacznik rysowała biblioteka mapy, także bez podkładu/u,
+    /na Androidzie 7–10 znacznika nie było/u,
     /nie cofa zgody systemowej/u,
     /systemowy znacznik pozycji na mapie Apple rysuje system iOS/u,
     /Znacznik nie prosi o zgodę/u,
@@ -276,7 +277,7 @@ test("PRIVACY-FACTS znacznik pozycji na Mapie: strony opisują znacznik, ogranic
   for (const pattern of [
     /ekran Mapa może pokazywać znacznik pozycji/u,
     /kropkę w miejscu pomiaru na iPhonie bez podkładu/u,
-    /na Androidzie od wersji 11 znacznik biblioteki mapy, także bez podkładu/u,
+    /na Androidzie od wersji 11 znacznik rysowała biblioteka mapy, także bez podkładu/u,
     /nie cofa zgody systemowej/u,
     /Mapa ma też przycisk „Pokaż moją pozycję”/u,
     /Nie zapisuje tych współrzędnych trwale i nie wysyła ich do KG PSP/u,
@@ -285,7 +286,7 @@ test("PRIVACY-FACTS znacznik pozycji na Mapie: strony opisują znacznik, ogranic
   }
   const help = await page("pomoc.html");
   for (const pattern of [
-    /ekran Mapa może pokazywać natywny znacznik Twojej pozycji/u,
+    /ekran Mapa może pokazywać znacznik Twojej pozycji/u,
     /Aplikacja nie wysyła współrzędnych znacznika do KG PSP/u,
     /Na iPhonie znacznik rysuje MapKit, a usługi Apple przetwarzają dane według własnych zasad/u,
     /Znacznik nie pyta o zgodę/u,
@@ -306,8 +307,8 @@ test("PRIVACY-FACTS znacznik pozycji na Mapie: strony opisują znacznik, ogranic
   const security = await page("bezpieczenstwo.html");
   for (const pattern of [
     /Mapa może pokazać lokalnie znacznik pozycji/u,
-    /na Androidzie od wersji 11 po udanym „Pokaż moją pozycję”, także bez podkładu/u,
-    /nie są wysyłane do KG PSP/u,
+    /na Androidzie od wersji 11 znacznik rysowała biblioteka mapy, także bez podkładu/u,
+    /nie są zapisywane trwale ani wysyłane do KG PSP/u,
     /Przycisk „Pokaż moją pozycję” \(od wersji 1\.1\.12, na iPhonie od 1\.1\.13\) przesuwa mapę/u,
   ]) {
     assert.match(security, pattern);
@@ -356,32 +357,74 @@ test("SITE-STORES strona główna i Pomoc linkują do stron produktu w App Store
   }
 });
 
-test("PRIVACY-FACTS pozycja na żywo (1.1.15, #996, zakres A-ścisły): dane, polityka, Dane i prywatność, Pomoc i Bezpieczeństwo opisują kropkę przy otwartej Mapie i brak wysyłki współrzędnych", async () => {
+test("PRIVACY-FACTS pozycja na żywo (1.1.15, #996, zakres A): kropka przy otwartej Mapie, bez podążania i bez wysyłki współrzędnych — dane, polityka, Dane i prywatność, Pomoc i Bezpieczeństwo", async () => {
   const facts = JSON.parse(await readFile(join(root, "data", "dane-przekazywane.json"), "utf8"));
-  assert.match(facts.lokalizacja.mapa ?? "", /od 1\.1\.15 pozycja na żywo/u);
-  assert.match(facts.lokalizacja.mapa ?? "", /subskrypcja położenia \(watchPositionAsync\) przesuwa kropkę na bieżąco/u);
-  assert.match(facts.lokalizacja.mapa ?? "", /bez lokalizacji w tle/u);
-  assert.match(facts.lokalizacja.mapa ?? "", /bez trwałego zapisu i bez wysyłki do serwera KG PSP; deklaracje sklepów bez zmian/u);
+  const mapa = facts.lokalizacja.mapa ?? "";
+  assert.match(mapa, /od 1\.1\.15 pozycja na żywo/u);
+  assert.match(mapa, /bez lokalizacji w tle/u);
+  assert.match(mapa, /bez trwałego zapisu i bez wysyłki do serwera KG PSP; deklaracje sklepów bez zmian/u);
+  assert.match(mapa, /odczyt z błędem większym niż 3 km lub starszy niż 60 s jest pomijany/u);
+  assert.match(mapa, /odczyt kończy się po wyjściu z Mapy, przejściu aplikacji do tła, zasłonięciu aplikacji oknem systemowym, cofnięciu zgody, zmianie podkładu albo nieudanym odczycie/u);
+  assert.match(mapa, /od wersji 1\.1\.15 na bieżąco po pierwszym poprawnym odczycie/u);
+  assert.doesNotMatch(mapa, /podąż|północ|kolejnych okolic|watchPositionAsync/u);
+
+  const uwaga = facts.uslugi_platformowe.find((entry) => entry.id === "apple-maps")?.uwaga ?? "";
+  assert.match(uwaga, /systemowy znacznik pozycji na mapie Apple rysuje system iOS/u);
+  assert.doesNotMatch(uwaga, /podąż|kolejnych okolic/u);
+
+  const androidPermissions = facts.uprawnienia.android;
+  assert.equal(androidPermissions.length, 23);
+  assert.match(androidPermissions[0], /od wersji 1\.1\.15 ta sama zgoda pozwala aplikacji odczytywać położenie na bieżąco/u);
+  assert.match(androidPermissions[1], /a od 1\.1\.15 także dla odczytu na żywo na Mapie/u);
+  assert.doesNotMatch(androidPermissions.join(" "), /podąż|północ/u);
+  assert.doesNotMatch(facts.lokalizacja.pomiar, /od 1\.1\.15/u, "F3: pominięty cały dodatek 1.1.15");
+  assert.doesNotMatch(facts.uprawnienia.ios.join(" "), /od wersji 1\.1\.15/u, "F5: pominięty cały dodatek 1.1.15");
+
   const naZywo = [
-    /Od wersji 1\.1\.15 kropka pozycji jest widoczna stale, bez dotykania przycisku/u,
-    /aplikacja odczytuje położenie telefonu na bieżąco i przesuwa kropkę razem z Tobą/u,
-    /Odczyt na bieżąco kończy się po wyjściu z zakładki Mapa, przejściu aplikacji do tła albo cofnięciu zgody/u,
+    /Od wersji 1\.1\.15 kropka pozycji pojawia się bez dotykania przycisku/u,
+    /gdy masz zgodę systemową na lokalizację, a zakładka Mapa jest otwarta i aplikacja jest aktywna, aplikacja odczytuje położenie telefonu na bieżąco i przesuwa kropkę razem z Tobą/u,
+    /Kropka z odczytu na bieżąco pojawia się po pierwszym poprawnym odczycie położenia; odczyt z błędem większym niż 3 km lub starszy niż minuta jej nie przesuwa, a odczyt spoza Polski albo nieudany odczyt ją zdejmuje/u,
+    /Odczyt na bieżąco kończy się po wyjściu z zakładki Mapa, przejściu aplikacji do tła, zasłonięciu aplikacji oknem systemowym, cofnięciu zgody, zmianie podkładu albo nieudanym odczycie/u,
+    /Od wersji 1\.1\.15 ta sama dokładność obowiązuje odczyt pozycji na żywo na Mapie/u,
+    /Gdy pomiar przycisku „Pokaż moją pozycję” się przedłuża, Mapa może użyć ostatniej pozycji ustalonej przez system w ciągu ostatnich 5 minut/u,
+    /Odczyt na bieżąco pomija odczyty starsze niż 60 s i z błędem większym niż 3 km/u,
+    /ALARM\.SOIA używa wyniku w pamięci, do ustawienia widoku mapy i — od wersji 1\.1\.15 na iPhonie oraz na Androidzie od wersji 11 — do narysowania kropki/u,
     /współrzędne służą wyłącznie do narysowania kropki i ustawienia widoku mapy, zostają w pamięci telefonu, nie są zapisywane trwale ani wysyłane do KG PSP/u,
   ];
   for (const file of ["polityka-prywatnosci.html", "dane-i-prywatnosc.html"]) {
     const html = await page(file);
     for (const pattern of naZywo) assert.match(html, pattern, `${file}: ${pattern}`);
+    assert.doesNotMatch(html, /podąż|północ|kolejnych okolic|jak w nawigacji/u, `${file}: zdania zakresu B`);
   }
   const policy = await page("polityka-prywatnosci.html");
   assert.match(policy, /Od wersji 1\.1\.15 dotyczy to także pozycji kropki odczytywanej na bieżąco przy otwartej Mapie/u);
+  assert.doesNotMatch(policy, /w trakcie podążania/u);
+  const summary = await page("dane-i-prywatnosc.html");
+  assert.match(summary, /W wersjach 1\.1\.13–1\.1\.14 po udanym użyciu przycisku „Pokaż moją pozycję” aplikacja rysowała kropkę w miejscu pomiaru/u);
+  assert.match(summary, /Aplikacja nie wysyła pozycji znacznika ani kropki do KG PSP/u);
+  assert.match(summary, /Od wersji 1\.1\.15 tak samo traktuje odczyty na bieżąco: współrzędne służą wyłącznie do narysowania kropki i ustawienia widoku mapy, zostają w pamięci telefonu, nie są zapisywane trwale ani wysyłane do KG PSP\./u);
   const help = await page("pomoc.html");
   for (const pattern of [
-    /Od wersji 1\.1\.15 kropka Twojej pozycji jest na Mapie widoczna stale i przesuwa się razem z Tobą/u,
-    /Położenie jest odczytywane tylko przy otwartej Mapie i aktywnej aplikacji/u,
-    /aplikacja nie zapisuje ich trwale i nie wysyła do KG PSP/u,
+    /Od wersji 1\.1\.15 kropka Twojej pozycji jest widoczna na Mapie bez dotykania przycisku, gdy masz zgodę na lokalizację, zakładka Mapa jest otwarta i aplikacja jest aktywna/u,
+    /Kropka pojawia się po pierwszym poprawnym odczycie położenia i przesuwa się razem z Tobą/u,
+    /odczyt z błędem większym niż 3 km lub starszy niż minuta jej nie przesuwa, a odczyt spoza Polski albo nieudany odczyt ją zdejmuje/u,
+    /Działa na iPhonie bez podkładu i w mapie zapisanej w telefonie oraz na Androidzie od wersji 11; na iPhonie z podkładem Map Apple znacznik rysuje system, a na Androidzie 7–10 kropki nie ma/u,
+    /Położenie na Mapie jest odczytywane tylko przy otwartej zakładce Mapa i aktywnej aplikacji/u,
+    /Odczyt kończy się po wyjściu z Mapy, przejściu aplikacji do tła, zasłonięciu aplikacji oknem systemowym, cofnięciu zgody, zmianie podkładu albo nieudanym odczycie/u,
+    /Funkcja „Tu, gdzie jesteś” mierzy położenie niezależnie od otwartej Mapy: przy starcie aplikacji i każdym powrocie do niej/u,
+    /Aplikacja nie zapisuje tych współrzędnych trwale i nie wysyła ich do KG PSP/u,
+    /Na iPhonie z podkładem Map Apple systemowe usługi Apple przetwarzają położenie i dane okolicy według własnych zasad \(wyżej\)/u,
   ]) {
     assert.match(help, pattern);
   }
+  assert.doesNotMatch(help, /podąż|jak w nawigacji|północ|wyróżniony/u);
   const security = await page("bezpieczenstwo.html");
-  assert.match(security, /Od wersji 1\.1\.15 kropka pozycji przesuwa się na żywo przy otwartej Mapie; odczyt kończy się po wyjściu z Mapy albo przejściu aplikacji do tła/u);
+  for (const pattern of [
+    /Od wersji 1\.1\.15 na iPhonie bez podkładu i w mapie zapisanej w telefonie oraz na Androidzie od wersji 11 kropka pozycji jest widoczna bez dotykania przycisku po pierwszym poprawnym odczycie i przesuwa się na żywo przy otwartej Mapie, gdy masz zgodę na lokalizację i aplikacja jest aktywna; na Androidzie 7–10 kropki nie ma/u,
+    /Odczyt położenia na bieżąco kończy się po wyjściu z Mapy, przejściu aplikacji do tła, zasłonięciu aplikacji oknem systemowym, cofnięciu zgody, zmianie podkładu albo nieudanym odczycie/u,
+    /Współrzędne z przycisku i z odczytu na bieżąco służą wyłącznie do ustawienia widoku mapy i narysowania kropki; nie są zapisywane trwale ani wysyłane do KG PSP/u,
+  ]) {
+    assert.match(security, pattern);
+  }
+  assert.doesNotMatch(security, /podąż|północ|kolejnych okolic/u);
 });
